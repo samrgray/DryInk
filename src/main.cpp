@@ -1487,9 +1487,8 @@ void setup() {
   // X4 Pro and X4 Classic both map Up to the GPIO0 boot strap. Use Down for
   // recovery so holding the recovery chord cannot strand either S3 board in a
   // boot-mode loop.
-  const auto recoveryButton = (BoardConfig::isX4Pro() || DRYINK_APP_DEVICE_X4CLASSIC)
-                                  ? MappedInputManager::Button::Down
-                                  : MappedInputManager::Button::Up;
+  const auto recoveryButton = (BoardConfig::isX4Pro() || DRYINK_APP_DEVICE_X4CLASSIC) ? MappedInputManager::Button::Down
+                                                                                      : MappedInputManager::Button::Up;
   const bool recoveryFirmwareMode = wakeupReason == HalGPIO::WakeupReason::PowerButton && !BoardConfig::isPaperMono() &&
                                     !FREEINK_DEVICE_PICCO && mappedInputManager.isPressed(recoveryButton);
 #else
