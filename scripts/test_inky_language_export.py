@@ -45,8 +45,8 @@ def test_host(args, values):
     languages = work / "fs_/.crossink/languages"
     languages.mkdir(parents=True)
     shutil.copyfile(args.export, languages / "inky.yaml")
-    env = dict(os.environ, CROSSINK_TEST_SD=str(work / "fs_"),
-               CROSSINK_LANGUAGE_FLASH=str(work / "flash.bin"))
+    env = dict(os.environ, DRYINK_TEST_SD=str(work / "fs_"),
+               DRYINK_LANGUAGE_FLASH=str(work / "flash.bin"))
     run = lambda *command: checked_run([args.installer, *command], env=env, cwd=work)
     assert run("boot", values["_language_code"]).startswith("EN|English|Settings|")
     assert not (work / "flash.bin").exists(), "Boot must not provision flash"
@@ -105,7 +105,7 @@ def test_simulator(args, values):
     # After the installation's real ESP.restart(): Home -> Browse -> books -> EPUB.
     after = "1000:ENTER;1800:ENTER;2600:ENTER;9000:DOWN;11000:QUIT"
     env = dict(os.environ, SDL_VIDEODRIVER="dummy",
-               CROSSINK_LANGUAGE_FLASH=str(work / "flash.bin"),
+               DRYINK_LANGUAGE_FLASH=str(work / "flash.bin"),
                CROSSPOINT_SIM_INPUT_SCRIPT=before + ";22000:QUIT",
                CROSSPOINT_SIM_INPUT_SCRIPT_AFTER_REBOOT=after,
                CROSSPOINT_SIM_SCREENSHOTS=f"6200:{args.output / 'language-picker.bmp'}",

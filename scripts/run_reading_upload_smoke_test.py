@@ -208,92 +208,92 @@ def main():
                 (fs / 'read/notes.txt').write_text('Not an EPUB')
                 (fs / 'My Clippings.txt').write_text('Local export stays here\n')
                 env = os.environ.copy()
-                env.update(SDL_VIDEODRIVER='dummy', CROSSINK_SIMULATOR_SMOKE_TEST='1',
-                           CROSSINK_READING_TEST_SERVER=f'http://127.0.0.1:{server.server_port}')
+                env.update(SDL_VIDEODRIVER='dummy', DRYINK_SIMULATOR_SMOKE_TEST='1',
+                           DRYINK_READING_TEST_SERVER=f'http://127.0.0.1:{server.server_port}')
                 for key in tuple(env):
-                    if key.startswith('CROSSINK_STATS_TEST_') or key.startswith('CROSSINK_READING_TEST_') and key != 'CROSSINK_READING_TEST_SERVER':
+                    if key.startswith('DRYINK_STATS_TEST_') or key.startswith('DRYINK_READING_TEST_') and key != 'DRYINK_READING_TEST_SERVER':
                         del env[key]
                 if mode.startswith('folder-skip-'):
-                    env['CROSSINK_READING_TEST_SKIP_FAILED'] = '1'
+                    env['DRYINK_READING_TEST_SKIP_FAILED'] = '1'
                     if mode == 'folder-skip-clippings':
-                        env['CROSSINK_READING_TEST_SKIP_CLIPPINGS'] = '1'
+                        env['DRYINK_READING_TEST_SKIP_CLIPPINGS'] = '1'
                     if 'invalid' in mode:
-                        env['CROSSINK_READING_TEST_INVALID_BOOK'] = '1'
+                        env['DRYINK_READING_TEST_INVALID_BOOK'] = '1'
                     if mode == 'folder-skip-all':
-                        env['CROSSINK_READING_TEST_ALL_FAIL'] = '1'
+                        env['DRYINK_READING_TEST_ALL_FAIL'] = '1'
                 if mode in ('folder-xtc', 'all-books', 'stats-entry', 'stats-twice', 'xtc-book'):
-                    env['CROSSINK_READING_TEST_XTC'] = '1'
+                    env['DRYINK_READING_TEST_XTC'] = '1'
                 if mode in ('stats-entry', 'stats-twice'):
-                    env['CROSSINK_READING_TEST_STATS_ENTRY'] = '1'
+                    env['DRYINK_READING_TEST_STATS_ENTRY'] = '1'
                 if mode in ('stats-twice', 'clippings-twice', 'feed-twice', 'feed-parked', 'feed-batch-404', 'feed-batch-500'):
-                    env['CROSSINK_READING_TEST_TWICE'] = '1'
+                    env['DRYINK_READING_TEST_TWICE'] = '1'
                 if mode.startswith('feed-'):
-                    env['CROSSINK_READING_TEST_FEED'] = '1'
+                    env['DRYINK_READING_TEST_FEED'] = '1'
                 if mode == 'feed-parked':
-                    env['CROSSINK_READING_TEST_PARKED'] = '1'
+                    env['DRYINK_READING_TEST_PARKED'] = '1'
                 if mode == 'stats-twice':
-                    env['CROSSINK_READING_TEST_MARK_PENDING'] = '/read/first.epub'
+                    env['DRYINK_READING_TEST_MARK_PENDING'] = '/read/first.epub'
                 if mode in ('clippings-only', 'clippings-twice', 'clippings-download'):
-                    env['CROSSINK_READING_TEST_CLIPPINGS_ONLY'] = '1'
+                    env['DRYINK_READING_TEST_CLIPPINGS_ONLY'] = '1'
                 if mode == 'xtc-book':
-                    env['CROSSINK_READING_TEST_XTC_BOOK'] = '1'
+                    env['DRYINK_READING_TEST_XTC_BOOK'] = '1'
                 if mode in ('all-books', 'stats-entry', 'stats-twice'):
-                    env['CROSSINK_READING_TEST_ALL'] = '1'
+                    env['DRYINK_READING_TEST_ALL'] = '1'
                 if mode in ('disabled', 'cancel'):
-                    env['CROSSINK_READING_TEST_' + mode.upper()] = '1'
+                    env['DRYINK_READING_TEST_' + mode.upper()] = '1'
                 if mode == 'folder-done-touch':
-                    env['CROSSINK_READING_TEST_DONE_TOUCH'] = '1'
+                    env['DRYINK_READING_TEST_DONE_TOUCH'] = '1'
                 if mode == 'folder-done-confirm':
-                    env['CROSSINK_READING_TEST_DONE_CONFIRM'] = '1'
+                    env['DRYINK_READING_TEST_DONE_CONFIRM'] = '1'
                 if mode.startswith('folder-ask') or mode.startswith('current-ask'):
-                    env['CROSSINK_READING_TEST_ASK'] = '1'
+                    env['DRYINK_READING_TEST_ASK'] = '1'
                 if mode == 'folder-ask-cancel':
-                    env['CROSSINK_READING_TEST_ASK_CANCEL'] = '1'
+                    env['DRYINK_READING_TEST_ASK_CANCEL'] = '1'
                 if mode.startswith('folder-ask-skip'):
-                    env['CROSSINK_READING_TEST_ASK_SKIP'] = '1'
+                    env['DRYINK_READING_TEST_ASK_SKIP'] = '1'
                 if mode.endswith('-landscape'):
-                    env['CROSSINK_READING_TEST_LANDSCAPE'] = '1'
+                    env['DRYINK_READING_TEST_LANDSCAPE'] = '1'
                 if mode == 'folder-ask-exit-held':
-                    env['CROSSINK_READING_TEST_ASK_EXIT_HELD'] = '1'
+                    env['DRYINK_READING_TEST_ASK_EXIT_HELD'] = '1'
                 if mode == 'folder-exit-held':
-                    env['CROSSINK_READING_TEST_EXIT_HELD'] = '1'
+                    env['DRYINK_READING_TEST_EXIT_HELD'] = '1'
                 variants = {'folder-no-progress': 'missing', 'folder-legacy-progress': 'legacy4',
                             'folder-zero-count': 'zero', 'folder-past-end': 'past-end'}
                 if mode in variants:
-                    env['CROSSINK_READING_TEST_PROGRESS_VARIANT'] = variants[mode]
+                    env['DRYINK_READING_TEST_PROGRESS_VARIANT'] = variants[mode]
                 if mode == 'folder-empty':
-                    env['CROSSINK_READING_TEST_EMPTY_FOLDER'] = '1'
+                    env['DRYINK_READING_TEST_EMPTY_FOLDER'] = '1'
                 if mode == 'folder-no-stats':
-                    env['CROSSINK_READING_TEST_NO_STATS'] = '1'
+                    env['DRYINK_READING_TEST_NO_STATS'] = '1'
                 if mode == 'folder-tracking-disabled':
-                    env['CROSSINK_READING_TEST_TRACKING_DISABLED'] = '1'
+                    env['DRYINK_READING_TEST_TRACKING_DISABLED'] = '1'
                 if mode == 'folder-missing-cache':
-                    env['CROSSINK_READING_TEST_MISSING_CACHE'] = '1'
+                    env['DRYINK_READING_TEST_MISSING_CACHE'] = '1'
                 if mode == 'auth':
-                    env['CROSSINK_READING_TEST_ERROR'] = '1'
+                    env['DRYINK_READING_TEST_ERROR'] = '1'
                 if mode.startswith('current-'):
-                    env['CROSSINK_READING_TEST_CURRENT'] = '1'
+                    env['DRYINK_READING_TEST_CURRENT'] = '1'
                 if mode == 'current-upload-crosspoint':
-                    env['CROSSINK_READING_TEST_SUPPORTED'] = '1'
+                    env['DRYINK_READING_TEST_SUPPORTED'] = '1'
                 if mode.startswith('current-menu'):
-                    env['CROSSINK_READING_TEST_MENU'] = '1'
+                    env['DRYINK_READING_TEST_MENU'] = '1'
                 if mode.startswith('current-menu-cold'):
-                    env['CROSSINK_READING_TEST_COLD'] = '1'
+                    env['DRYINK_READING_TEST_COLD'] = '1'
                 if mode == 'current-menu-cold-cancel':
-                    env['CROSSINK_READING_TEST_RECOVERY_CANCEL'] = '1'
+                    env['DRYINK_READING_TEST_RECOVERY_CANCEL'] = '1'
                 if mode == 'current-menu-cold-percent':
-                    env['CROSSINK_READING_TEST_PERCENT_ONLY'] = '1'
+                    env['DRYINK_READING_TEST_PERCENT_ONLY'] = '1'
                 if mode == 'current-menu-kept':
-                    env['CROSSINK_READING_TEST_MENU_KEPT'] = '1'
+                    env['DRYINK_READING_TEST_MENU_KEPT'] = '1'
                 if mode.startswith('matching-'):
-                    env['CROSSINK_READING_TEST_MATCHING'] = mode.removeprefix('matching-')
+                    env['DRYINK_READING_TEST_MATCHING'] = mode.removeprefix('matching-')
                 if mode.startswith('open-kept-'):
-                    env['CROSSINK_READING_TEST_OPEN_KEPT'] = mode.removeprefix('open-kept-')
+                    env['DRYINK_READING_TEST_OPEN_KEPT'] = mode.removeprefix('open-kept-')
                 if mode.startswith('open-kept-') or mode in (
                         'folder-mixed', 'folder-equal', 'folder-ask', 'folder-ask-cancel', 'folder-ask-skip',
                         'folder-ask-skip-landscape', 'folder-ask-exit-held', 'feed-twice', 'feed-parked',
                         'feed-batch-404', 'feed-batch-500'):
-                    env['CROSSINK_READING_TEST_PROGRESS_SNAPSHOT'] = '1'
+                    env['DRYINK_READING_TEST_PROGRESS_SNAPSHOT'] = '1'
                 (fs / '.crosspoint').mkdir(exist_ok=True)
                 (fs / '.crosspoint/wifi.json').write_text(json.dumps({'lastConnectedSsid':'reading-smoke','credentials':[{'ssid':'reading-smoke','password':''}]}))
                 env['CROSSPOINT_SIM_WIFI_NETWORKS'] = 'reading-smoke:-40:open'

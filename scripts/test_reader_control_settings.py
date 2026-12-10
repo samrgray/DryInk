@@ -32,7 +32,7 @@ def run(env_name):
             probe.bind(('127.0.0.1', 0))
             port = probe.getsockname()[1]
         env = {k: v for k, v in os.environ.items()
-               if not k.startswith(('CROSSPOINT_SIM_', 'CROSSINK_SIMULATOR_SMOKE'))}
+               if not k.startswith(('CROSSPOINT_SIM_', 'DRYINK_SIMULATOR_SMOKE'))}
         env.update(SDL_VIDEODRIVER='dummy', CROSSPOINT_SIM_HTTP_PORT=str(port),
                    CROSSPOINT_SIM_SILENT_REBOOT_MAGIC=str(0xC1EAB007),
                    CROSSPOINT_SIM_SILENT_REBOOT_TARGET='6', CROSSPOINT_SIM_SILENT_REBOOT_PAYLOAD='2')

@@ -928,7 +928,7 @@ bool SdCardFont::load(const char* path, const size_t residentLimit, const size_t
   // Split-table idea adapted from YACP (MIT), Totofaki's commit:
   // https://github.com/Sichroteph/YACP/commit/23568ad3580740068cd3466f400b6900f08a1a15
   // Keep eligible BMP records in a 6-byte prefix even when supplementary ranges follow.
-  // CrossInk retains cross-style sharing and its existing owner/unload contract.
+  // DryInk retains cross-style sharing and its existing owner/unload contract.
   for (uint8_t i = 0; i < MAX_STYLES; i++) {
     auto& s = styles_[i];
     if (!s.present) continue;
@@ -2074,7 +2074,7 @@ int SdCardFont::buildAdvanceTableRange(Iter begin, Iter end, bool includeSpace, 
     }
   }
 
-  // Preserve CrossInk's active-text refresh: a full cache is reusable only
+  // Preserve DryInk's active-text refresh: a full cache is reusable only
   // when every requested character is already cached. This prepass allocates nothing.
   const auto visit = [&](auto accept, auto reserved) {
     const auto text = [&](const char* value) {

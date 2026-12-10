@@ -459,7 +459,7 @@ bool complete(Workspace& w) {
   if (!verifySpool(w)) return false;
   const int size = std::snprintf(
       reinterpret_cast<char*>(w.buffer), sizeof(w.buffer),
-      "CrossInk recipient companions "
+      "DryInk recipient companions "
       "1\nrevision=%s\nkind=%s\ncode=%s\npayload=%s\nbytes=%lu\nnotices=%lu:%s\nsources=%lu:%s\nreferences=%u:%s\n",
       w.catalog->revision, w.catalog->kind == AssetCatalog::Kind::Hyphenation ? "hyphenation" : "translation",
       w.entry->code, w.entry->sha256, static_cast<unsigned long>(w.entry->bytes),

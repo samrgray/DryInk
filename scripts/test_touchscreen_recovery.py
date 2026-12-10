@@ -32,7 +32,7 @@ def check_recovery(program: Path, disabled: bool, release_up_first: bool, text_b
             "openEpubPath": book_path, "lastSleepFromReader": True, "showBootScreen": False,
         }))
         env = {key: value for key, value in os.environ.items()
-               if not key.startswith(("CROSSPOINT_SIM_", "CROSSINK_SIMULATOR_SMOKE"))}
+               if not key.startswith(("CROSSPOINT_SIM_", "DRYINK_SIMULATOR_SMOKE"))}
         up_hold, down_hold = (120, 240) if release_up_first else (240, 120)
         dismiss = "4000:SWIPE:0.5,0.98,0.5,0.6,250" if text_book else "4000:TAP:0.5,0.1,80"
         env.update(

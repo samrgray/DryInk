@@ -42,7 +42,7 @@ def patch_user_settings(path: Path) -> None:
 # until the connection is freed, reusing it for records that fit. A later,
 # larger record can still require growth; release a consumed buffer first so
 # growth does not require both the old and new allocations simultaneously.
-SHRINK_MARKER = "/* CrossInk: keep a grown input buffer until the connection is freed */"
+SHRINK_MARKER = "/* DryInk: keep a grown input buffer until the connection is freed */"
 SHRINK_ORIGINAL = """    if (!forcedFree && (usedLength > STATIC_BUFFER_LEN ||
             ssl->buffers.clearOutputBuffer.length > 0))
         return;
@@ -74,7 +74,7 @@ def patch_input_buffer_shrink(path: Path) -> None:
 
 # A separate flag lets an older build disable this change even when its
 # dependency cache still contains the patched source.
-GROW_MARKER = "/* CrossInk: release a consumed input buffer before growing it */"
+GROW_MARKER = "/* DryInk: release a consumed input buffer before growing it */"
 GROW_ORIGINAL = """    tmp = (byte*)XMALLOC(size + usedLength + align,
                              ssl->heap, DYNAMIC_TYPE_IN_BUFFER);
     WOLFSSL_MSG("growing input buffer");
@@ -117,7 +117,7 @@ for internal in PROJECT_DIR.glob(".pio/libdeps/*/Arduino-wolfSSL/src/src/interna
 # fallback signal for wider exponents instead of letting SP reject a key that
 # general math previously supported. Keep the patch inert in older builds that
 # reuse this dependency cache without the accompanying define.
-RSA_MARKER = "/* CrossInk: preserve general RSA for wide public exponents */"
+RSA_MARKER = "/* DryInk: preserve general RSA for wide public exponents */"
 RSA_ORIGINAL = """    ret = RsaFunction_SP(in, inLen, out, outLen, type, key, rng);
 """
 RSA_PATCHED = f"""    {RSA_MARKER}

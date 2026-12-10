@@ -8,8 +8,8 @@ add_executable(ui_font_errors UiFontErrorTest.cpp ../../src/FilenameFontSystem.c
 target_compile_features(ui_font_errors PRIVATE cxx_std_20)
 target_compile_options(ui_font_errors PRIVATE -UNDEBUG -fsanitize=address,undefined -fno-omit-frame-pointer)
 target_link_options(ui_font_errors PRIVATE -fsanitize=address,undefined)
-target_compile_definitions(ui_font_errors PRIVATE SIMULATOR=1 CROSSINK_SCALABLE_FONTS=1
-  CROSSINK_APP_CAP_TOUCH=1 CROSSINK_APP_CAP_USB_DRIVE=1
+target_compile_definitions(ui_font_errors PRIVATE SIMULATOR=1 DRYINK_SCALABLE_FONTS=1
+  DRYINK_APP_CAP_TOUCH=1 DRYINK_APP_CAP_USB_DRIVE=1
   FREEINK_FONT_ENABLE_CFF=1 FREEINK_FONT_ENABLE_AUTOHINT=1
   FREEINK_FONT_ENABLE_NATIVE_HINTING=1 FREEINK_FONT_ENABLE_MONOCHROME=1)
 target_include_directories(ui_font_errors PRIVATE stubs ../otf_fonts/stubs ../scalable_fonts/stubs

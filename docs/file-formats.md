@@ -158,7 +158,7 @@ regeneration is automatic; EPUB layout caches and reading history are unaffected
 ## `/.crosspoint/ttf-rendering.json`
 
 This user-owned JSON file stores only custom TTF families whose raster settings
-differ from CrossInk's defaults. Each entry is keyed by the installed family name
+differ from DryInk's defaults. Each entry is keyed by the installed family name
 and contains numeric hinting, raster, interpreter, weight, and slant choices plus
 the stem-darkening toggle. Missing families use automatic hinting, grayscale
 output, the default interpreter, and no outline adjustments. The file currently
@@ -376,7 +376,7 @@ reconciliation instead: `openForReconciliation()` accepts stale sort/search
 keys so each book's `firstSeen` arrival order survives across the rebuild
 even though its fold and permutations are regenerated.
 
-CrossInk's format version is `6`; older indexes rebuild automatically. Versions
+DryInk's format version is `6`; older indexes rebuild automatically. Versions
 2 through 5 can be read for reconciliation so arrival history survives. The fold
 version is `3`.
 
@@ -639,7 +639,7 @@ struct ReaderSettingsBin {
     u8 version; // 16 or 17
     u8 flags;   // bit 0 = at least one custom reader field, bit 1 = custom auto-page-turn interval, bit 2 = render mode override, bit 3 = dictionary font override, bit 4 = Safe Mode override
     u16 autoPageTurnSeconds;
-    u8 renderMode; // 0 = CrossInk Default, 1 = Balanced, 2 = Light
+    u8 renderMode; // 0 = DryInk Default, 1 = Balanced, 2 = Light
 
     u8 fontFamily;
     u8 readerFontPointSize; // physical point size; versions 2-5 stored a size slot
@@ -820,7 +820,7 @@ the replacement has the same file size. No binary format version changes.
 ### Versions 1-7
 
 Clipping files store the per-book EPUB clipping list used by the reader. A
-saved clipping is also what CrossInk renders as an in-reader highlight; there is
+saved clipping is also what DryInk renders as an in-reader highlight; there is
 no separate highlight file. The file lives in `/.crosspoint/clippings/` instead
 of the EPUB render-cache directory so clearing/rebuilding layout cache does not
 delete user clippings.
@@ -946,9 +946,9 @@ reader deletes or rewrites only the binary clipping file; it does not remove
 previous entries from `/My Clippings.txt`. Downloading or deleting synced
 clippings never reads, appends to, rewrites or imports that text export.
 
-When CrossInk moves an EPUB through its built-in move-to-Read flow, it rewrites
+When DryInk moves an EPUB through its built-in move-to-Read flow, it rewrites
 the clipping file under the new path-derived name and removes the old one. If a
-book is renamed or moved outside CrossInk, the path hash changes, so the old
+book is renamed or moved outside DryInk, the path hash changes, so the old
 clipping file may no longer be associated with the book until the file is moved
 back or the clipping store is migrated.
 
@@ -990,7 +990,7 @@ payload is a one-byte version (1) and a length-prefixed absolute EPUB path
 from the existing save slots. Sync checks that the stored path hashes to the
 cache directory and that the EPUB exists.
 
-CrossInk records the path on progress writes and updates it on in-app moves
+DryInk records the path on progress writes and updates it on in-app moves
 and renames. When a usable older cache lacks a valid path, sync can rediscover
 it by walking the card and repair the association for later runs. Orphan lookups are
 remembered in retained memory until the card is reconciled, files change
@@ -1125,7 +1125,7 @@ their own per-book stats files without overwriting each other. Version 5 extends
 version 4 with a cached live reader book time-left estimate so Home and Reading
 Stats can show the same estimate the reader last computed.
 
-When `stats_v5.bin` is missing, CrossInk can read the previous versioned stats
+When `stats_v5.bin` is missing, DryInk can read the previous versioned stats
 filename (`stats_v4.bin` for version 5, `stats_v5.bin` after a future version 6
 bump) before falling back to legacy `stats.bin` files with compatible stats
 payloads. Future changes are always saved to the current versioned filename.
@@ -1735,7 +1735,7 @@ struct SectionBin {
     bool focusReadingEnabled;
     bool guideReadingEnabled;
     u8 wordSpacing;
-    u8 renderMode; // 0 = CrossInk Default, 1 = Balanced, 2 = Light
+    u8 renderMode; // 0 = DryInk Default, 1 = Balanced, 2 = Light
 
     u16 pageCount;
     u32 protectedImageUnits;
@@ -2055,7 +2055,7 @@ publication and is restored before settings are loaded or saved.
 ### SD-backed cache on PSRAM devices
 
 On PSRAM devices with a missing or undersized `spiffs` partition, including the
-stock Picco layout, CrossInk uses `/.crosspoint/asset-cache.bin`. The image is
+stock Picco layout, DryInk uses `/.crosspoint/asset-cache.bin`. The image is
 `0x360000` bytes. The two UI language slots occupy its last 128 KiB. Two
 equal-sized hyphenation banks occupy the preceding bytes.
 
@@ -2096,7 +2096,7 @@ The payload is the existing Hypher trie with its original four-byte root prefix
 removed, unchanged from the firmware table. The root offset excludes that prefix.
 The header language must match the filename chosen by the manager.
 
-CrossInk bank format is independent of upstream's internal flash bank format.
+DryInk bank format is independent of upstream's internal flash bank format.
 Two 64 KiB-aligned banks occupy the partition before the UI-language slots.
 For the current 0x360000-byte partition they begin at 0 and 0x1a0000 and each
 hold 0x1a0000 bytes. Only the inactive bank is erased/written; language slots at
@@ -2218,7 +2218,7 @@ decoded content and are usable by the reader only after its book-open access che
 
 ## Optional battery diagnostic log (CSV v3)
 
-`/battery_log.csv` is enabled only with `CROSSINK_BATTERY_DIAG_LOG=1` and appends
+`/battery_log.csv` is enabled only with `DRYINK_BATTERY_DIAG_LOG=1` and appends
 one row on wake and sleep. Picco also appends a `charge_complete` row when a
 USB poll first observes charger completion during a boot. It checks once a minute
 while awake and every 30 seconds on the USB sleep screen. A confirmed return to

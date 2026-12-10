@@ -53,7 +53,7 @@ std::string strippedLookupFallback(const std::string& word) {
     }
   }
   // Marks can hide edge punctuation; trim again only after stripping. Retain
-  // CrossInk's case-preserving cleanup and supported NFC composition.
+  // DryInk's case-preserving cleanup and supported NFC composition.
   return changed ? utf8CleanLookupWord(stripped) : std::string{};
 }
 

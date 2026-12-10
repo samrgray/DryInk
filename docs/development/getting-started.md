@@ -6,7 +6,7 @@ nav_order: 1
 
 # Getting Started
 
-This guide helps you build and run CrossInk locally.
+This guide helps you build and run DryInk locally.
 
 ## Prerequisites
 
@@ -50,7 +50,7 @@ The reported major version must be 21 or newer.
 
 ```sh
 git clone --recursive https://github.com/uxjulia/CrossInk
-cd CrossInk
+cd DryInk
 ```
 
 If you already cloned without submodules:
@@ -77,7 +77,7 @@ set `s3_debug_log_level = 2` under `[crossink]` in `platformio.local.ini`.
 
 ### Font download hosting
 
-Font downloads accept a `CROSSINK_FONT_BASE_URL` build environment
+Font downloads accept a `DRYINK_FONT_BASE_URL` build environment
 variable to use a custom host. When it is unset, font downloads use the matching
 versioned GitHub release in `uxjulia/crossink-fonts`, including its individual
 font files.
@@ -87,10 +87,10 @@ Use an HTTP or HTTPS URL ending in `/`. Firmware appends
 at the parent directory of those versioned folders. The catalog's `baseUrl`
 should also point at your own font files.
 
-For GitHub release and release-candidate builds, add `CROSSINK_FONT_BASE_URL`
+For GitHub release and release-candidate builds, add `DRYINK_FONT_BASE_URL`
 under **Settings → Secrets and variables → Actions → Variables**. For local
 builds, export the same environment variable before running PlatformIO.
-The separate `CROSSINK_ASSET_BASE_URL` setting controls language and hyphenation
+The separate `DRYINK_ASSET_BASE_URL` setting controls language and hyphenation
 downloads.
 
 HTTP remains supported for public font hosting. HTTPS font downloads use the

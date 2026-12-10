@@ -32,7 +32,7 @@ class ClippingDownloadTransport : public ::testing::Test {
 };
 
 TEST_F(ClippingDownloadTransport, UploadsAndRequiresCompleteAcknowledgment) {
-#ifdef CROSSINK_TEST_UPSTREAM_SDK
+#ifdef DRYINK_TEST_UPSTREAM_SDK
   ESP.free = 100000;
   ESP.largest = 60000;
 #endif
@@ -50,7 +50,7 @@ TEST_F(ClippingDownloadTransport, UploadsAndRequiresCompleteAcknowledgment) {
   shortReadAfter = -1;
 }
 
-#ifdef CROSSINK_TEST_UPSTREAM_SDK
+#ifdef DRYINK_TEST_UPSTREAM_SDK
 TEST_F(ClippingDownloadTransport, BufferedUploadPreservesTlsHeadroom) {
   Storage.files["/upload.tmp"].assign(25000, 'x');
   testHttp.body = R"({"until":1,"accepted":1})";

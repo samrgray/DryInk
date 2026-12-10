@@ -217,7 +217,7 @@ TEST_F(ChapterHtmlSlimParserTest, HeadingGroupSpacesBothTitleLinesTogether) {
   EXPECT_EQ(lines[2]->yPos - lines[1]->yPos, renderer.getLineHeight(0) + margin);
 }
 
-// Regression cases adapted from yassine-cc's fix for CrossInk #886.
+// Regression cases adapted from yassine-cc's fix for DryInk #886.
 TEST_F(ChapterHtmlSlimParserTest, NestedQuotationKeepsPrecedingWordOutsideQuote) {
   cssParser.rulesBySelector_[".quote"] = CssParser::parseInlineStyle("margin-left: 3em");
   const XML_Char* quoteAttributes[] = {"class", "quote", nullptr};
@@ -834,7 +834,7 @@ TEST_F(ChapterHtmlSlimParserTest, MixedImageParagraphKeepsReaderAlignment) {
 }
 
 TEST_F(ChapterHtmlSlimParserTest, ImageOnlyAlignmentWorksAcrossReadingModesAndReaderPreferences) {
-  for (const auto mode : {EpubRenderMode::CrossInkDefault, EpubRenderMode::Balanced, EpubRenderMode::Light}) {
+  for (const auto mode : {EpubRenderMode::DryInkDefault, EpubRenderMode::Balanced, EpubRenderMode::Light}) {
     for (const auto readerAlignment :
          {CssTextAlign::Justify, CssTextAlign::Left, CssTextAlign::Right, CssTextAlign::None}) {
       for (const auto sourceAlignment : {"left", "center", "right"}) {

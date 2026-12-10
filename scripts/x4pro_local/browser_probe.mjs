@@ -90,7 +90,7 @@ try {
   const shot = await call('Page.captureScreenshot', {format: 'png', captureBeyondViewport: false});
   fs.writeFileSync(path.join(run, 'browser-home.png'), Buffer.from(shot.data, 'base64'));
   fs.writeFileSync(path.join(run, 'browser-assertions.json'), JSON.stringify({status: 'passed',
-    predicate: 'CrossInk X4 Pro Home followed by panel refresh', network: 'offline', turbo: false}, null, 2));
+    predicate: 'DryInk X4 Pro Home followed by panel refresh', network: 'offline', turbo: false}, null, 2));
   console.log('PASS browser Home, offline, model timing');
 } catch (error) {
   fs.writeFileSync(path.join(run, 'browser-assertions.json'), JSON.stringify({status: 'failed', error: String(error)}, null, 2));

@@ -1,7 +1,7 @@
 #include "CrossPointSettings.h"
 
 #include <BoardConfig.h>
-#include <CrossInkHalFrontlight.h>
+#include <DryInkHalFrontlight.h>
 #include <HalClock.h>
 #include <HalGPIO.h>
 #include <HalStorage.h>
@@ -136,7 +136,7 @@ CrossPointSettings::FONT_SIZE firstAvailableReaderFontSize() {
   return (it != std::end(READER_FONT_SIZE_STORAGE_ORDER)) ? *it : CrossPointSettings::TINY;
 }
 
-#if !CROSSINK_SCALABLE_FONTS
+#if !DRYINK_SCALABLE_FONTS
 int getFallbackReaderFontIdForFamily(const CrossPointSettings::FONT_FAMILY family) {
   switch (family) {
     case CrossPointSettings::BITTER:
@@ -270,13 +270,13 @@ const char* CrossPointSettings::getDefaultDeviceName() {
 #if (defined(FREEINK_DEVICE_X4CLASSIC) && FREEINK_DEVICE_X4CLASSIC) || defined(SIMULATOR_DEVICE_X4_CLASSIC)
   return "X4 Classic";
 #elif defined(FREEINK_DEVICE_EEGO_A4) && FREEINK_DEVICE_EEGO_A4
-  return "Crossink EEGO A4";
+  return "DryInk EEGO A4";
 #endif
   if (BoardConfig::isSticky()) return "Sticky";
-  if (BoardConfig::isX4Pro()) return "CrossInk X4 Pro";
-  if (gpio.deviceIsX3()) return "CrossInk X3";
-  if (gpio.deviceIsX4()) return "CrossInk X4";
-  return "CrossInk";
+  if (BoardConfig::isX4Pro()) return "DryInk X4 Pro";
+  if (gpio.deviceIsX3()) return "DryInk X3";
+  if (gpio.deviceIsX4()) return "DryInk X4";
+  return "DryInk";
 }
 
 const char* CrossPointSettings::getEffectiveDeviceName() const {
@@ -638,8 +638,8 @@ bool CrossPointSettings::fromJson(JsonVariantConst doc, bool importingCrossPoint
                                       ? static_cast<uint8_t>(TiltSensitivity::NORMAL)
                                       : fieldDefault;
     uint8_t value = doc[info.key] | importDefault;
-    // CrossPoint stores normal spacing as 100%; CrossInk stores it as level 0.
-    // Keep native CrossInk levels intact, including files at the legacy path.
+    // CrossPoint stores normal spacing as 100%; DryInk stores it as level 0.
+    // Keep native DryInk levels intact, including files at the legacy path.
     if (importingCrossPoint && info.valuePtr == &CrossPointSettings::wordSpacing && value == 100) {
       value = 0;
       needsResave = true;
@@ -775,7 +775,7 @@ bool CrossPointSettings::fromJson(JsonVariantConst doc, bool importingCrossPoint
   readLibraryChoice("libraryHideFinishedBooks", libraryHideFinishedBooks, 2);
 
   // Only the generic-file fallback imports CrossPoint's combined touch mode.
-  // Explicit CrossInk gesture keys identify a CrossInk document, even at the old path.
+  // Explicit DryInk gesture keys identify a DryInk document, even at the old path.
   if (importingCrossPoint && doc["pageTurnGesture"].isNull() && doc["previousPageGesture"].isNull()) {
     disableReaderTouchscreen = 0;
     if (doc["touchReaderControls"].is<uint8_t>()) {
@@ -1092,14 +1092,14 @@ bool CrossPointSettings::loadFromFile() {
     return JsonLoadStatus::MissingOrEmpty;
   };
 
-  // Prefer CrossInk's namespaced settings file. Use the old generic file only
+  // Prefer DryInk's namespaced settings file. Use the old generic file only
   // as a migration fallback so other firmware can keep its own settings.json.
-  const bool hasCrossInkSettings = Storage.exists(SETTINGS_FILE_JSON) || Storage.exists(SETTINGS_FILE_JSON_BAK);
+  const bool hasDryInkSettings = Storage.exists(SETTINGS_FILE_JSON) || Storage.exists(SETTINGS_FILE_JSON_BAK);
   JsonLoadStatus jsonStatus = loadJsonSettings(SETTINGS_FILE_JSON, false);
-  // A CrossInk-specific settings file takes precedence even when it is
+  // A DryInk-specific settings file takes precedence even when it is
   // damaged. Falling through would import another firmware's settings.json
-  // and replace the user's CrossInk preferences.
-  if (hasCrossInkSettings || jsonStatus != JsonLoadStatus::MissingOrEmpty) {
+  // and replace the user's DryInk preferences.
+  if (hasDryInkSettings || jsonStatus != JsonLoadStatus::MissingOrEmpty) {
     return jsonStatus == JsonLoadStatus::Loaded;
   }
 
@@ -1361,7 +1361,7 @@ ReaderRenderSpec CrossPointSettings::readerRenderSpec(const uint16_t viewportWid
   spec.wordSpacing = wordSpacing;
   spec.characterSpacing = characterSpacingLevel(characterSpacing);
   spec.renderMode = renderMode;
-#if CROSSINK_SCALABLE_FONTS
+#if DRYINK_SCALABLE_FONTS
   if (spec.embeddedStyle && renderMode != EpubRenderMode::Light &&
       publisherFonts <= static_cast<uint8_t>(PublisherFonts::All))
     spec.publisherFonts = static_cast<PublisherFonts>(publisherFonts);
@@ -1532,7 +1532,7 @@ int CrossPointSettings::getReaderFontId() const {
 }
 
 int CrossPointSettings::getBuiltInReaderFontId() const {
-#if CROSSINK_SCALABLE_FONTS
+#if DRYINK_SCALABLE_FONTS
   return scalableBuiltinReaderFontId(fontFamily == BITTER ? 1 : 0, closestBuiltinReaderPointSize(readerFontPointSize));
 #else
   const FONT_SIZE effectiveSize = getEffectiveReaderFontSize();

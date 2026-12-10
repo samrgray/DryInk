@@ -22,7 +22,7 @@ bool HalFlashPartition::begin(bool create) {
   if (size_ && (!create || descriptor_ >= 0)) return true;
   // A host flash image is separate from the simulated SD card. Tests can
   // select a disposable image without touching normal simulator data.
-  const char* path = std::getenv("CROSSINK_LANGUAGE_FLASH");
+  const char* path = std::getenv("DRYINK_LANGUAGE_FLASH");
   if (!path || !*path) {
     if (create) ::mkdir(".cache", 0700);
     path = ".cache/language-flash.bin";

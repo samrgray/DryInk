@@ -1,23 +1,23 @@
 #include "ActivityManager.h"
 
-#if FREEINK_DEVICE_PICCO && CROSSINK_BATTERY_DIAG_LOG
+#if FREEINK_DEVICE_PICCO && DRYINK_BATTERY_DIAG_LOG
 #include "util/BatteryDiagnosticLog.h"
 #endif
 
 #include "activities/plugins/PluginCatalogActivity.h"
 
-#if CROSSINK_SCALABLE_FONTS
+#if DRYINK_SCALABLE_FONTS
 #include <HalScalableFont.h>
 #endif
 
-#include <CrossInkHalFrontlight.h>
+#include <DryInkHalFrontlight.h>
 #include <Epub.h>
 #include <FontCacheManager.h>
 #include <FsHelpers.h>
 #include <HalPowerManager.h>
 #include <HalStorage.h>
 #include <I18n.h>
-#if defined(CROSSINK_LANGUAGE_BENCHMARK)
+#if defined(DRYINK_LANGUAGE_BENCHMARK)
 #include <LanguageBenchmark.h>
 #endif
 #include <Logging.h>
@@ -239,7 +239,7 @@ bool isLightSwipeAction(const uint8_t action) {
          action == CrossPointSettings::TWO_FINGER_SWIPE_DECREASE_WARMTH;
 }
 
-#if CROSSINK_APP_CAP_TOUCH
+#if DRYINK_APP_CAP_TOUCH
 void finishLiveLightSwipe(LiveLightSwipeState& state, ActivityManager& activityManager) {
   if (state.changed) activityManager.persistGlobalSettings();
   state = {};
@@ -296,7 +296,7 @@ uint8_t actionForTwoFingerDirection(const TwoFingerSwipe::Direction direction) {
   return CrossPointSettings::TWO_FINGER_SWIPE_NOT_SET;
 }
 
-#if CROSSINK_APP_CAP_TOUCH
+#if DRYINK_APP_CAP_TOUCH
 bool applyLiveTwoFingerLightSwipe(Activity& activity, MappedInputManager& mappedInput, GfxRenderer& renderer,
                                   ActivityManager& activityManager, LiveLightSwipeState& state,
                                   LiveLightSwipeState& edgeState) {
@@ -394,7 +394,7 @@ bool applyTwoFingerSwipeAction(Activity& activity, MappedInputManager& mappedInp
   return applyConfiguredSwipeAction(activity, activityManager, action, SwipeAdjustment::amount(distance, axisSize));
 }
 
-#if CROSSINK_APP_CAP_TOUCH
+#if DRYINK_APP_CAP_TOUCH
 bool applyEdgeSlideAction(Activity& activity, MappedInputManager& mappedInput, ActivityManager& activityManager,
                           LiveLightSwipeState& state) {
   MappedInputManager::EdgeSlideProgress progress;
@@ -467,10 +467,10 @@ bool applyTwoFingerRotation(Activity& activity, MappedInputManager& mappedInput)
 }  // namespace
 
 void ActivityManager::begin(const uint32_t renderTaskStackBytes) {
-#if CROSSINK_APP_CAP_TOUCH
+#if DRYINK_APP_CAP_TOUCH
   touchHardwareAvailable = mappedInput.hasTouchHardware();
 #endif
-#if CROSSINK_SCALABLE_FONTS
+#if DRYINK_SCALABLE_FONTS
   ScalableFontAccess::configure(renderingMutex);
 #endif
 #if defined(configNUM_CORES) && configNUM_CORES > 1
@@ -511,18 +511,18 @@ void ActivityManager::renderTaskLoop() {
       // Apply Night Mode to each activity's normal-polarity frame. SleepActivity
       // preserves it for retained pages and clears it for generated sleep screens.
       display.setInverted(SETTINGS.screenInverted != 0);
-#if defined(CROSSINK_LANGUAGE_BENCHMARK)
+#if defined(DRYINK_LANGUAGE_BENCHMARK)
       language_benchmark::beginFrame(currentActivity->name.c_str());
 #endif
       mappedInput.setMenuMode(currentActivity->usesMenuButtonOrientation());
-#if FREEINK_DEVICE_PICCO && CROSSINK_BATTERY_DIAG_LOG
+#if FREEINK_DEVICE_PICCO && DRYINK_BATTERY_DIAG_LOG
       BatteryDiagnosticLog::beginDisplayFrame();
 #endif
       currentActivity->render(std::move(lock));
-#if FREEINK_DEVICE_PICCO && CROSSINK_BATTERY_DIAG_LOG
+#if FREEINK_DEVICE_PICCO && DRYINK_BATTERY_DIAG_LOG
       BatteryDiagnosticLog::finishDisplayFrame();
 #endif
-#if defined(CROSSINK_LANGUAGE_BENCHMARK)
+#if defined(DRYINK_LANGUAGE_BENCHMARK)
       language_benchmark::endFrame();
 #endif
       restoredActivityNeedsRender = false;
@@ -553,7 +553,7 @@ void ActivityManager::loop() {
     }
   }
 
-#if CROSSINK_APP_CAP_TOUCH
+#if DRYINK_APP_CAP_TOUCH
   // Touch firmware can finish loading after the first wake render (EEGO A4).
   // Rebuild the screen and its touch targets when readiness changes, without
   // waiting for a navigation action or delaying the rest of boot.
@@ -577,14 +577,14 @@ void ActivityManager::loop() {
     mappedInput.setPowerAsConfirmInReaderMode(currentActivity->allowPowerAsConfirmInReaderMode());
 
     if (currentActivity->blocksGlobalInput()) {
-#if CROSSINK_APP_CAP_TOUCH
+#if DRYINK_APP_CAP_TOUCH
       if (edgeLightSwipe.active) finishLiveLightSwipe(edgeLightSwipe, *this);
       if (twoFingerLightSwipe.tracking) finishLiveLightSwipe(twoFingerLightSwipe, *this);
 #endif
       mappedInput.resetEdgeSlide();
       currentActivity->loop();
     } else {
-#if CROSSINK_APP_CAP_TOUCH
+#if DRYINK_APP_CAP_TOUCH
       if (currentActivity->name != "FrontlightPanel" &&
           applyLiveTwoFingerLightSwipe(*currentActivity, mappedInput, renderer, *this, twoFingerLightSwipe,
                                        edgeLightSwipe)) {
@@ -604,7 +604,7 @@ void ActivityManager::loop() {
         return;
       }
 
-#if CROSSINK_APP_CAP_TOUCH
+#if DRYINK_APP_CAP_TOUCH
       if (applyEdgeSlideAction(*currentActivity, mappedInput, *this, edgeLightSwipe)) {
         return;
       }
@@ -1014,7 +1014,7 @@ void ActivityManager::goToHotspotFileTransfer(const std::string& returnBookPath)
 }
 
 void ActivityManager::goToUsbDrive() {
-#if CROSSINK_APP_CAP_USB_DRIVE
+#if DRYINK_APP_CAP_USB_DRIVE
   auto activity = makeUniqueNoThrow<UsbDriveActivity>(renderer, mappedInput);
   if (!activity) {
     LOG_ERR("ACT", "OOM: USB Drive activity");

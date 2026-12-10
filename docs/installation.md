@@ -13,7 +13,7 @@ nav_order: 2
 
 Don't have a device yet? Get one directly from [Xteink](https://go.sjv.io/X4RGBb) or [Seeed Studio](https://www.seeedstudio.com/reTerminal-Sticky-p-6861.html?sensecap_affiliate=1Nxo3Gw&referring_service=link).
 
-Note: Your purchases using the above affiliate links help support ongoing development of Crossink.
+Note: Your purchases using the above affiliate links help support ongoing development of DryInk.
 
 ## Languages and hyphenation
 
@@ -25,7 +25,7 @@ reader. See [Languages](./languages.md) for setup and recovery.
 
 #### For new installs and updates.
 
-Flashing means writing the CrossInk firmware (the reader's software) onto the device. Inky does this from your browser over a USB cable. Use a browser that supports it, such as Chrome or Edge.
+Flashing means writing the DryInk firmware (the reader's software) onto the device. Inky does this from your browser over a USB cable. Use a browser that supports it, such as Chrome or Edge.
 
 1. Connect your reader to your computer with a USB-C cable.
 2. Open [https://inky.crossink.dev/#flash-tools](https://inky.crossink.dev/#flash-tools) and select your device model.
@@ -47,14 +47,14 @@ The reader returns to the Home screen once the drive is ejected or the cable is 
 
 ## SD Card Firmware Update
 
-#### For installing newer versions of CrossInk. Can be used by USB locked devices.
+#### For installing newer versions of DryInk. Can be used by USB locked devices.
 
 1. Follow the steps from the Web Installation method above. Inky has an option to download the firmware instead of flashing over USB.
 2. Copy the downloaded `firmware-*.bin` file to your SD card. It can go in any folder.
 3. On the reader, go to **Settings > System > SD Card Firmware Update**, choose the `.bin` file, and confirm the update.
 4. Do not turn the reader off until the update finishes.
 
-If your reader already runs CrossInk, **Settings > System > Check for Updates** can also check for the latest version and install it over Wi-Fi.
+If your reader already runs DryInk, **Settings > System > Check for Updates** can also check for the latest version and install it over Wi-Fi.
 
 ## USB Locked Devices
 

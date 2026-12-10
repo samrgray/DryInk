@@ -836,7 +836,7 @@ class CrossPointSettings : public PersistableStore<CrossPointSettings> {
   ReaderStatusBarConfig readerStatusBar(ReaderStatusBarPosition position) const;
   void setReaderStatusBar(ReaderStatusBarPosition position, const ReaderStatusBarConfig& config);
   ReaderRenderSpec readerRenderSpec(uint16_t viewportWidth, uint16_t viewportHeight,
-                                    EpubRenderMode renderMode = EpubRenderMode::CrossInkDefault) const;
+                                    EpubRenderMode renderMode = EpubRenderMode::DryInkDefault) const;
 
   static void validateFrontButtonMapping(CrossPointSettings& settings);
   static void validateReaderFrontButtonMapping(CrossPointSettings& settings);

@@ -292,7 +292,7 @@ class CssParser {
                 "Disk CSS working set must stay within 1 KiB");
   mutable std::unique_ptr<DiskRuleMemoEntry[]> diskRuleMemo_;
   mutable size_t diskRuleMemoNext_ = 0;
-#ifdef CROSSINK_CSS_PROFILE
+#ifdef DRYINK_CSS_PROFILE
   mutable uint32_t diskRuleMemoHits_ = 0;
   mutable uint32_t diskRuleReads_ = 0;
 #endif

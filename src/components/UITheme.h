@@ -79,7 +79,7 @@ class UITheme {
   // Global text-size changes select an immutable variant, rather than rewriting
   // shared metrics or putting a ~300-byte copy on each nested render stack.
   // Theme replacement already runs under the activity render lock.
-  std::array<ThemeMetrics, CROSSINK_APP_CAP_TOUCH ? 6 : 3> metricVariants{};
+  std::array<ThemeMetrics, DRYINK_APP_CAP_TOUCH ? 6 : 3> metricVariants{};
   void rebuildMetricVariants();
   const ThemeMetrics* currentMetrics;
   std::unique_ptr<BaseTheme> currentTheme;

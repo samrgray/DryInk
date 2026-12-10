@@ -6,7 +6,7 @@
 #include <MemoryBudget.h>
 
 #include "../../src/ReaderFontSizeStep.h"
-#if CROSSINK_SCALABLE_FONTS
+#if DRYINK_SCALABLE_FONTS
 #include <HalScalableFont.h>
 #endif
 
@@ -130,7 +130,7 @@ bool scanFamilySummary(const char* dirPath, SdCardFontFamilyInfo& family) {
 
     uint8_t size = 0, style = 0;
     if (!SdCardFontRegistry::parseFilename(name, size, style)) {
-#if CROSSINK_SCALABLE_FONTS
+#if DRYINK_SCALABLE_FONTS
       // A family is either bitmap or scalable. Once the first outline face selects the
       // scalable path, continue counting its other unique style files.
       if ((!scalable && count != 0) || !fontfiles::isScalable(name)) continue;
@@ -264,7 +264,7 @@ bool writeFamilyDetails(HalFile& index, const char* dirPath, const uint16_t expe
 
     uint8_t size = 0, style = 0;
     if (summary.scalable) {
-#if CROSSINK_SCALABLE_FONTS
+#if DRYINK_SCALABLE_FONTS
       if (!fontfiles::isScalable(name)) continue;
       const int length = std::snprintf(path, sizeof(path), "%s/%s", dirPath, name);
       if (length <= 0 || static_cast<size_t>(length) >= sizeof(path)) continue;

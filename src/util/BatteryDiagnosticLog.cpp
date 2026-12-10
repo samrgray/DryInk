@@ -1,6 +1,6 @@
 #include "BatteryDiagnosticLog.h"
 
-#if CROSSINK_BATTERY_DIAG_LOG
+#if DRYINK_BATTERY_DIAG_LOG
 
 #include <Arduino.h>
 #include <HalStorage.h>
@@ -274,4 +274,4 @@ void pollChargeComplete(const char* deviceName, const int* sleepDisplayPercent,
 
 }  // namespace BatteryDiagnosticLog
 
-#endif  // CROSSINK_BATTERY_DIAG_LOG
+#endif  // DRYINK_BATTERY_DIAG_LOG

@@ -47,9 +47,9 @@ threading.Thread(target=server.serve_forever, daemon=True).start()
 try:
     with tempfile.TemporaryDirectory(prefix='kosync-settings-') as directory:
         (Path(directory) / 'fs_/.crosspoint').mkdir(parents=True)
-        env = dict(os.environ, SDL_VIDEODRIVER='dummy', CROSSINK_SIMULATOR_SMOKE_TEST='1',
-                   CROSSINK_KOSYNC_SETTINGS_TEST='1',
-                   CROSSINK_READING_TEST_SERVER=f'http://127.0.0.1:{server.server_port}')
+        env = dict(os.environ, SDL_VIDEODRIVER='dummy', DRYINK_SIMULATOR_SMOKE_TEST='1',
+                   DRYINK_KOSYNC_SETTINGS_TEST='1',
+                   DRYINK_READING_TEST_SERVER=f'http://127.0.0.1:{server.server_port}')
         result = subprocess.run([str(ROOT / '.pio/build/simulator/program')], cwd=directory,
                                 env=env, capture_output=True, text=True, timeout=90)
         log = result.stdout + result.stderr

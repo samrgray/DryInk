@@ -75,7 +75,7 @@ class I18nTest(unittest.TestCase):
                  "-o", str(executable)],
                 check=True,
             )
-            env = dict(os.environ, CROSSINK_LANGUAGE_FLASH=str(output / "absent-flash.bin"))
+            env = dict(os.environ, DRYINK_LANGUAGE_FLASH=str(output / "absent-flash.bin"))
             for index, code in enumerate(languages):
                 result = subprocess.run([str(executable), code], env=env, capture_output=True)
                 self.assertEqual(result.returncode, 0, result.stderr.decode())

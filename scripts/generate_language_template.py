@@ -139,7 +139,7 @@ def generate(version, source_commit=None, status="local-fixture"):
         item["translation"] = reference
         artifacts[reference["filename"]] = output
     contract = {
-        "schemaVersion": 1, "format": "CrossInk flat YAML v1", "firmwareVersion": version,
+        "schemaVersion": 1, "format": "DryInk flat YAML v1", "firmwareVersion": version,
         "status": status, "sourceCommit": source_commit,
         "englishSourceSha256": sha256(source_bytes), "keysetSha256": keyset_hash,
         "template": {"filename": "english_template.yaml", "sha256": sha256(template)},

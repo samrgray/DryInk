@@ -113,7 +113,7 @@ void AboutActivity::loop() {
   if (scopePopup.handleInput(mappedInput, [this] { requestUpdate(); })) return;
   if (uiReady) {
     auto input = touchSnapshotFrom(mappedInput);
-#if CROSSINK_APP_CAP_TOUCH
+#if DRYINK_APP_CAP_TOUCH
     // A completed swipe cancels its button press even if a touch backend also
     // reports a tap at the contact's starting point (the simulator does this).
     if (mappedInput.wasSwipe() != MappedInputManager::SwipeDir::None) {
@@ -234,7 +234,7 @@ void AboutActivity::provideRow(void* user, uint16_t index, fui::ListItem& item) 
       item.subtitle = AppVersion::version();
       break;
     case Build:
-      snprintf(buf, size, "%s / %s / %s", CROSSINK_FIRMWARE_DEVICE_TYPE, AppVersion::gitSha(),
+      snprintf(buf, size, "%s / %s / %s", DRYINK_FIRMWARE_DEVICE_TYPE, AppVersion::gitSha(),
                AppVersion::gitDirtyFlag()[0] == '1'   ? tr(STR_ABOUT_MODIFIED)
                : AppVersion::gitDirtyFlag()[0] == '0' ? tr(STR_ABOUT_CLEAN)
                                                       : tr(STR_UNAVAILABLE));

@@ -1,6 +1,6 @@
 #include "TtfRenderProfileStore.h"
 
-#if CROSSINK_SCALABLE_FONTS
+#if DRYINK_SCALABLE_FONTS
 
 #include <algorithm>
 #include <cstring>

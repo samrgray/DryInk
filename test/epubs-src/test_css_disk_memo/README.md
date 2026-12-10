@@ -23,7 +23,7 @@ isolation, clear, and replacement/reload.
 ## Firmware emulator / hardware gate
 
 Use the actual X3 firmware emulator, not SDL. For audit builds only, define
-`CROSSINK_CSS_PROFILE`. It reports aggregate memo hits, disk-rule read attempts,
+`DRYINK_CSS_PROFILE`. It reports aggregate memo hits, disk-rule read attempts,
 and allocated bytes when the parser clears its rules. It does not log each
 lookup. Stock builds have no counters. The existing `CSS Rule arena` log must
 say **disk index** for this scenario; a hydrated run is not fallback coverage.

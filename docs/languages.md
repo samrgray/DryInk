@@ -5,14 +5,14 @@ nav_order: 11
 
 # Languages
 
-CrossInk includes English. You can download other menu languages on the reader
+DryInk includes English. You can download other menu languages on the reader
 or install them from your SD card. You can also edit a translation or create your
 own.
 
 Hyphenation packs help split long words at the end of a line. They follow the
 book's language, independently of your menu language.
 
-SD language files and hyphenation packs are new in CrossInk v2.0.0.
+SD language files and hyphenation packs are new in DryInk v2.0.0.
 
 ## Download a language on the reader
 
@@ -74,7 +74,7 @@ not in the download catalog. Finnish is available both over Wi-Fi and in the
 release ZIP.
 
 A book uses the pack for its own language, regardless of your menu language.
-If a downloadable pack is missing, CrossInk offers once per reading session to open
+If a downloadable pack is missing, DryInk offers once per reading session to open
 **Hyphenation Packs**. You can cancel and keep reading.
 
 ### Download and install
@@ -91,7 +91,7 @@ replaced. English is always available and cannot be removed.
 ### Install from SD
 
 1. Download `crossink-languages-<version>.zip` from the
-   [CrossInk release](https://github.com/uxjulia/CrossInk/releases) that matches your
+   [DryInk release](https://github.com/uxjulia/CrossInk/releases) that matches your
    firmware. Unzip it and copy just the `hyph-xx.cphyph` files you want from
    its `.crossink/hyphenation` folder into the same folder on your SD card.
    Create it if it is missing. Show hidden files if you cannot see `.crossink`.
@@ -102,7 +102,7 @@ replaced. English is always available and cannot be removed.
 The [CrossPoint hyphenation asset archive](https://github.com/crosspoint-reader/crosspoint-assets/releases/expanded_assets/hyphenation-v1-d81cc50)
 also has compatible [Danish](https://github.com/crosspoint-reader/crosspoint-assets/releases/download/hyphenation-v1-d81cc50/hyph-da.cphyph)
 and [Finnish](https://github.com/crosspoint-reader/crosspoint-assets/releases/download/hyphenation-v1-d81cc50/hyph-fi.cphyph) packs.
-Not every pack in that archive is compatible. Use the CrossInk release ZIP
+Not every pack in that archive is compatible. Use the DryInk release ZIP
 first; its extra packs are for SD installation and do not appear in Wi-Fi
 downloads. The extra packs cover Albanian, Bulgarian, Catalan, Croatian,
 Czech, Danish, Dutch, Galician, Icelandic, Kurmanji, Latin,
@@ -122,7 +122,7 @@ Latin or Cyrillic character ranges already supported by the reader's
 hyphenation engine. A pack does not add a font or support for a new script.
 
 Copying the file does not install it. Open **Hyphenation Packs** and select
-**Install**; CrossInk checks the filename and pack header when listing a
+**Install**; DryInk checks the filename and pack header when listing a
 file, then verifies the full pack before installing it. The list shows up
 to 16 local-only entries and keeps installed packs visible even if their SD
 files are missing. You can install up to 10 packs, depending on their combined
@@ -163,8 +163,8 @@ The generator reads `\patterns{...}` blocks; it does not import separate
 TeX exception lists. It writes `tries/xx.bin`, where `xx` is your language
 code. Its test can report that files were outdated after rewriting them;
 rerun it to check that the output is current.
-Use [CrossInk's SD pack script](../scripts/package_hyphenation_sd.py) to wrap
-that trie as CPHY v1. From a CrossInk checkout, run:
+Use [DryInk's SD pack script](../scripts/package_hyphenation_sd.py) to wrap
+that trie as CPHY v1. From a DryInk checkout, run:
 
 ```sh
 python3 scripts/package_hyphenation_sd.py xx /path/to/tries/xx.bin
@@ -231,7 +231,7 @@ Some large fonts may still be too demanding to open. If the picker reports
 insufficient font memory, try a smaller or prepared static font.
 
 Keep fonts for book text in `/fonts` or `/.fonts`. A UI fallback font's first use can take
-longer than later redraws. If a font is missing or unreadable, CrossInk uses its
+longer than later redraws. If a font is missing or unreadable, DryInk uses its
 built-in font while keeping your saved choice. After changing font files on a
 computer, select the family again or restart the reader.
 
@@ -246,7 +246,7 @@ SD. Keep this file on the card. You do not need to erase the reader to use langu
 
 The original YAML and hyphenation source files can be removed after installation,
 but a replacement SD card needs its own installed packs. If installed packs stop
-loading, CrossInk falls back to English and built-in hyphenation.
+loading, DryInk falls back to English and built-in hyphenation.
 
 To recover a damaged installed-pack cache, remove only
 `/.crosspoint/asset-cache.bin`, then reinstall your language and hyphenation packs.

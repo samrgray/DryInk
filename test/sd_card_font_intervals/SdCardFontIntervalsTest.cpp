@@ -310,7 +310,7 @@ void streamingChecks(const std::string& path) {
   }
   assert(arrayBytes() == 0);
 
-  // CrossInk's active-text refresh must survive the upstream merge port.
+  // DryInk's active-text refresh must survive the upstream merge port.
   fixture(path, {{0, table({{0x100, 0x100 + 999}})}});
   {
     SdCardFont f;

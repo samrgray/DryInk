@@ -335,7 +335,7 @@ uint16_t HalPowerManager::getBatteryPercentage() const {
   return _batteryCachedPercent / 10;
 }
 
-#if CROSSINK_BATTERY_DIAG_LOG
+#if DRYINK_BATTERY_DIAG_LOG
 bool HalPowerManager::getBatteryDiagnostics(BatteryDiagnostics& out, const ChargerStatus* observed) const {
 #if FREEINK_DEVICE_PICCO
   const BatterySampleLock lock(modeMutex);

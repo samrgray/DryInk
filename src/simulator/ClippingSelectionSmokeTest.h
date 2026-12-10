@@ -1,5 +1,5 @@
 #pragma once
-#if defined(SIMULATOR) && CROSSINK_APP_CAP_TOUCH
+#if defined(SIMULATOR) && DRYINK_APP_CAP_TOUCH
 class EpubReaderActivity;
 struct ClippingSelectionSmokeTest {
   static bool tick();

@@ -33,7 +33,7 @@ void require(bool ok, const char* what) {
 }  // namespace
 
 bool prepareReadingUploadSmokeTest() {
-  const char* server = std::getenv("CROSSINK_READING_TEST_SERVER");
+  const char* server = std::getenv("DRYINK_READING_TEST_SERVER");
   if (!server) return false;
   require(!KOREADER_STORE.getSyncStats() && !KOREADER_STORE.getSyncClippings(), "extensions default off");
   const auto load = [](const char* json) {
@@ -77,16 +77,16 @@ bool prepareReadingUploadSmokeTest() {
   KOREADER_STORE.setCredentials("smoke", "smoke-password");
   KOREADER_STORE.setServerUrl(server);
   // Sync Reading Stats appears only once the server is known to accept stats.
-  if (std::getenv("CROSSINK_READING_TEST_STATS_ENTRY") || std::getenv("CROSSINK_READING_TEST_SUPPORTED"))
+  if (std::getenv("DRYINK_READING_TEST_STATS_ENTRY") || std::getenv("DRYINK_READING_TEST_SUPPORTED"))
     KOREADER_STORE.setServerSupport(SyncServerSupport::SUPPORTED);
   KOREADER_STORE.setSendMetadata(true);
-  KOREADER_STORE.setSyncBehavior(std::getenv("CROSSINK_READING_TEST_ASK") ? KOReaderSyncBehavior::ASK_EVERY_TIME
+  KOREADER_STORE.setSyncBehavior(std::getenv("DRYINK_READING_TEST_ASK") ? KOReaderSyncBehavior::ASK_EVERY_TIME
                                                                           : KOReaderSyncBehavior::SMART);
-  KOREADER_STORE.setSyncStats(!std::getenv("CROSSINK_READING_TEST_DISABLED"));
-  KOREADER_STORE.setSyncClippings(!std::getenv("CROSSINK_READING_TEST_DISABLED"));
+  KOREADER_STORE.setSyncStats(!std::getenv("DRYINK_READING_TEST_DISABLED"));
+  KOREADER_STORE.setSyncClippings(!std::getenv("DRYINK_READING_TEST_DISABLED"));
   SETTINGS.trackReadingStats = 1;
 
-  if (std::getenv("CROSSINK_KOSYNC_SETTINGS_TEST")) {
+  if (std::getenv("DRYINK_KOSYNC_SETTINGS_TEST")) {
     KOREADER_STORE.setCustomHeader(0, "X-Proxy-Token", "fixture-secret");
     require(KOReaderSyncClient::authenticate() == KOReaderSyncClient::OK, "proxy authentication");
     KOReaderProgress remote;
@@ -163,15 +163,15 @@ bool prepareReadingUploadSmokeTest() {
     require(EpubReaderUtils::saveProgress(epub, 0, 2, 10), "restore local fixture");
   }
   require(!ReadingSyncUpload::prepareProgress("/read/unread.epub", progress), "unread book skipped");
-  if (std::getenv("CROSSINK_READING_TEST_MISSING_CACHE")) {
+  if (std::getenv("DRYINK_READING_TEST_MISSING_CACHE")) {
     Epub epub("/read/first.epub", "/.crosspoint");
     require(Storage.remove((epub.getCachePath() + "/book.bin").c_str()), "remove cached metadata");
   }
-  if (std::getenv("CROSSINK_READING_TEST_INVALID_BOOK")) {
+  if (std::getenv("DRYINK_READING_TEST_INVALID_BOOK")) {
     Epub epub("/read/first.epub", "/.crosspoint");
     require(EpubReaderUtils::saveProgress(epub, 999, 2, 10), "invalid saved chapter fixture");
   }
-  if (std::getenv("CROSSINK_READING_TEST_XTC")) {
+  if (std::getenv("DRYINK_READING_TEST_XTC")) {
     // XTC has no KOReader position; only its saved stats should sync.
     require(Storage.writeFile("/read/sub/comic.xtc", "XTC fixture"), "XTC fixture");
     const Xtc xtc("/read/sub/comic.xtc", "/.crosspoint");
@@ -190,7 +190,7 @@ bool prepareReadingUploadSmokeTest() {
                             UINT16_MAX, 1234) == ClippingStore::AddResult::Added,
           "clipping fixture");
   store.unload();
-  if (std::getenv("CROSSINK_READING_TEST_SKIP_CLIPPINGS")) {
+  if (std::getenv("DRYINK_READING_TEST_SKIP_CLIPPINGS")) {
     require(store.loadForBook("/read/sub/second.EPUB", "Fixture", "Writer", "epub"), "second clipping store");
     require(store.addClipping(0, 2, 2, 10, 1, 3, 4, "Chapter", UINT16_MAX, "Second book quote", UINT16_MAX, 1234) ==
                 ClippingStore::AddResult::Added,
@@ -209,7 +209,7 @@ bool prepareReadingUploadSmokeTest() {
   require(clippingSyncIdentity(1752300000, "hello", id) && std::strcmp(id, "00dd471ed33eb756") == 0,
           "SHA256 server identity vector");
   // Persisted history is independent of whether a saved position can be mapped.
-  if (const char* variant = std::getenv("CROSSINK_READING_TEST_PROGRESS_VARIANT")) {
+  if (const char* variant = std::getenv("DRYINK_READING_TEST_PROGRESS_VARIANT")) {
     for (const auto* path : {"/read/first.epub", "/read/sub/second.EPUB"}) {
       Epub epub(path, "/.crosspoint");
       const std::string primary = epub.getCachePath() + "/progress.bin";
@@ -230,7 +230,7 @@ bool prepareReadingUploadSmokeTest() {
       }
     }
   }
-  if (std::getenv("CROSSINK_READING_TEST_NO_STATS")) {
+  if (std::getenv("DRYINK_READING_TEST_NO_STATS")) {
     for (const auto* path : {"/read/first.epub", "/read/sub/second.EPUB"}) {
       Epub epub(path, "/.crosspoint");
       require(BookReadingStats::remove(epub.getCachePath()), "remove stats fixture");
@@ -238,8 +238,8 @@ bool prepareReadingUploadSmokeTest() {
     Storage.remove(StatsStorage::localPath("/.crosspoint/global_stats.bin").c_str());
     Storage.remove((StatsStorage::localPath("/.crosspoint/global_stats.bin") + ".bak").c_str());
   }
-  if (std::getenv("CROSSINK_READING_TEST_TRACKING_DISABLED")) SETTINGS.trackReadingStats = 0;
-  if (std::getenv("CROSSINK_READING_TEST_EMPTY_FOLDER")) {
+  if (std::getenv("DRYINK_READING_TEST_TRACKING_DISABLED")) SETTINGS.trackReadingStats = 0;
+  if (std::getenv("DRYINK_READING_TEST_EMPTY_FOLDER")) {
     for (const auto* path : {"/read/first.epub", "/read/sub/second.EPUB", "/read/unread.epub"})
       require(Storage.remove(path), "empty folder fixture");
   }

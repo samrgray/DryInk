@@ -1,6 +1,6 @@
 #pragma once
 
-#if defined(CROSSINK_LANGUAGE_BENCHMARK)
+#if defined(DRYINK_LANGUAGE_BENCHMARK)
 #include <Logging.h>
 #include <freertos/task.h>
 

@@ -36,7 +36,7 @@ def package(output: Path, version: str, benchmark: bool = False, template_output
     entries["README.md"] = (ROOT / "docs/languages.md").read_bytes()
     entries["manifest.json"] = (json.dumps({
         "firmware": version,
-        "format": "CrossInk flat YAML v1",
+        "format": "DryInk flat YAML v1",
         "sha256": {name: hashlib.sha256(data).hexdigest() for name, data in sorted(entries.items())},
     }, ensure_ascii=False, indent=2) + "\n").encode("utf-8")
     output.parent.mkdir(parents=True, exist_ok=True)

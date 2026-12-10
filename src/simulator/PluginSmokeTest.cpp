@@ -44,7 +44,7 @@ struct PluginCatalogSmokeTest {
     TouchRegistry::getInstance().beginFrame();
     activity.render(std::move(lock));
     TouchRegistry::getInstance().publish();
-    if (const char* directory = std::getenv("CROSSINK_PLUGIN_CAPTURES")) {
+    if (const char* directory = std::getenv("DRYINK_PLUGIN_CAPTURES")) {
       std::filesystem::create_directories(directory);
       const auto path = std::filesystem::path(directory) / (std::string(name) + ".pgm");
       FILE* file = std::fopen(path.c_str(), "wb");
@@ -68,7 +68,7 @@ struct PluginCatalogSmokeTest {
     require(false, "fixture plugin missing");
   }
   static void tick() {
-    if (std::getenv("CROSSINK_VERIFY_COPIED_KEYS")) {
+    if (std::getenv("DRYINK_VERIFY_COPIED_KEYS")) {
       uint8_t key[32];
       int64_t expiry;
       require(bookkey::read("/Books/protected256.epub", key, &expiry) == 0, "Copied key opened on another device");
@@ -143,7 +143,7 @@ struct PluginCatalogSmokeTest {
         require(home.getMenuItemCount() == 7, "OPDS still occupies a Home row");
       }
       capture(home, "home-all-actions");
-#if CROSSINK_APP_CAP_TOUCH
+#if DRYINK_APP_CAP_TOUCH
       bool settingsVisible = false;
       {
         RenderLock lock;
@@ -192,7 +192,7 @@ struct PluginCatalogSmokeTest {
         mappedInputManager.simulatorClearInputFrame();
         phase = -5;
       } else {
-#if CROSSINK_APP_CAP_TOUCH
+#if DRYINK_APP_CAP_TOUCH
         capture(menu, "file-transfer");
         freeink::ui::Interaction hit;
         bool found = false;
@@ -384,7 +384,7 @@ struct PluginCatalogSmokeTest {
         }
         mappedInputManager.simulatorClearInputFrame();
       }
-#if CROSSINK_APP_CAP_TOUCH
+#if DRYINK_APP_CAP_TOUCH
       else {
         int tapX = -1, tapY = -1;
         {
@@ -642,7 +642,7 @@ struct PluginCatalogSmokeTest {
         std::string token;
         require(pluginhttp::loadTokenFromFile("/plugins/json/token.json", "access_token", token) && token == "old",
                 "oversized token replaced previous value");
-#if CROSSINK_APP_CAP_TOUCH
+#if DRYINK_APP_CAP_TOUCH
         // Exercise the published touch target, then the normal main-loop download.
         freeink::ui::Interaction hit;
         bool found = false;

@@ -25,7 +25,7 @@ def run(program, installer, output):
             languages.mkdir(parents=True)
             cache = work / "flash.bin"
             env = dict(os.environ, SDL_VIDEODRIVER="dummy", CROSSPOINT_SIM_INPUT_SCRIPT="3000:QUIT",
-                       CROSSINK_LANGUAGE_FLASH=str(cache), CROSSINK_TEST_SD=str(work / "fs_"))
+                       DRYINK_LANGUAGE_FLASH=str(cache), DRYINK_TEST_SD=str(work / "fs_"))
             preference = {"language": "ZZ-CUSTOM", "languageCacheGeneration": 1}
             expected_code = "ZZ-CUSTOM"
             if case not in ("missing-cache", "numeric", "legacy-binary", "unfinished-save"):
@@ -108,7 +108,7 @@ def run_ui(program, output):
             if case == "english":
                 events.append("6500:UP")
             events += ["7000:ENTER", "14000:QUIT"]
-            env = dict(os.environ, SDL_VIDEODRIVER="dummy", CROSSINK_LANGUAGE_FLASH=str(work / "flash.bin"),
+            env = dict(os.environ, SDL_VIDEODRIVER="dummy", DRYINK_LANGUAGE_FLASH=str(work / "flash.bin"),
                        CROSSPOINT_SIM_INPUT_SCRIPT=";".join(events),
                        CROSSPOINT_SIM_SCREENSHOTS=f"6200:{output / (case + '-picker.bmp')}")
             log_path = output / f"ui-{case}.log"

@@ -6,7 +6,7 @@ nav_order: 5
 # Dictionary
 
 > [!TIP]
-> For the best experience, prepare your dictionary on a computer using CrossInk's web companion tool [Inky](https://inky.crossink.dev/#dictionary-tools). It prepares the files for faster lookups. A dictionary you have not prepared also works if its `.idx` file is uncompressed: the first lookup may take longer while the reader prepares it.
+> For the best experience, prepare your dictionary on a computer using DryInk's web companion tool [Inky](https://inky.crossink.dev/#dictionary-tools). It prepares the files for faster lookups. A dictionary you have not prepared also works if its `.idx` file is uncompressed: the first lookup may take longer while the reader prepares it.
 
 ## Supported Format
 
@@ -35,7 +35,7 @@ Example folder structure: `SDCARD/.dictionaries/Cambridge/*.dict`. Make sure the
 ### Preparing Compressed or Large Dictionaries
 
 Dictzip-compressed `.dict.dz` files work directly. Keep the matching uncompressed
-`.idx` alongside them. CrossInk decompresses only the selected entry to a temporary
+`.idx` alongside them. DryInk decompresses only the selected entry to a temporary
 SD file, then reuses it for paging. The file is removed when changing definitions
 or leaving the viewer. If both `.dict` and `.dict.dz` exist, `.dict` is preferred.
 
@@ -94,7 +94,7 @@ When you select a word, the reader searches for it in this order:
 
 1. **Direct match** - the cleaned word is searched first, preserving pointed headwords, capitalization preference, and existing NFC normalization. If it is absent, Hebrew niqqud and cantillation marks and basic Arabic vowel marks (U+064B–U+0650, U+0652, U+0670) are removed from the query and it is retried. Arabic shaddah, hamza, and maddah remain significant. Exact pointed spellings win when both pointed and unpointed headwords exist. Dictionary indexes and their sort order are unchanged; this fallback does not merge differently pointed headwords.
 2. **Stemming** - the reader automatically tries common word forms (plurals, verb conjugations, comparatives). For example, "running" finds "run".
-3. **Other installed dictionaries** - if the selected dictionary has no match, CrossInk searches the remaining dictionaries one at a time in alphabetical order by folder name. The first match opens and its dictionary name appears below the definition. Using **Switch Dictionary** limits that lookup to the dictionary you choose.
+3. **Other installed dictionaries** - if the selected dictionary has no match, DryInk searches the remaining dictionaries one at a time in alphabetical order by folder name. The first match opens and its dictionary name appears below the definition. Using **Switch Dictionary** limits that lookup to the dictionary you choose.
 4. **Alternate forms** - if any searched dictionary includes a synonym file and no match was found, a prompt appears. Press **Confirm** to search alternate forms, or **Back** to skip. Alternate forms also try the supplied spelling before the vowel-stripped fallback.
 5. **Suggestions** - if nothing matched, a list of similar words from the dictionary is shown. Select one to view its definition.
 6. **Not found** - if no matches or suggestions exist, a not-found message appears. Press **Back** to return to word-select, or **Confirm** to exit to the reader.
@@ -199,7 +199,7 @@ The dictionary font is used while a definition is open. Closing it returns to yo
 
 Built-in fonts can show some pronunciation symbols only approximately. If you see a filled diamond, choose an SD-card font that includes that character.
 
-You can download CrossInk's SD card catalog of fonts with pronunciation symbols included from [Inky](https://inky.crossink.dev/#downloads).
+You can download DryInk's SD card catalog of fonts with pronunciation symbols included from [Inky](https://inky.crossink.dev/#downloads).
 
 ---
 
@@ -207,7 +207,7 @@ You can download CrossInk's SD card catalog of fonts with pronunciation symbols 
 
 ### Inky
 
-CrossInk's companion app, [Inky](https://inky.crossink.dev/#dictionary-tools), prepares one StarDict dictionary at a time and prepares its files for fast lookups. It accepts either:
+DryInk's companion app, [Inky](https://inky.crossink.dev/#dictionary-tools), prepares one StarDict dictionary at a time and prepares its files for fast lookups. It accepts either:
 
 - an uncompressed dictionary folder; or
 - a `.zip`, `.tar.zst`, or `.rar` archive containing that folder or its dictionary files.

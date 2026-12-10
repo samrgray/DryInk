@@ -32,7 +32,7 @@ def run(program: Path) -> None:
         env.update(SDL_VIDEODRIVER="dummy", CROSSPOINT_SIM_SD=str(sd), CROSSPOINT_SIM_HTTP_PORT=str(port),
                    CROSSPOINT_SIM_SILENT_REBOOT_MAGIC=str(0xC1EAB007), CROSSPOINT_SIM_SILENT_REBOOT_TARGET="6",
                    CROSSPOINT_SIM_SILENT_REBOOT_PAYLOAD="2")
-        env.pop("CROSSINK_SIMULATOR_SMOKE_TEST", None)
+        env.pop("DRYINK_SIMULATOR_SMOKE_TEST", None)
         base = f"http://127.0.0.1:{port}"
         with (root / "simulator.log").open("w") as log:
             process = subprocess.Popen([str(program)], cwd=root, env=env, stdout=log, stderr=subprocess.STDOUT)

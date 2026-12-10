@@ -57,15 +57,15 @@ class BuildIdentityTest(unittest.TestCase):
         base = "https://assets.example.invalid/testing/abc/"
         function = MODULE["inject_download_endpoints"]
         env = Env()
-        with patch.dict(os.environ, {"CROSSINK_ASSET_BASE_URL": base}, clear=True):
+        with patch.dict(os.environ, {"DRYINK_ASSET_BASE_URL": base}, clear=True):
             function(env)
         self.assertEqual(len(env.defines), 1)
         self.assertEqual(env.defines[0][0], "ASSET_DOWNLOAD_BASE_URL")
         self.assertIn(base, env.defines[0][1])
         for invalid in ("http://host/", "https://host/no-slash", "https://host/../", "https://user:pass@host/", 'https://host/"bad/'):
-            with patch.dict(os.environ, {"CROSSINK_ASSET_BASE_URL": invalid}, clear=True):
+            with patch.dict(os.environ, {"DRYINK_ASSET_BASE_URL": invalid}, clear=True):
                 with self.assertRaises(ValueError): function(Env())
-        with patch.dict(os.environ, {"CROSSINK_ASSET_BASE_URL": ""}, clear=True):
+        with patch.dict(os.environ, {"DRYINK_ASSET_BASE_URL": ""}, clear=True):
             empty = Env(); function(empty)
             self.assertEqual(empty.defines, [])
 
@@ -75,17 +75,17 @@ class BuildIdentityTest(unittest.TestCase):
             env = Env(); function(env)
             self.assertEqual(env.defines, [])
         for base in ("http://fonts.example.com/", "https://fonts.example.com/custom/"):
-            with patch.dict(os.environ, {"CROSSINK_FONT_BASE_URL": base}, clear=True):
+            with patch.dict(os.environ, {"DRYINK_FONT_BASE_URL": base}, clear=True):
                 env = Env(); function(env)
                 self.assertEqual(len(env.defines), 1)
                 self.assertEqual(env.defines[0][0], "FONT_DOWNLOAD_BASE_URL")
                 self.assertIn(base, env.defines[0][1])
         for invalid in ("ftp://host/", "https://host/no-slash", "https://host/../",
                         "https://user:pass@host/", 'https://host/"bad/', "https://host/\n"):
-            with patch.dict(os.environ, {"CROSSINK_FONT_BASE_URL": invalid}, clear=True):
+            with patch.dict(os.environ, {"DRYINK_FONT_BASE_URL": invalid}, clear=True):
                 with self.assertRaises(ValueError): function(Env())
-        with patch.dict(os.environ, {"CROSSINK_ASSET_BASE_URL": "https://assets.example.com/",
-                                    "CROSSINK_FONT_BASE_URL": "http://fonts.example.com/"}, clear=True):
+        with patch.dict(os.environ, {"DRYINK_ASSET_BASE_URL": "https://assets.example.com/",
+                                    "DRYINK_FONT_BASE_URL": "http://fonts.example.com/"}, clear=True):
             env = Env(); function(env)
             self.assertEqual([item[0] for item in env.defines],
                              ["ASSET_DOWNLOAD_BASE_URL", "FONT_DOWNLOAD_BASE_URL"])
@@ -129,10 +129,10 @@ class BuildIdentityTest(unittest.TestCase):
                 self.assertEqual(pattern, "*src/util/BuildInfo.cpp")
                 _, scoped = callback(env, "BuildInfo.cpp")
                 names = [d[0] for d in env.defines if isinstance(d, tuple)]
-                self.assertNotIn("CROSSINK_GIT_SHA", names)
-                self.assertNotIn("CROSSINK_GIT_DIRTY", names)
-                self.assertNotIn("CROSSINK_VERSION", names)
-                self.assertIn("CROSSINK_GIT_SHA", dict(d for d in scoped if isinstance(d, tuple)))
+                self.assertNotIn("DRYINK_GIT_SHA", names)
+                self.assertNotIn("DRYINK_GIT_DIRTY", names)
+                self.assertNotIn("DRYINK_VERSION", names)
+                self.assertIn("DRYINK_GIT_SHA", dict(d for d in scoped if isinstance(d, tuple)))
                 captures.append((env.defines, scoped))
             self.assertEqual(captures[0][0], captures[1][0])
             self.assertNotEqual(captures[0][1], captures[1][1])
@@ -149,16 +149,16 @@ class BuildIdentityTest(unittest.TestCase):
         function(env)
         _, defines = env.middleware[0][0](env, "BuildInfo.cpp")
         values = dict(d for d in defines if isinstance(d, tuple))
-        self.assertIn("unknown", values["CROSSINK_SUPPORT_VERSION"])
-        self.assertIn("unknown", values["CROSSINK_SDK_SHA"])
+        self.assertIn("unknown", values["DRYINK_SUPPORT_VERSION"])
+        self.assertIn("unknown", values["DRYINK_SDK_SHA"])
         globals_["get_crossink_version"] = lambda _: "1.2.3"
         globals_["run_git_value"] = lambda *_: "a" * 40
         env = Env("x4-pro-simulator")
         function(env)
         _, defines = env.middleware[0][0](env, "BuildInfo.cpp")
         values = dict(d for d in defines if isinstance(d, tuple))
-        self.assertIn("1.2.3", values["CROSSINK_SUPPORT_VERSION"])
-        self.assertIn("a" * 40, values["CROSSINK_SDK_SHA"])
+        self.assertIn("1.2.3", values["DRYINK_SUPPORT_VERSION"])
+        self.assertIn("a" * 40, values["DRYINK_SDK_SHA"])
 
     def test_support_version_honors_release_override_and_rc_precedence(self):
         function = MODULE["inject_version"]
@@ -170,11 +170,11 @@ class BuildIdentityTest(unittest.TestCase):
                                        ("v1.6.3", "", "1.6.3"),
                                        ("1.6.2", "abc123", "1.6.1"),
                                        ("PRIVATE_VERSION", "", "unknown")):
-            with patch.dict(os.environ, {"CROSSINK_RELEASE_VERSION": release, "CROSSINK_RC_HASH": rc}):
+            with patch.dict(os.environ, {"DRYINK_RELEASE_VERSION": release, "DRYINK_RC_HASH": rc}):
                 env = Env("default")
                 function(env)
                 _, defines = env.middleware[0][0](env, "BuildInfo.cpp")
                 values = dict(d for d in defines if isinstance(d, tuple))
-                self.assertIn(expected, values["CROSSINK_SUPPORT_VERSION"])
+                self.assertIn(expected, values["DRYINK_SUPPORT_VERSION"])
 
 if __name__ == "__main__": unittest.main()

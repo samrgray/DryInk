@@ -37,7 +37,7 @@ extern GfxRenderer renderer;
 #include "util/BookCacheUtils.h"
 
 #if defined(FREEINK_DEVICE_X4PRO) && FREEINK_DEVICE_X4PRO && !ARDUINO_USB_MODE && !defined(SIMULATOR)
-#define CROSSINK_USB_RX_OVERFLOW_ENABLED
+#define DRYINK_USB_RX_OVERFLOW_ENABLED
 #include <USBCDC.h>
 #endif
 
@@ -59,8 +59,8 @@ constexpr const char* TEMP_UPLOAD_PATH = FilePublication::USB_SERIAL_STAGE;
 constexpr const char* INTERNAL_DIR = "/.crosspoint";
 constexpr const char* HIDDEN_ITEMS[] = {"System Volume Information", "XTCache"};
 
-#ifndef CROSSINK_FIRMWARE_DEVICE_TYPE
-#define CROSSINK_FIRMWARE_DEVICE_TYPE "unknown"
+#ifndef DRYINK_FIRMWARE_DEVICE_TYPE
+#define DRYINK_FIRMWARE_DEVICE_TYPE "unknown"
 #endif
 
 uint8_t commandMatchPos = 0;
@@ -73,7 +73,7 @@ std::string usbResumeBook;
 uint32_t usbBookSession = 0;
 bool usbSessionAtHome = false;
 
-#if defined(CROSSINK_USB_RX_OVERFLOW_ENABLED)
+#if defined(DRYINK_USB_RX_OVERFLOW_ENABLED)
 std::atomic<uint32_t> rxDroppedBytes{0};
 
 void onCdcEvent(void*, esp_event_base_t, int32_t eventId, void* eventData) {
@@ -84,7 +84,7 @@ void onCdcEvent(void*, esp_event_base_t, int32_t eventId, void* eventData) {
 #endif
 
 // Only native USB exposes the CDC overflow event used to reject incomplete uploads.
-#if defined(CROSSINK_USB_RX_OVERFLOW_ENABLED)
+#if defined(DRYINK_USB_RX_OVERFLOW_ENABLED)
 uint32_t rxOverflowCount() { return rxDroppedBytes.load(std::memory_order_relaxed); }
 
 bool rxOverflowedSince(const uint32_t snapshot, uint32_t& dropped) {
@@ -348,7 +348,7 @@ bool handleStatus() {
            "STATUS:protocol=1,progress_sync=1,sync_extras=1,sync_book_scope=1,sync_current=1,sync_reader=%s,device=%s,"
            "firmware=%s,"
            "free=%u,largest=%u\n",
-           reader, CROSSINK_FIRMWARE_DEVICE_TYPE, AppVersion::version(), ESP.getFreeHeap(), ESP.getMaxAllocHeap());
+           reader, DRYINK_FIRMWARE_DEVICE_TYPE, AppVersion::version(), ESP.getFreeHeap(), ESP.getMaxAllocHeap());
   return writeLine(response);
 }
 
@@ -450,12 +450,12 @@ void handleMkdir() {
 }
 
 void handleWrite() {
-#if defined(CROSSINK_USB_RX_OVERFLOW_ENABLED)
+#if defined(DRYINK_USB_RX_OVERFLOW_ENABLED)
   const uint32_t rxOverflowAtStart = rxOverflowCount();
 #endif
   char path[PATH_BUFFER_SIZE];
   if (!readNormalizedPath(path, sizeof(path))) return;
-#if defined(CROSSINK_USB_RX_OVERFLOW_ENABLED)
+#if defined(DRYINK_USB_RX_OVERFLOW_ENABLED)
   if (rxOverflowCount() != rxOverflowAtStart) {
     writeRxOverflowError(rxOverflowAtStart);
     return;
@@ -469,7 +469,7 @@ void handleWrite() {
   }
   const uint32_t expectedSize = readLe32(sizeBytes);
 
-#if defined(CROSSINK_USB_RX_OVERFLOW_ENABLED)
+#if defined(DRYINK_USB_RX_OVERFLOW_ENABLED)
   if (rxOverflowCount() != rxOverflowAtStart) {
     writeRxOverflowError(rxOverflowAtStart);
     return;
@@ -543,7 +543,7 @@ void handleWrite() {
       return;
     }
 
-#if defined(CROSSINK_USB_RX_OVERFLOW_ENABLED)
+#if defined(DRYINK_USB_RX_OVERFLOW_ENABLED)
     if (rxOverflowCount() != rxOverflowAtStart) {
       file.close();
       Storage.remove(TEMP_UPLOAD_PATH);
@@ -593,7 +593,7 @@ void handleWrite() {
     return;
   }
 
-#if defined(CROSSINK_USB_RX_OVERFLOW_ENABLED)
+#if defined(DRYINK_USB_RX_OVERFLOW_ENABLED)
   if (rxOverflowCount() != rxOverflowAtStart) {
     Storage.remove(TEMP_UPLOAD_PATH);
     writeRxOverflowError(rxOverflowAtStart);
@@ -1037,7 +1037,7 @@ int relaySyncHttp(void* context, const char* method, const char* endpoint, const
 }
 
 void registerUsbCdcOverflowHandler() {
-#if defined(CROSSINK_USB_RX_OVERFLOW_ENABLED)
+#if defined(DRYINK_USB_RX_OVERFLOW_ENABLED)
   logSerial.onEvent(onCdcEvent);
 #endif
 }

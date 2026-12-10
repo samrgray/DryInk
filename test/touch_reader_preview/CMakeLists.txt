@@ -19,5 +19,5 @@ target_link_libraries(TouchReaderPreviewModelTest PRIVATE
 gtest_discover_tests(TouchReaderPreviewModelTest)
 
 target_compile_definitions(TouchReaderPreviewModelTest PRIVATE
-  SIMULATOR CROSSINK_APP_CAP_TOUCH=0 CROSSINK_APP_CAP_USB_DRIVE=0
+  SIMULATOR DRYINK_APP_CAP_TOUCH=0 DRYINK_APP_CAP_USB_DRIVE=0
 )

@@ -21,7 +21,7 @@ english = generator.parse_yaml_file(str(source))
 keys = [key for key in english if key.startswith("STR_")]
 assert [entry["key"] for entry in catalog["entries"]] == keys
 assert catalog["sourceCommit"] == commit and catalog["status"] == "local-fixture"
-assert catalog["schemaVersion"] == 1 and catalog["format"] == "CrossInk flat YAML v1"
+assert catalog["schemaVersion"] == 1 and catalog["format"] == "DryInk flat YAML v1"
 assert catalog["englishSourceSha256"] == hashlib.sha256(source.read_bytes()).hexdigest()
 assert catalog["keysetSha256"] == hashlib.sha256(("\n".join(keys) + "\n").encode()).hexdigest()
 assert catalog["template"]["sha256"] == hashlib.sha256(artifacts["english_template.yaml"]).hexdigest()

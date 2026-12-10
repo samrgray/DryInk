@@ -110,7 +110,7 @@ and [web font upload #3717](https://github.com/crosspoint-reader/crosspoint-read
 Upstream accepts the `.otf` extension but its FreeInk SDK has no CFF (OpenType
 outline) driver, so extension support alone is not full OpenType support.
 
-CrossInk's S3 builds enable the SDK's CFF driver (`FREEINK_FONT_ENABLE_CFF`), so
+DryInk's S3 builds enable the SDK's CFF driver (`FREEINK_FONT_ENABLE_CFF`), so
 static OpenType CFF fonts really render, including CFF fonts named `.ttf`. The
 existing PSRAM feature gates, style metadata, font memory arenas, and
 content-based cache identities are kept. The font catalog version changed so old
@@ -153,7 +153,7 @@ when font availability changes.
 
 To run the host regression fixture, generate it with
 `python3 scripts/generate_publisher_font_epub.py /tmp/publisher-fonts.epub`, then run
-`CROSSINK_SIMULATOR_SMOKE_PUBLISHER_FONTS=1 python3 scripts/run_simulator_smoke_test.py --env x4-pro-simulator --no-build --book /tmp/publisher-fonts.epub --status-bar-captures /tmp/publisher-font-captures`.
+`DRYINK_SIMULATOR_SMOKE_PUBLISHER_FONTS=1 python3 scripts/run_simulator_smoke_test.py --env x4-pro-simulator --no-build --book /tmp/publisher-fonts.epub --status-bar-captures /tmp/publisher-font-captures`.
 Build `x4-pro-simulator` first. This checks modes, portrait/landscape layout,
 page-cache round trips, font identity invalidation, saved settings migration,
 menu choices and reader-session cleanup;

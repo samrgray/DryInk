@@ -420,7 +420,7 @@ KOReaderSyncClient::Error KOReaderSyncClient::authenticate() {
   }
   http.end();
   // KOSync-compatible implementations use different successful 2xx codes.
-  // Keep CrossInk's validation of the reference server's 200 JSON response.
+  // Keep DryInk's validation of the reference server's 200 JSON response.
   if (isSuccessfulHttpCode(httpCode)) return request.finish(OK);
   if (httpCode == 401) return request.finish(AUTH_FAILED);
   return request.finish(SERVER_ERROR);
@@ -545,7 +545,7 @@ void fillProgressJson(JsonObject item, const KOReaderProgress& progress) {
   item["progress"] = progress.progress;
   item["percentage"] = progress.percentage;
   item["device"] = progress.device;
-  // Before per-reader ids every CrossInk reader sent "crossink-device"; the
+  // Before per-reader ids every DryInk reader sent "crossink-device"; the
   // server compares a reader's first write against that shared row. Only a
   // server confirmed to be CrossPoint Sync (default or self-hosted) gets the
   // per-reader id, which its change feed needs: other KOSync servers keep the

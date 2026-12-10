@@ -1370,7 +1370,7 @@ CssStyle CssParser::parseInlineStyle(std::string_view styleValue) { return parse
 
 // Cache serialization
 
-// Cache file name (magic + version identify Crossink-owned CSS rule caches)
+// Cache file name (magic + version identify DryInk-owned CSS rule caches)
 constexpr char rulesCache[] = "/css_rules.cache";
 constexpr char rulesCacheTmp[] = "/css_rules.cache.tmp";
 constexpr char rulesCacheBackup[] = "/css_rules.cache.bak";
@@ -1616,7 +1616,7 @@ bool CssParser::lookupArenaRule(std::string_view selector, CssStyle& outStyle) c
 }
 
 void CssParser::clearDiskRuleMemo() const {
-#ifdef CROSSINK_CSS_PROFILE
+#ifdef DRYINK_CSS_PROFILE
   if (diskRuleMemoHits_ || diskRuleReads_)
     LOG_INF("CSS", "Disk selector memo: hits=%u reads=%u bytes=%u", diskRuleMemoHits_, diskRuleReads_,
             diskRuleMemo_ ? unsigned(sizeof(DiskRuleMemoEntry) * DISK_RULE_MEMO_COUNT) : 0U);
@@ -1652,7 +1652,7 @@ bool CssParser::lookupRule(std::string_view selector, CssStyle& outStyle) const 
       const auto& entry = diskRuleMemo_[i];
       if (entry.length == selector.size() && SvEqual{}(std::string_view(entry.selector, entry.length), selector)) {
         outStyle = entry.style;
-#ifdef CROSSINK_CSS_PROFILE
+#ifdef DRYINK_CSS_PROFILE
         ++diskRuleMemoHits_;
 #endif
         return true;
@@ -1663,7 +1663,7 @@ bool CssParser::lookupRule(std::string_view selector, CssStyle& outStyle) const 
   auto it = std::lower_bound(cacheRuleOffsets_.begin(), cacheRuleOffsets_.end(), h,
                              [](const SelectorEntry& e, const uint32_t key) { return e.hash < key; });
   for (; it != cacheRuleOffsets_.end() && it->hash == h; ++it) {
-#ifdef CROSSINK_CSS_PROFILE
+#ifdef DRYINK_CSS_PROFILE
     ++diskRuleReads_;
 #endif
     if (readRuleFromDiskAtOffset(it->offset, selector, outStyle)) {

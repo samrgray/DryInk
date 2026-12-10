@@ -21,7 +21,7 @@ def parse_args():
     mode.add_argument('--check', action='store_true', help='Build and compare against S3 without uploading')
     parser.add_argument('--assets', choices=['both', 'languages', 'hyphenation'], default='both',
                         help='Which assets to build/check/publish (default: both)')
-    parser.add_argument('--channel', choices=['stable', 'rc'], help='Defaults to rc with CROSSINK_RC_HASH or version ending in -RC, otherwise stable')
+    parser.add_argument('--channel', choices=['stable', 'rc'], help='Defaults to rc with DRYINK_RC_HASH or version ending in -RC, otherwise stable')
     parser.add_argument('--bucket', default=os.environ.get('LANGUAGE_S3_BUCKET', 'crossink-languages'))
     parser.add_argument('--region', default=os.environ.get('AWS_REGION', 'us-east-1'))
     parser.add_argument('--prefix', default='v1')
@@ -336,7 +336,7 @@ def main():
     elif args.prepare_release:
         version, args.channel = prepared_release_identity(args.prepare_release, args.source_commit, commit, args.channel)
     elif args.channel is None:
-        args.channel = 'rc' if os.environ.get('CROSSINK_RC_HASH') or version.endswith('-RC') else 'stable'
+        args.channel = 'rc' if os.environ.get('DRYINK_RC_HASH') or version.endswith('-RC') else 'stable'
     bundles = []
     if args.assets in ('both', 'languages'):
         bundles.append(build_languages(version, commit))

@@ -33,7 +33,7 @@ class FontCacheManager {
   // The FontDecompressor pointer, needed by GfxRenderer::getGlyphBitmap()
   FontDecompressor* getDecompressor() const { return fontDecompressor_; }
 
-#if CROSSINK_SCALABLE_FONTS
+#if DRYINK_SCALABLE_FONTS
   // Fixed scratch owned by the reader, not the stack. No page/font pointers survive a tick.
   struct IdleScalableJob {
     uint32_t codepoints[512] = {};
@@ -54,7 +54,7 @@ class FontCacheManager {
     explicit PrewarmScope(FontCacheManager& manager, PreparationPolicy policy);
     ~PrewarmScope();
     bool endScanAndPrewarm();
-#if CROSSINK_SCALABLE_FONTS
+#if DRYINK_SCALABLE_FONTS
     void endScanForIdle(IdleScalableJob& job);
 #endif
     PrewarmScope(PrewarmScope&& other) noexcept;

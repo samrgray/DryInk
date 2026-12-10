@@ -178,7 +178,7 @@ class KOReaderSyncClient {
   // This reader's own device id ("crossink-<mac>"), shared by progress, stats
   // and clippings uploads. Each reader gets its own server progress row, so the
   // change feed can leave out a reader's own writes without hiding another
-  // CrossInk reader's progress.
+  // DryInk reader's progress.
   static bool readerId(char* out, size_t capacity);
 
   /** HTTP status code from the last request (for diagnostics). */

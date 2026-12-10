@@ -1,6 +1,6 @@
 #include "TtfRenderOptionsActivity.h"
 
-#if CROSSINK_SCALABLE_FONTS
+#if DRYINK_SCALABLE_FONTS
 
 #include <GfxRenderer.h>
 #include <I18n.h>

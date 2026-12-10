@@ -167,7 +167,7 @@ void UITheme::rebuildMetricVariants() {
 const ThemeMetrics& UITheme::getMetrics() const {
   const uint8_t setting = SETTINGS.displayStatusBarTextSize;
   const size_t size = setting < 3 ? setting : 0;
-#if CROSSINK_APP_CAP_TOUCH
+#if DRYINK_APP_CAP_TOUCH
   // Touch initializes after static construction on some profiles. Both sets
   // already exist, so this lookup never mutates a published metric object.
   return metricVariants[size + (gpio.hasTouch() ? 3 : 0)];

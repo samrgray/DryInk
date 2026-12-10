@@ -11,8 +11,8 @@
 #include "CrossPointSettings.h"
 #include "DeviceCapabilities.h"
 #include "GlobalActions.h"
-#if CROSSINK_APP_CAP_TOUCH
-#include <CrossInkHalFrontlight.h>
+#if DRYINK_APP_CAP_TOUCH
+#include <DryInkHalFrontlight.h>
 
 #include "components/TouchRegistry.h"
 #endif
@@ -314,7 +314,7 @@ bool MappedInputManager::shouldMirrorPowerAsConfirmHold() const {
          !isPowerButtonActionAvailableOutsideReader(static_cast<CrossPointSettings::SHORT_PWRBTN>(SETTINGS.longPwrBtn));
 }
 
-#if CROSSINK_APP_CAP_TOUCH
+#if DRYINK_APP_CAP_TOUCH
 bool MappedInputManager::touchInputEnabled() const {
   // Picco locks touch across the app, but explicitly opened reader controls
   // must remain usable so the Up + Down recovery menu can re-enable touch.
@@ -938,7 +938,7 @@ bool MappedInputManager::wasReleased(const Button button) const {
       return true;
     }
 
-#if CROSSINK_APP_CAP_TOUCH
+#if DRYINK_APP_CAP_TOUCH
     if (!simulatedRelease && !mapButton(button, &HalGPIO::wasReleased) &&
         !wasFrontButtonHintTapped(mappedFrontButtonFor(button))) {
       return false;
@@ -1064,7 +1064,7 @@ bool MappedInputManager::hasPendingActivity() const {
   for (size_t i = 0; i < BUTTON_COUNT; ++i) {
     if (simulatorPressed[i] || simulatorReleased[i]) return true;
   }
-#if CROSSINK_APP_CAP_TOUCH
+#if DRYINK_APP_CAP_TOUCH
   if (simulatorTouch.pressed || simulatorTouch.pressedThisFrame || simulatorTouch.releasedThisFrame) return true;
 #endif
 #endif
@@ -1073,7 +1073,7 @@ bool MappedInputManager::hasPendingActivity() const {
   for (size_t i = 0; i < BUTTON_COUNT; ++i) {
     if (isPhysicalPressed(static_cast<Button>(i)) || injectedReleases[i]) return true;
   }
-#if CROSSINK_APP_CAP_TOUCH
+#if DRYINK_APP_CAP_TOUCH
   float x = 0, y = 0;
   return gpio.wasTouchActivity() || gpio.isTouchHeldAt(x, y);
 #else
@@ -1087,7 +1087,7 @@ bool MappedInputManager::wasAnyPressed() const {
     return true;
   }
 #endif
-#if CROSSINK_APP_CAP_TOUCH
+#if DRYINK_APP_CAP_TOUCH
   int id = -1;
   if (wasRegistryTargetTouchedDown(TouchRegistry::Kind::Button, id)) {
     return true;
@@ -1102,7 +1102,7 @@ bool MappedInputManager::wasAnyReleased() const {
     return true;
   }
 #endif
-#if CROSSINK_APP_CAP_TOUCH
+#if DRYINK_APP_CAP_TOUCH
   int id = -1;
   if (wasRegistryTargetTapped(TouchRegistry::Kind::Button, id)) {
     return true;
@@ -1121,7 +1121,7 @@ uint32_t MappedInputManager::buttonSampleTime() const {
 
 unsigned long MappedInputManager::getHeldTime() const {
   unsigned long heldTime = gpio.getHeldTime();
-#if CROSSINK_APP_CAP_TOUCH
+#if DRYINK_APP_CAP_TOUCH
   if (!gpio.wasAnyPressed() && !gpio.wasAnyReleased() && touchHeldOverrideValid &&
       millis() - touchHeldOverrideAt <= TOUCH_HELD_OVERRIDE_WINDOW_MS) {
     heldTime = touchHeldOverrideMs;
@@ -1232,7 +1232,7 @@ int MappedInputManager::getPressedFrontButton() const {
   if (gpio.wasPressed(HalGPIO::BTN_RIGHT)) {
     return HalGPIO::BTN_RIGHT;
   }
-#if CROSSINK_APP_CAP_TOUCH
+#if DRYINK_APP_CAP_TOUCH
   int id = -1;
   if (wasRegistryTargetTouchedDown(TouchRegistry::Kind::Button, id) && id >= HalGPIO::BTN_BACK &&
       id <= HalGPIO::BTN_RIGHT) {
@@ -1257,7 +1257,7 @@ int MappedInputManager::getReleasedFrontButton() const {
   if (gpio.wasReleased(HalGPIO::BTN_RIGHT)) {
     return HalGPIO::BTN_RIGHT;
   }
-#if CROSSINK_APP_CAP_TOUCH
+#if DRYINK_APP_CAP_TOUCH
   int id = -1;
   if (wasRegistryTargetTapped(TouchRegistry::Kind::Button, id) && id >= HalGPIO::BTN_BACK && id <= HalGPIO::BTN_RIGHT) {
     return id;
@@ -1292,7 +1292,7 @@ void MappedInputManager::simulatorClearInputFrame() {
   }
   simulatorPressed.fill(false);
   simulatorReleased.fill(false);
-#if CROSSINK_APP_CAP_TOUCH
+#if DRYINK_APP_CAP_TOUCH
   const bool suppressedContactReleased = suppressSimulatedTouchContact && simulatorTouch.releasedThisFrame;
   simulatorTouch.pressedThisFrame = false;
   simulatorTouch.releasedThisFrame = false;
@@ -1304,7 +1304,7 @@ void MappedInputManager::simulatorClearInputFrame() {
 #endif
 }
 
-#if CROSSINK_APP_CAP_TOUCH
+#if DRYINK_APP_CAP_TOUCH
 void MappedInputManager::simulatorInjectTouchDown(const int x, const int y) {
   simulatorTouch.pressed = true;
   simulatorTouch.pressedThisFrame = true;

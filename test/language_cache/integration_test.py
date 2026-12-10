@@ -15,14 +15,14 @@ with tempfile.TemporaryDirectory(prefix="crossink-language-") as temporary:
     base = Path(temporary)
     languages = base / "sd/.crossink/languages"
     languages.mkdir(parents=True)
-    env = dict(os.environ, CROSSINK_TEST_SD=str(base / "sd"), CROSSINK_LANGUAGE_FLASH=str(base / "flash.bin"))
+    env = dict(os.environ, DRYINK_TEST_SD=str(base / "sd"), DRYINK_LANGUAGE_FLASH=str(base / "flash.bin"))
 
     def run(*args):
         result = subprocess.run([binary, *map(str, args)], env=env, text=True, capture_output=True)
         assert result.returncode == 0, (args, result.stdout, result.stderr)
         return result.stdout.strip()
 
-    # CrossPoint's namespace must never be discovered as a CrossInk source.
+    # CrossPoint's namespace must never be discovered as a DryInk source.
     foreign = base / "sd/.crosspoint/languages"
     foreign.mkdir(parents=True)
     (foreign / "foreign.yaml").write_text(
@@ -57,11 +57,11 @@ with tempfile.TemporaryDirectory(prefix="crossink-language-") as temporary:
     assert run("boot", "ZZ-CUSTOM").startswith("EN|English|Settings|")
     sd_cache = base / "sd/.crosspoint/asset-cache.bin"
     assert not sd_cache.exists()
-    env["CROSSINK_TEST_BATCHED_INSTALL"] = "1"
+    env["DRYINK_TEST_BATCHED_INSTALL"] = "1"
     # Use a real multi-string language so per-string syncs would exceed the cap.
     sample.write_text(sample.read_text() + 'STR_BACK: "Retour"\nSTR_CANCEL: "Annuler"\n')
     assert run("install", "EN", 0, "/.crossink/languages/custom.yaml") == "ZZ-CUSTOM|1"
-    del env["CROSSINK_TEST_BATCHED_INSTALL"]
+    del env["DRYINK_TEST_BATCHED_INSTALL"]
     assert (base / "flash.bin").read_bytes() == factory_flash
     assert run("boot", "ZZ-CUSTOM", 1) == "ZZ-CUSTOM|My language|Custom settings|1"
     original_source = sample.read_text()
@@ -76,11 +76,11 @@ with tempfile.TemporaryDirectory(prefix="crossink-language-") as temporary:
     # marker reached disk but its sync reported failure.
     sample.write_text(original_source.replace("Custom settings", "Replacement settings"))
     for failure in (1, 2, 3):
-        env["CROSSINK_TEST_FAIL_SYNC"] = str(failure)
+        env["DRYINK_TEST_FAIL_SYNC"] = str(failure)
         rejected = subprocess.run([binary, "install", "ZZ-CUSTOM", "1", "/.crossink/languages/custom.yaml"],
                                   env=env, capture_output=True)
         assert rejected.returncode == 5, (failure, rejected.stdout, rejected.stderr)
-        del env["CROSSINK_TEST_FAIL_SYNC"]
+        del env["DRYINK_TEST_FAIL_SYNC"]
         assert sd_cache.read_bytes()[:-0x10000] == old_sd[:-0x10000]
         assert run("boot", "ZZ-CUSTOM", 1) == "ZZ-CUSTOM|My language|Custom settings|1"
         sd_cache.write_bytes(old_sd)
@@ -154,7 +154,7 @@ with tempfile.TemporaryDirectory(prefix="crossink-language-") as temporary:
     # Duplicate identities remain visible and disabled, not arbitrarily selected.
     shutil.copy2(languages / "french.yaml", languages / "french-copy.yaml")
     assert any(line.startswith("FR|") and "|1|" in line for line in run("scan").splitlines())
-    result = subprocess.run([binary, "scan"], env=dict(env, CROSSINK_TEST_DIRECTORY_OOM="1"),
+    result = subprocess.run([binary, "scan"], env=dict(env, DRYINK_TEST_DIRECTORY_OOM="1"),
                             text=True, capture_output=True)
     assert result.returncode == 5 and "out of memory" in result.stderr, result
     # All starter files fit the fixed arena together. Long user-controlled

@@ -6,12 +6,12 @@
 
 // Current button-only images target X3/X4/X4 Classic. Use the image capability
 // so a failed touch probe on another device cannot advertise front buttons.
-inline constexpr bool deviceHasFrontButtons() { return !CROSSINK_APP_CAP_TOUCH; }
+inline constexpr bool deviceHasFrontButtons() { return !DRYINK_APP_CAP_TOUCH; }
 
 // Picco's physical slide switch locks screen input across the whole app.
 // Host tests can exercise this policy without enabling Picco hardware drivers.
 inline constexpr bool deviceUsesGlobalTouchscreenLock() {
-#if FREEINK_DEVICE_PICCO || (defined(SIMULATOR) && defined(CROSSINK_SIMULATOR_GLOBAL_TOUCHSCREEN_LOCK))
+#if FREEINK_DEVICE_PICCO || (defined(SIMULATOR) && defined(DRYINK_SIMULATOR_GLOBAL_TOUCHSCREEN_LOCK))
   return true;
 #else
   return false;
@@ -38,7 +38,7 @@ inline bool deviceUsesHorizontalSideButtonsForMenus(const HalGPIO& gpio) {
 
 inline bool deviceUsesSideButtonHintGutters(const HalGPIO& gpio) {
   if (!deviceHasEdgeSideButtons(gpio)) return false;
-#if CROSSINK_APP_CAP_TOUCH
+#if DRYINK_APP_CAP_TOUCH
   return !gpio.hasTouch();
 #else
   return true;
@@ -53,7 +53,7 @@ inline bool deviceSupportsSideButtonChord(const HalGPIO& gpio) {
 #if FREEINK_DEVICE_EEGO_A4
   // EEGO reserves Up + Down for a hardware reset.
   return false;
-#elif CROSSINK_APP_DEVICE_X4CLASSIC || defined(SIMULATOR_DEVICE_X4_CLASSIC)
+#elif DRYINK_APP_DEVICE_X4CLASSIC || defined(SIMULATOR_DEVICE_X4_CLASSIC)
   return true;
 #else
   return gpio.hasTouch();

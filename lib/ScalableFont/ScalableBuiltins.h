@@ -1,5 +1,5 @@
 #pragma once
-#if CROSSINK_SCALABLE_FONTS
+#if DRYINK_SCALABLE_FONTS
 class GfxRenderer;
 void ensureScalableBuiltinFamily(GfxRenderer& renderer, unsigned family);
 int scalableBuiltinFontId(int legacyId);

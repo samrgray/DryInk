@@ -12,7 +12,7 @@
 #include "CrossPointSettings.h"
 #include "util/DictionaryLookupController.h"
 #include "util/WordSelectNavigator.h"
-#if CROSSINK_APP_CAP_TOUCH
+#if DRYINK_APP_CAP_TOUCH
 #include "components/TextSelectionOverlay.h"
 #endif
 
@@ -64,7 +64,7 @@ class DictionaryWordSelectActivity final : public Activity {
   }
 
   bool blocksGlobalInput() const override {
-#if CROSSINK_APP_CAP_TOUCH
+#if DRYINK_APP_CAP_TOUCH
     return touchSelectionActive_;
 #else
     return false;
@@ -150,7 +150,7 @@ class DictionaryWordSelectActivity final : public Activity {
   char dictionaryFontFamilyName_[64] = "";
   uint8_t dictionaryFontPointSize_ = 0;
   uint8_t wordHoldAction_;
-#if CROSSINK_APP_CAP_TOUCH
+#if DRYINK_APP_CAP_TOUCH
   bool touchSelectionActive_ = false;
   bool touchLookupEnabled_ = false;
   bool ignoreTouchUntilRelease_ = false;

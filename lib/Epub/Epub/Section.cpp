@@ -72,7 +72,7 @@ constexpr size_t LOW_MEMORY_SECTION_HTML_STREAM_CHUNK_SIZE = 1024;
 
 uint32_t wordLayoutIdentity(const ReaderRenderSpec& spec, const std::string& language) {
   uint32_t identity = spec.hyphenationEnabled ? Hyphenator::patternIdentity(language) : 0u;
-#if CROSSINK_SCALABLE_FONTS
+#if DRYINK_SCALABLE_FONTS
   // Cached drop caps store their source font size and the width reserved for wrapping.
   if (spec.embeddedStyle && spec.renderMode != EpubRenderMode::Light) identity ^= 0xD40C4401u;
 #else
@@ -249,7 +249,7 @@ void Section::releaseBuildFile() {
   }
 }
 
-#if CROSSINK_SCALABLE_FONTS
+#if DRYINK_SCALABLE_FONTS
 uint32_t Section::publisherBodyFontFamily() {
   // The incremental parser may own this HTML reader. Release it before probing;
   // it resumes from its saved offset on the next build step.

@@ -11,7 +11,7 @@ This guide describes the dictionary implementation currently shipped on this bra
 | `.ifo` | Recommended | Metadata and `sametypesequence` used to interpret definition fields |
 | `.syn` | Optional | Alternate forms mapped to `.idx` ordinals |
 | `.idx.oft` / `.syn.oft` | Optional | Coarse page offsets used to narrow a scan |
-| `.idx.oft.cspt` / `.syn.oft.cspt` | Optional | CrossInk prefix indexes used as the fastest lookup path |
+| `.idx.oft.cspt` / `.syn.oft.cspt` | Optional | DryInk prefix indexes used as the fastest lookup path |
 | `.syn.qidx` | Generated | Sampled offsets for unprepared synonym lists |
 | `.qidx` | Generated | Disposable sampled index built by the device when `.idx` has no prepared accelerator |
 
@@ -28,7 +28,7 @@ Dictionary discovery is implemented by `DictionaryRegistry`. It checks `/.dictio
 3. Fall back to the device-generated `.qidx` sampled index.
 4. Fall back to scanning `.idx` from the beginning if the sidecar cannot be read or written.
 
-`Dictionary::resolveAltForm` uses `.syn.oft.cspt`, then `.syn.oft`, then a device-generated `.syn.qidx`. Without a usable index it can still scan the synonym list. The matched synonym names an exact entry number in `.idx`. CrossInk seeks to the nearest `.idx.oft` or `.qidx` sample and reads that entry’s headword and definition range together. `Dictionary::findSimilar` uses `.idx.oft` when available and otherwise uses `.qidx` to scan a bounded neighborhood. If neither index accelerator is usable, spelling suggestions are skipped so a large dictionary cannot block the reader UI; direct lookup still works with the uncompressed `.dict` and `.idx` files.
+`Dictionary::resolveAltForm` uses `.syn.oft.cspt`, then `.syn.oft`, then a device-generated `.syn.qidx`. Without a usable index it can still scan the synonym list. The matched synonym names an exact entry number in `.idx`. DryInk seeks to the nearest `.idx.oft` or `.qidx` sample and reads that entry’s headword and definition range together. `Dictionary::findSimilar` uses `.idx.oft` when available and otherwise uses `.qidx` to scan a bounded neighborhood. If neither index accelerator is usable, spelling suggestions are skipped so a large dictionary cannot block the reader UI; direct lookup still works with the uncompressed `.dict` and `.idx` files.
 
 `.qidx` uses a 20-byte little-endian header containing `QIDX`, format version, sample interval, sample count, and source `.idx` size, followed by the byte offset of every 256th `.idx` entry. It is written through a temporary file and installed only after the complete scan succeeds. The sibling `.syn.qidx` uses the same format and samples its own `.syn` source. Each is rebuilt independently when its header is invalid or its source size changes.
 
@@ -89,7 +89,7 @@ and size catalog in `lib/EpdFont/scripts/sd-fonts.yaml`, then adds the broad
 IPA, combining-mark, and reader ranges needed by dictionary definitions before
 delegating to `build-sd-fonts.py`. It packages each generated family as a ZIP.
 
-Install the font-builder dependencies and run it from the CrossInk repository
+Install the font-builder dependencies and run it from the DryInk repository
 root:
 
 ```bash
@@ -131,7 +131,7 @@ The wrapper does not change `sd-fonts.yaml`; it creates a temporary transformed
 catalog for the shared builder. If a family is changed or removed, use
 `--clean` so stale files cannot be mistaken for current output.
 
-## CrossInk Prefix Index (`.cspt`)
+## DryInk Prefix Index (`.cspt`)
 
 Both `.idx.oft.cspt` and `.syn.oft.cspt` use the same format:
 

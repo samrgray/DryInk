@@ -307,7 +307,7 @@ class SettingsActivity final : public Activity {
   uint8_t languageDownloadRow = 0;  // Index into LANGUAGE_CODES of the tapped download row.
   mutable char languageDownloadLabel[256] = {};
   char languageRuntimeNote[96] = {};
-#if CROSSINK_SCALABLE_FONTS
+#if DRYINK_SCALABLE_FONTS
   std::vector<FilenameFontSystem::Family> filenameFontNames;
   char pendingFilenameFont[64] = {};
   bool filenameFontSelectionPending = false;
@@ -378,7 +378,7 @@ class SettingsActivity final : public Activity {
   int simulatorCategoryIndex() const { return selectedCategoryIndex; }
   int simulatorSelectedIndex() const { return selectedSettingIndex; }
   bool simulatorOptionPopupActive() const { return optionPopup.isActive(); }
-#if CROSSINK_SCALABLE_FONTS
+#if DRYINK_SCALABLE_FONTS
   const std::vector<FilenameFontSystem::Family>& simulatorFilenameFontNames() const { return filenameFontNames; }
 #endif
   freeink::ui::Rect simulatorSafeRect() const { return app.device().safeRect(); }

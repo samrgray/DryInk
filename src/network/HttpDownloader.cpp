@@ -379,7 +379,7 @@ HttpDownloader::DownloadError runGetWolfSsl(const std::string& url, const std::s
       return HttpDownloader::HTTP_ERROR;
     }
     // Replace SecureHttpClient's built-in User-Agent so strict servers receive
-    // exactly one header while retaining CrossInk's device/version identity.
+    // exactly one header while retaining DryInk's device/version identity.
     http.setUserAgent(AppVersion::userAgent());
     if (sink.headers && currentParsed &&
         HttpRedirectPolicy::shouldSendAuthorization(currentOrigin, credentialOrigin, true)) {

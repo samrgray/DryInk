@@ -2702,7 +2702,7 @@ void CrossPointWebServer::handleFontList() const {
     yield();
   }
 
-#if CROSSINK_SCALABLE_FONTS
+#if DRYINK_SCALABLE_FONTS
   json.append("],\"ttfSupported\":true,\"maxFamilies\":");
 #else
   json.append("],\"ttfSupported\":false,\"maxFamilies\":");
@@ -2791,7 +2791,7 @@ void CrossPointWebServer::handleFontUploadData() {
 
       // Validate the complete file after closing it; multipart chunks may
       // split the signature at any byte boundary.
-#if CROSSINK_SCALABLE_FONTS
+#if DRYINK_SCALABLE_FONTS
       const auto& path = fontUpload.filePath;
       if (fontfiles::isScalable(path.c_str()) &&
           fontUpload.bytesWritten + fontUpload.bufferPos + upload.currentSize > 2 * 1024 * 1024) {
