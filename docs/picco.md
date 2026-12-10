@@ -11,13 +11,24 @@ with adjustable brightness and warmth.
 ## Slide switch
 
 Open **Settings > Controls > Slide Switch** and choose **Frontlight**,
-**Reader Dark Mode**, **Toggle Touchscreen**, or **Tilt Page Turn**.
+**Reader Dark Mode**, **Toggle Touchscreen**, **Tilt Page Turn**, or
+**Lock All Touch**.
 Moving the switch in either direction toggles that feature. The switch's
 physical position does not mean on or off.
 
 Starting, waking, or restarting the reader does not toggle the feature.
 Changing the assignment also leaves it alone until you next move the switch.
 Moving the switch during sleep is ignored when the reader wakes.
+
+**Toggle Touchscreen** and **Lock All Touch** both turn the touchscreen off
+everywhere: swipes, taps, and the edge gestures for Home, Back, the frontlight
+panel, and the Reader Menu all stop working. They differ in menus that you open
+with the buttons:
+
+- **Toggle Touchscreen** keeps touch working in the Reader Menu, the frontlight
+  panel, and confirmation prompts, so you can turn it back on from there.
+- **Lock All Touch** blocks touch in those menus too. Move the switch again, or
+  press **Up + Down**, to turn touch back on.
 
 ## Touch and frontlight
 
