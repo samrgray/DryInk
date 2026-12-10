@@ -108,7 +108,7 @@ void forEachBaseSetting(SettingVisitor visitor, void* context) {
       StrId::STR_PARA_ALIGNMENT, &CrossPointSettings::paragraphAlignment,
       {StrId::STR_JUSTIFY, StrId::STR_DIR_LEFT, StrId::STR_CENTER, StrId::STR_DIR_RIGHT, StrId::STR_BOOK_S_STYLE},
       "paragraphAlignment", StrId::STR_CAT_READER));
-#if CROSSINK_SCALABLE_FONTS
+#if DRYINK_SCALABLE_FONTS
   add(SettingInfo::Enum(StrId::STR_PUBLISHER_FONTS, &CrossPointSettings::publisherFonts,
                         {StrId::STR_OFF, StrId::STR_PUBLISHER_FONTS_ACCENTS, StrId::STR_PUBLISHER_FONTS_ALL},
                         "publisherFonts", StrId::STR_CAT_READER));
@@ -151,7 +151,7 @@ void forEachBaseSetting(SettingVisitor visitor, void* context) {
                         StrId::STR_CAT_READER));
 
   // --- Controls ---
-#if CROSSINK_APP_CAP_TOUCH
+#if DRYINK_APP_CAP_TOUCH
   add(SettingInfo::Enum(StrId::STR_WORD_HOLD_ACTION, &CrossPointSettings::wordHoldAction,
                         {StrId::STR_LOOKUP_SHORT, StrId::STR_CLIP, StrId::STR_ASK}, "wordHoldAction",
                         StrId::STR_CAT_CONTROLS));
@@ -202,7 +202,7 @@ void forEachBaseSetting(SettingVisitor visitor, void* context) {
   add(SettingInfo::Enum(StrId::STR_TWO_FINGER_SWIPE_RIGHT, &CrossPointSettings::twoFingerSwipeRight,
                         twoFingerSwipeActions, "twoFingerSwipeRight", StrId::STR_CAT_CONTROLS)
           .withEnumRawValues(twoFingerSwipeActionValues));
-#if defined(CROSSINK_APP_CAP_TOUCH) && CROSSINK_APP_CAP_TOUCH
+#if defined(DRYINK_APP_CAP_TOUCH) && DRYINK_APP_CAP_TOUCH
   add(SettingInfo::Enum(StrId::STR_LEFT_EDGE_UP, &CrossPointSettings::leftEdgeUp, twoFingerSwipeActions, "leftEdgeUp",
                         StrId::STR_CAT_CONTROLS)
           .withEnumRawValues(twoFingerSwipeActionValues));
@@ -236,7 +236,7 @@ void forEachBaseSetting(SettingVisitor visitor, void* context) {
   add(SettingInfo::Toggle(StrId::STR_TILT_PAGE_TURN, &CrossPointSettings::tiltPageTurn, "tiltPageTurn",
                           StrId::STR_CAT_CONTROLS));
   add(SettingInfo::Enum(StrId::STR_TILT_PAGE_TURN_DIRECTION, &CrossPointSettings::tiltPageTurnDirection,
-#if CROSSINK_APP_DEVICE_X4CLASSIC || defined(SIMULATOR_DEVICE_X4_CLASSIC)
+#if DRYINK_APP_DEVICE_X4CLASSIC || defined(SIMULATOR_DEVICE_X4_CLASSIC)
                         // X4 Classic's X-axis has the opposite sign from the original X3 calibration.
                         // Keep the stored direction, but name its physical motion accurately.
                         {StrId::STR_TILT_DIRECTION_LEFT_RIGHT_INVERTED, StrId::STR_TILT_DIRECTION_LEFT_RIGHT,

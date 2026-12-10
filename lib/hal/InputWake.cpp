@@ -49,7 +49,7 @@ bool addWakePin(const int8_t pin) {
   }
 #if CONFIG_IDF_TARGET_ESP32
   // Original ESP32 GPIO36/39 can produce false edges with ADC/Wi-Fi activity.
-  // CrossInk's C3/S3 targets do not have that erratum; retain timed fallback
+  // DryInk's C3/S3 targets do not have that erratum; retain timed fallback
   // if a custom firmware board uses these original-ESP32 inputs.
   if (pin == 36 || pin == 39) return true;
 #endif

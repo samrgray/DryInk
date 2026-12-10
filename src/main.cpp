@@ -1,6 +1,6 @@
 #include <Arduino.h>
 #include <BoardConfig.h>
-#include <CrossInkHalFrontlight.h>
+#include <DryInkHalFrontlight.h>
 #include <FilePublication.h>
 #include <FontCacheManager.h>
 #include <FontDecompressor.h>
@@ -196,7 +196,7 @@ static void logBootHeap(const char* stage) {
 }
 
 // Fonts
-#if !CROSSINK_SCALABLE_FONTS
+#if !DRYINK_SCALABLE_FONTS
 EpdFont lexenddeca10RegularFont(&lexenddeca_10_regular);
 EpdFont lexenddeca10BoldFont(&lexenddeca_10_bold);
 EpdFont lexenddeca10ItalicFont(&lexenddeca_10_italic);
@@ -413,7 +413,7 @@ static bool syncStorageBeforeTransition() {
 #ifdef SIMULATOR
   // The simulator uses its own POSIX HAL, without the SDK volume API. Keep a
   // fault-injection seam to exercise transition cancellation on the real UI.
-  const char* failure = std::getenv("CROSSINK_FAIL_STORAGE_SYNC");
+  const char* failure = std::getenv("DRYINK_FAIL_STORAGE_SYNC");
   return !failure || strcmp(failure, "1") != 0;
 #else
   return !Storage.ready() || Storage.syncFilesystem();
@@ -1146,7 +1146,7 @@ struct SleepChargeOverlay {
   bool monochrome = false;
   int paintedPercent = -1;
 
-#if CROSSINK_BATTERY_DIAG_LOG
+#if DRYINK_BATTERY_DIAG_LOG
   static void pollChargeComplete(void* context, const HalPowerManager::ChargerStatus& status) {
     auto* overlay = static_cast<SleepChargeOverlay*>(context);
     const int percent = overlay ? overlay->paintedPercent : -1;
@@ -1193,7 +1193,7 @@ struct SleepChargeOverlay {
 
 static bool holdPiccoUsbSleep(SleepChargeOverlay* overlay = nullptr) {
   auto draw = overlay ? SleepChargeOverlay::draw : nullptr;
-#if CROSSINK_BATTERY_DIAG_LOG
+#if DRYINK_BATTERY_DIAG_LOG
   return powerManager.holdWhileUsbPowered(gpio, draw, overlay,
                                           Storage.ready() ? SleepChargeOverlay::pollChargeComplete : nullptr);
 #else
@@ -1279,7 +1279,7 @@ void enterDeepSleep(bool fromTimeout) {
   if (!RenderLock::heldByCurrentTask()) storageSleepLock.emplace();
   libraryScanSleepToken.save(!library::libraryIndexNeedsRefresh());
   // Flush and stop SDMMC before cutting rails or isolating the bus pads.
-#if FREEINK_DEVICE_PICCO && CROSSINK_BATTERY_DIAG_LOG
+#if FREEINK_DEVICE_PICCO && DRYINK_BATTERY_DIAG_LOG
   // Preserve writes before a potentially hours-long USB hold, then leave the
   // card mounted for a charge-complete row until unplug or button wake.
   const bool storageSynced = !Storage.ready() || !gpio.isUsbConnected() || Storage.syncFilesystem();
@@ -1310,7 +1310,7 @@ void enterDeepSleep(bool fromTimeout) {
     return;
   }
 
-#if FREEINK_DEVICE_PICCO && !CROSSINK_BATTERY_DIAG_LOG
+#if FREEINK_DEVICE_PICCO && !DRYINK_BATTERY_DIAG_LOG
   // The I2C light retains its state through sleep. Keep the saved preference.
   Frontlight.setOn(false);
   const bool usbWakeRequested = holdSleepWhileUsbPowered(monochromeSleepFrame);
@@ -1356,7 +1356,7 @@ void setupDisplayAndFonts(const bool seamless, const bool loadReaderResources, c
   fontCacheManager.setFontDecompressor(&fontDecompressor);
   renderer.setFontCacheManager(&fontCacheManager);
 
-#if !CROSSINK_SCALABLE_FONTS
+#if !DRYINK_SCALABLE_FONTS
   renderer.insertFont(LEXENDDECA_10_FONT_ID, lexenddeca10FontFamily.withSize(LEXENDDECA_10_FONT_ID, 10));
   renderer.insertFont(LEXENDDECA_12_FONT_ID, lexenddeca12FontFamily.withSize(LEXENDDECA_10_FONT_ID, 12));
   renderer.insertFont(LEXENDDECA_14_FONT_ID, lexenddeca14FontFamily.withSize(LEXENDDECA_10_FONT_ID, 14));
@@ -1484,7 +1484,7 @@ void setup() {
   // X4 Pro and X4 Classic both map Up to the GPIO0 boot strap. Use Down for
   // recovery so holding the recovery chord cannot strand either S3 board in a
   // boot-mode loop.
-  const auto recoveryButton = (BoardConfig::isX4Pro() || CROSSINK_APP_DEVICE_X4CLASSIC)
+  const auto recoveryButton = (BoardConfig::isX4Pro() || DRYINK_APP_DEVICE_X4CLASSIC)
                                   ? MappedInputManager::Button::Down
                                   : MappedInputManager::Button::Up;
   const bool recoveryFirmwareMode = wakeupReason == HalGPIO::WakeupReason::PowerButton && !BoardConfig::isPaperMono() &&
@@ -1550,13 +1550,13 @@ void setup() {
       // Keep the retained screen and use the normal USB sleep/wake path.
       Frontlight.begin(0, 0, false);
       putTiltSensorToSleepForDeepSleep();
-#if CROSSINK_BATTERY_DIAG_LOG
+#if DRYINK_BATTERY_DIAG_LOG
       // A cable-only boot reaches this sleep path before the normal SD mount.
       if (!Storage.begin()) LOG_ERR("BATLOG", "SD unavailable during USB sleep");
 #endif
       {
         const bool buttonPressed = holdPiccoUsbSleep();
-#if CROSSINK_BATTERY_DIAG_LOG
+#if DRYINK_BATTERY_DIAG_LOG
         if (Storage.ready() && !Storage.shutdown()) {
           LOG_ERR("BATLOG", "USB sleep SD shutdown failed; continuing normal boot");
           break;
@@ -1670,10 +1670,10 @@ void setup() {
 
   if (recoveryFirmwareMode) {
     LOG_INF("MAIN", "Recovery firmware mode (%s + POWER held at boot)",
-            (BoardConfig::isX4Pro() || CROSSINK_APP_DEVICE_X4CLASSIC) ? "DOWN" : "UP");
+            (BoardConfig::isX4Pro() || DRYINK_APP_DEVICE_X4CLASSIC) ? "DOWN" : "UP");
   }
 
-  LOG_DBG("MAIN", "Starting CrossInk version %s", AppVersion::version());
+  LOG_DBG("MAIN", "Starting DryInk version %s", AppVersion::version());
   logMemoryStats("Boot");
 
   // Resolve the single boot-presentation decision. Skipping the splash also
@@ -2039,7 +2039,7 @@ void loop() {
   // Notify the active activity before global shortcut and gesture routes consume
   // the input and skip its loop() for this frame.
   const bool userInputReceived = gpio.wasAnyPressed() || gpio.wasAnyReleased()
-#if CROSSINK_APP_CAP_TOUCH
+#if DRYINK_APP_CAP_TOUCH
                                  || gpio.wasTouchActivity()
 #endif
 #if FREEINK_DEVICE_PICCO
@@ -2116,7 +2116,7 @@ void loop() {
 #ifdef SIMULATOR
     // Let this regression inject the slide-switch touch lock while Quick Lock
     // is active; ordinary smoke scenarios still wait for unlocked input.
-    if (std::getenv("CROSSINK_SIMULATOR_SMOKE_QUICK_LOCK_TOUCH_RECOVERY")) runSimulatorSmokeTestTick();
+    if (std::getenv("DRYINK_SIMULATOR_SMOKE_QUICK_LOCK_TOUCH_RECOVERY")) runSimulatorSmokeTestTick();
 #endif
     const bool longPowerPressed =
         powerPressed && gpio.getPowerButtonHeldTime() >= SETTINGS.getPowerButtonLongPressDuration();
@@ -2252,11 +2252,11 @@ void loop() {
         activityManager.requestUpdate();
       }
       lastBatteryPercent = percent;
-#if FREEINK_DEVICE_PICCO && CROSSINK_BATTERY_DIAG_LOG
+#if FREEINK_DEVICE_PICCO && DRYINK_BATTERY_DIAG_LOG
       BatteryDiagnosticLog::pollChargeComplete(BoardConfig::ACTIVE.name);
 #endif
     }
-#if FREEINK_DEVICE_PICCO && CROSSINK_BATTERY_DIAG_LOG
+#if FREEINK_DEVICE_PICCO && DRYINK_BATTERY_DIAG_LOG
   } else {
     BatteryDiagnosticLog::noteUsbDisconnected();
 #endif
@@ -2270,7 +2270,7 @@ void loop() {
   }
   const unsigned long activityStartTime = millis();
   activityManager.loop();
-#if CROSSINK_APP_CAP_TOUCH
+#if DRYINK_APP_CAP_TOUCH
   // A delayed Home event is valid for this activity dispatch only. If an
   // unrelated gesture took priority, do not carry it into the next activity.
   mappedInputManager.clearDeferredHomeGesture();

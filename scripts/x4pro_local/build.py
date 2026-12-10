@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build one CrossInk debug environment and record its source identity."""
+"""Build one DryInk debug environment and record its source identity."""
 import argparse
 import fcntl
 import hashlib

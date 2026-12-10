@@ -1,6 +1,6 @@
 #include "SdCardFontManager.h"
 
-#if CROSSINK_SCALABLE_FONTS
+#if DRYINK_SCALABLE_FONTS
 #include <FtFont.h>
 #endif
 
@@ -79,7 +79,7 @@ int SdCardFontManager::loadFilePath(const char* path, const char* familyName, ui
 
 bool SdCardFontManager::loadFamilyClosest(const SdCardFontFamilyInfo& family, GfxRenderer& renderer,
                                           uint8_t targetPointSize) {
-#if CROSSINK_SCALABLE_FONTS
+#if DRYINK_SCALABLE_FONTS
   if (family.isScalable()) {
     freeink::font::FtFont::RenderOptions defaults;
     defaults.hinting = freeink::font::FtFont::HintingMode::Auto;
@@ -113,7 +113,7 @@ std::array<uint8_t, 2> SdCardFontManager::contentSizeTargets(const uint8_t bodyS
   std::array<uint8_t, 2> sizes{};
   for (size_t i = 0; i < sizes.size(); ++i) {
     const auto target = static_cast<uint8_t>(std::clamp<unsigned>((unsigned(bodySize) * scales[i] + 128) / 256, 8, 44));
-#if !CROSSINK_SCALABLE_FONTS
+#if !DRYINK_SCALABLE_FONTS
     // C3 enlarges the loaded bitmap. Skip larger file lookups both here
     // and when restoring the reader font after a dictionary lookup.
     if (target >= bodySize) continue;
@@ -141,7 +141,7 @@ std::array<const SdCardFontFileInfo*, 2> SdCardFontManager::selectContentFiles(
     const auto target = targets[i];
     if (!target) continue;
     const auto* file = family.findClosestFile(target);
-#if CROSSINK_SCALABLE_FONTS
+#if DRYINK_SCALABLE_FONTS
     // Match the renderer's growth tie-break. Body selection still prefers the
     // smaller file, but a 13pt heading with only 12/14pt files should use 14pt.
     if (target > loadedPointSize_) {
@@ -253,7 +253,7 @@ void SdCardFontManager::loadContentSizes(const SdCardFontFamilyInfo& family, Gfx
   for (size_t i = 1; i < loaded_.size(); ++i) loaded_[i].font->shareContentScratchWith(*scratchOwner);
 }
 
-#if CROSSINK_SCALABLE_FONTS
+#if DRYINK_SCALABLE_FONTS
 bool SdCardFontManager::loadFamilyClosest(const SdCardFontFamilyInfo& family, GfxRenderer& renderer,
                                           const uint8_t targetPointSize,
                                           const freeink::font::FtFont::RenderOptions& renderOptions) {
@@ -277,7 +277,7 @@ bool SdCardFontManager::loadFamilyFile(const char* path, const char* familyName,
 
 int SdCardFontManager::loadFamilyExtraSize(const SdCardFontFamilyInfo& family, GfxRenderer& renderer,
                                            uint8_t pointSize) {
-#if CROSSINK_SCALABLE_FONTS
+#if DRYINK_SCALABLE_FONTS
   if (family.isScalable()) return registerScalableSize(renderer, pointSize);
 #endif
   const SdCardFontFileInfo* file = family.findFile(pointSize);
@@ -307,7 +307,7 @@ void SdCardFontManager::unloadAll(GfxRenderer& renderer) {
     delete lf.font;
   }
   loaded_.clear();
-#if CROSSINK_SCALABLE_FONTS
+#if DRYINK_SCALABLE_FONTS
   for (auto& font : scalable_) font.reset();
   activeScalableId_ = 0;
   scalableHash_ = 0;
@@ -320,13 +320,13 @@ void SdCardFontManager::unloadAll(GfxRenderer& renderer) {
 
 int SdCardFontManager::getFontId(const std::string& familyName) const {
   if (familyName != loadedFamilyName_ || loaded_.empty()) return 0;
-#if CROSSINK_SCALABLE_FONTS
+#if DRYINK_SCALABLE_FONTS
   if (activeScalableId_) return activeScalableId_;
 #endif
   return loaded_.front().fontId;
 }
 
-#if CROSSINK_SCALABLE_FONTS
+#if DRYINK_SCALABLE_FONTS
 int SdCardFontManager::registerScalableSize(GfxRenderer& renderer, uint8_t size) {
   for (const auto& f : loaded_)
     if (f.size == size) return f.fontId;

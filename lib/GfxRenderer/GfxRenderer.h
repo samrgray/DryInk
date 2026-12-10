@@ -80,7 +80,7 @@ class GfxRenderer {
       return (value * points + (value >= 0 ? sourcePoints / 2 : -sourcePoints / 2)) / sourcePoints;
     }
   };
-#if !CROSSINK_SCALABLE_FONTS
+#if !DRYINK_SCALABLE_FONTS
   // Eight built-in reader faces and up to three active SD sizes, with room
   // for temporary fonts. Slots own no font data and are used only at runtime.
   static constexpr int BITMAP_SIZE_ID_BASE = 0x7FFD0000;

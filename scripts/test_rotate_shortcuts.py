@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Check Rotate Page 180 through the simulator's production settings API.
 
-Run the simulator smoke with CROSSINK_SIMULATOR_SMOKE_ROTATE_SHORTCUTS=1 and
-CROSSINK_SIMULATOR_SMOKE_ROTATE_WEB=1 first. Pass --home on a Home-key profile.
+Run the simulator smoke with DRYINK_SIMULATOR_SMOKE_ROTATE_SHORTCUTS=1 and
+DRYINK_SIMULATOR_SMOKE_ROTATE_WEB=1 first. Pass --home on a Home-key profile.
 The check restores the original shortcut selections after testing save/reload.
 """
 import argparse

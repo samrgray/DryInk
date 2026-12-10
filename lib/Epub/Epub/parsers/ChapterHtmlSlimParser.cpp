@@ -860,7 +860,7 @@ bool ChapterHtmlSlimParser::layoutText(const bool includeLastLine) {
     const int preferredCapPoints = renderer.getFontPointSize(layoutFont) * 3;
     int capPointLimit = cap.fontFamily ? ScalableContentMaxPointSize : 72;
     int minimumScale = 256;
-#if CROSSINK_SCALABLE_FONTS
+#if DRYINK_SCALABLE_FONTS
     if (!cap.fontFamily && preferredCapPoints > ScalableContentMaxPointSize && !renderer.isSdCardFont(fontId)) {
       // An unavailable size would fall back to body-sized pixels. Use the largest
       // available outline size and let it shrink when the lines are short.

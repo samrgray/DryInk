@@ -184,7 +184,7 @@ constexpr ReaderDrawerCatalog makeReaderDrawerCatalog(const ReaderDrawerAvailabi
   ReaderDrawerCatalog catalog{};
   auto& font = catalog[static_cast<size_t>(ReaderDrawerTab::Font)];
   font.add(ReaderDrawerCatalogItem::ReaderFont);
-#if CROSSINK_SCALABLE_FONTS
+#if DRYINK_SCALABLE_FONTS
   font.add(ReaderDrawerCatalogItem::PublisherFonts);
 #endif
   font.add(ReaderDrawerCatalogItem::DictionaryFont);
@@ -241,7 +241,7 @@ constexpr ReaderDrawerCatalog makeReaderDrawerCatalog(const ReaderDrawerAvailabi
   auto& settings = catalog[static_cast<size_t>(ReaderDrawerTab::Settings)];
   settings.add(ReaderDrawerCatalogItem::StatusBar);
   settings.add(ReaderDrawerCatalogItem::Controls);
-#if CROSSINK_APP_CAP_TOUCH
+#if DRYINK_APP_CAP_TOUCH
   if (!available.buttonDevice) settings.add(ReaderDrawerCatalogItem::BookWordHoldAction);
 #endif
   settings.add(ReaderDrawerCatalogItem::BookDictionary);

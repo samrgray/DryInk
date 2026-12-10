@@ -1,14 +1,14 @@
 {
   "schemaVersion": 1,
-  "format": "CrossInk flat YAML v1",
+  "format": "DryInk flat YAML v1",
   "firmwareVersion": "2.0.0",
   "status": "release-build",
   "sourceCommit": "2cdd6117568c8877c3180d5fac8d5b20e55d1ac7",
-  "englishSourceSha256": "119f63665cec025e3b285ccd595f980cff1b3eda407e2814efe0037f27791534",
-  "keysetSha256": "fd9ee9fdb86f0ce76fcbdf570abaca35fd315069b87c51809b9e0ad4c444a058",
+  "englishSourceSha256": "bf625d7a296c8271e921c08907609ffb138b129dd8d744cd732ff3f8fbc1e33f",
+  "keysetSha256": "a0a96cc09b0344b782db938ecba4f1c3f4e6c540bb4aa85f5d19d024ce84282f",
   "template": {
     "filename": "english_template.yaml",
-    "sha256": "8ce5621fb2642189d4d98e74a68d210f7dd374c1e9de08ecdede99612bdb36df"
+    "sha256": "bfb3b3677fdf675f505f1d6f7a889377d64252c65462836cc0b7f359430dcc76"
   },
   "limits": {
     "sourceBytes": 262144,
@@ -34,8 +34,8 @@
       "code": "ES",
       "name": "Español",
       "translation": {
-        "filename": "translations/77160f93e328a58b4886f5777da75c1d077da4a2f0ce92783747f4e0d6d7b311.yaml",
-        "sha256": "77160f93e328a58b4886f5777da75c1d077da4a2f0ce92783747f4e0d6d7b311",
+        "filename": "translations/5165421ed3750b47019873cafd859b781fb3a70f27a3568d96e34395d5a2034e.yaml",
+        "sha256": "5165421ed3750b47019873cafd859b781fb3a70f27a3568d96e34395d5a2034e",
         "omittedKeys": 0
       }
     },
@@ -43,8 +43,8 @@
       "code": "FR",
       "name": "Français",
       "translation": {
-        "filename": "translations/79d3a49066f51a330230b6b0f5e2a6dbff4b4f8d054f306057d66708b59f97a1.yaml",
-        "sha256": "79d3a49066f51a330230b6b0f5e2a6dbff4b4f8d054f306057d66708b59f97a1",
+        "filename": "translations/8dc8b058bd156307b7520f6664672ea38725f74eb2e6d3283fbdfc94fe2e24f4.yaml",
+        "sha256": "8dc8b058bd156307b7520f6664672ea38725f74eb2e6d3283fbdfc94fe2e24f4",
         "omittedKeys": 0
       }
     },
@@ -52,8 +52,8 @@
       "code": "DE",
       "name": "Deutsch",
       "translation": {
-        "filename": "translations/19aef4834e1c614725f94cccde12a478c88c42d378859faeefda13296875e261.yaml",
-        "sha256": "19aef4834e1c614725f94cccde12a478c88c42d378859faeefda13296875e261",
+        "filename": "translations/1cab6bca932ff2631b7936beb9e64e5521183d51521b61cfc09d5cf284efddec.yaml",
+        "sha256": "1cab6bca932ff2631b7936beb9e64e5521183d51521b61cfc09d5cf284efddec",
         "omittedKeys": 0
       }
     },
@@ -61,8 +61,8 @@
       "code": "CS",
       "name": "Čeština",
       "translation": {
-        "filename": "translations/4c131dcf5c63fa862e2070e6b07972686c221f3d202d308d59db42a68999c96e.yaml",
-        "sha256": "4c131dcf5c63fa862e2070e6b07972686c221f3d202d308d59db42a68999c96e",
+        "filename": "translations/7b231da79d6c8efe40324d96f6d10976e2db5ebc0607c53127650ce6a4040547.yaml",
+        "sha256": "7b231da79d6c8efe40324d96f6d10976e2db5ebc0607c53127650ce6a4040547",
         "omittedKeys": 0
       }
     },
@@ -70,8 +70,8 @@
       "code": "PT",
       "name": "Português (Brasil)",
       "translation": {
-        "filename": "translations/fbf2bea5810a1f1416e03e9602000773ef53d5063345f47ef804f03c607b764f.yaml",
-        "sha256": "fbf2bea5810a1f1416e03e9602000773ef53d5063345f47ef804f03c607b764f",
+        "filename": "translations/cb313ae08197f1b75b55bd46cbbd44979032f0fee50659cf7437baa24022ce00.yaml",
+        "sha256": "cb313ae08197f1b75b55bd46cbbd44979032f0fee50659cf7437baa24022ce00",
         "omittedKeys": 0
       }
     },
@@ -79,8 +79,8 @@
       "code": "RU",
       "name": "Русский",
       "translation": {
-        "filename": "translations/40f2ac19cf482402360a03d27110a94ae0d420f9a2ab181c73f8a98bde5e1aac.yaml",
-        "sha256": "40f2ac19cf482402360a03d27110a94ae0d420f9a2ab181c73f8a98bde5e1aac",
+        "filename": "translations/65932e64184cbe871b1888276f997709e0c69b9bdfb580d4c57d5f97e53e48d9.yaml",
+        "sha256": "65932e64184cbe871b1888276f997709e0c69b9bdfb580d4c57d5f97e53e48d9",
         "omittedKeys": 0
       }
     },
@@ -88,8 +88,8 @@
       "code": "SV",
       "name": "Svenska",
       "translation": {
-        "filename": "translations/6d038edb066d3fac59dbc6c0b8d3b26802a8ff571c82ed08b990359049bdb1ff.yaml",
-        "sha256": "6d038edb066d3fac59dbc6c0b8d3b26802a8ff571c82ed08b990359049bdb1ff",
+        "filename": "translations/c974ef1fba8d4eb5948dadb1fde2467097938bd8742f530622d3842e803c4671.yaml",
+        "sha256": "c974ef1fba8d4eb5948dadb1fde2467097938bd8742f530622d3842e803c4671",
         "omittedKeys": 0
       }
     },
@@ -97,8 +97,8 @@
       "code": "RO",
       "name": "Română",
       "translation": {
-        "filename": "translations/0c5d93409c6a8c5ef5c548ccf40a32ef4abe99fd9aaa303106f360dbceaac94f.yaml",
-        "sha256": "0c5d93409c6a8c5ef5c548ccf40a32ef4abe99fd9aaa303106f360dbceaac94f",
+        "filename": "translations/71ef45c20760ed440d947fbdb4f66fff1ff91af64762fe8d61bdf7fd8611ada1.yaml",
+        "sha256": "71ef45c20760ed440d947fbdb4f66fff1ff91af64762fe8d61bdf7fd8611ada1",
         "omittedKeys": 0
       }
     },
@@ -106,8 +106,8 @@
       "code": "CA",
       "name": "Català",
       "translation": {
-        "filename": "translations/8a4b9a7479c0bfd64c51de05c82485ad86c254bc88e12cc23394f453f095bc79.yaml",
-        "sha256": "8a4b9a7479c0bfd64c51de05c82485ad86c254bc88e12cc23394f453f095bc79",
+        "filename": "translations/3331519d4f8ca4db74040d53d971cdf8cbdf6d1c053a4d502b996e7c26b7a3d6.yaml",
+        "sha256": "3331519d4f8ca4db74040d53d971cdf8cbdf6d1c053a4d502b996e7c26b7a3d6",
         "omittedKeys": 0
       }
     },
@@ -115,8 +115,8 @@
       "code": "UK",
       "name": "Українська",
       "translation": {
-        "filename": "translations/47369d60a515c96cf20a67d1e8c250c21b87285406ebcca55261c9bef2d57309.yaml",
-        "sha256": "47369d60a515c96cf20a67d1e8c250c21b87285406ebcca55261c9bef2d57309",
+        "filename": "translations/c5be252ba7778084848895351b83430f56d5031b4637c856038e6ae251459cc3.yaml",
+        "sha256": "c5be252ba7778084848895351b83430f56d5031b4637c856038e6ae251459cc3",
         "omittedKeys": 0
       }
     },
@@ -124,8 +124,8 @@
       "code": "BE",
       "name": "Беларуская",
       "translation": {
-        "filename": "translations/79f544a37f8c12951f86bd03c58e86bfba75a098e325721e2c4a073fc1e03ef5.yaml",
-        "sha256": "79f544a37f8c12951f86bd03c58e86bfba75a098e325721e2c4a073fc1e03ef5",
+        "filename": "translations/225d8333f526e8271b696b2ba2c2dbcc1f55ed865b0ed1d0876717fc12cc084a.yaml",
+        "sha256": "225d8333f526e8271b696b2ba2c2dbcc1f55ed865b0ed1d0876717fc12cc084a",
         "omittedKeys": 0
       }
     },
@@ -133,8 +133,8 @@
       "code": "IT",
       "name": "Italiano",
       "translation": {
-        "filename": "translations/d8bfaa79197c6e08eecf99d57d75896fb146384cda5883118a4099acffea02ec.yaml",
-        "sha256": "d8bfaa79197c6e08eecf99d57d75896fb146384cda5883118a4099acffea02ec",
+        "filename": "translations/fb6cb3d1915a0e6449487ecc268e8c37017da83a6491b4336820c7e88838ef6b.yaml",
+        "sha256": "fb6cb3d1915a0e6449487ecc268e8c37017da83a6491b4336820c7e88838ef6b",
         "omittedKeys": 0
       }
     },
@@ -142,8 +142,8 @@
       "code": "PL",
       "name": "Polski",
       "translation": {
-        "filename": "translations/1dd0306ff7f50805da3b0cd072e5ad487b324bf79fab57769a3b968e608a0e4a.yaml",
-        "sha256": "1dd0306ff7f50805da3b0cd072e5ad487b324bf79fab57769a3b968e608a0e4a",
+        "filename": "translations/9f3386d333f77b0627ce288738d3d3782a32f89d1b8a8b275bc8b5862a05bb3c.yaml",
+        "sha256": "9f3386d333f77b0627ce288738d3d3782a32f89d1b8a8b275bc8b5862a05bb3c",
         "omittedKeys": 0
       }
     },
@@ -151,8 +151,8 @@
       "code": "FI",
       "name": "Suomi",
       "translation": {
-        "filename": "translations/e8d08f1c8dee115ffa9617d799608853d4db8f4edb5a795108df9d05f152a371.yaml",
-        "sha256": "e8d08f1c8dee115ffa9617d799608853d4db8f4edb5a795108df9d05f152a371",
+        "filename": "translations/35ea0d33bfeae34eed463d1bc9c526032372d01d0663d2da30acde8e5b6debf7.yaml",
+        "sha256": "35ea0d33bfeae34eed463d1bc9c526032372d01d0663d2da30acde8e5b6debf7",
         "omittedKeys": 0
       }
     },
@@ -160,8 +160,8 @@
       "code": "DA",
       "name": "Dansk",
       "translation": {
-        "filename": "translations/f08a95c6229e02e8559677f1759bd589b7dbd77d1de194f9ed857514b994cb21.yaml",
-        "sha256": "f08a95c6229e02e8559677f1759bd589b7dbd77d1de194f9ed857514b994cb21",
+        "filename": "translations/14716926ad19e8846bb26bce4dd829d751cd97966e907fa035748d4bfc82db4e.yaml",
+        "sha256": "14716926ad19e8846bb26bce4dd829d751cd97966e907fa035748d4bfc82db4e",
         "omittedKeys": 0
       }
     },
@@ -169,8 +169,8 @@
       "code": "NL",
       "name": "Nederlands",
       "translation": {
-        "filename": "translations/ee144a43700a8e6e40bc9292a75c2ffbbef8c3ec7b71230bc6e85db7f501f89e.yaml",
-        "sha256": "ee144a43700a8e6e40bc9292a75c2ffbbef8c3ec7b71230bc6e85db7f501f89e",
+        "filename": "translations/05fd4b1d90aab1a89e51705b9c051e59e90741147ddaa790502ae59a6582ffaf.yaml",
+        "sha256": "05fd4b1d90aab1a89e51705b9c051e59e90741147ddaa790502ae59a6582ffaf",
         "omittedKeys": 0
       }
     },
@@ -178,8 +178,8 @@
       "code": "TR",
       "name": "Türkçe",
       "translation": {
-        "filename": "translations/4002102e395449535abf6a4d91c42430f2b8bdc73e8e07fd871ad060fa8a360e.yaml",
-        "sha256": "4002102e395449535abf6a4d91c42430f2b8bdc73e8e07fd871ad060fa8a360e",
+        "filename": "translations/5f9fc8bc5a03ee048e319a02366ef5223c763458006cc2f8b952570a9b407b1c.yaml",
+        "sha256": "5f9fc8bc5a03ee048e319a02366ef5223c763458006cc2f8b952570a9b407b1c",
         "omittedKeys": 0
       }
     },
@@ -187,8 +187,8 @@
       "code": "KK",
       "name": "Қазақша",
       "translation": {
-        "filename": "translations/d4cb7a84e63bd57843bec2580442591d205baa10e2d7255e14cced2db09d3de1.yaml",
-        "sha256": "d4cb7a84e63bd57843bec2580442591d205baa10e2d7255e14cced2db09d3de1",
+        "filename": "translations/36b0c2d145135c5cc05ffd2d2d1a50153cdde985b67c815187757d8493957299.yaml",
+        "sha256": "36b0c2d145135c5cc05ffd2d2d1a50153cdde985b67c815187757d8493957299",
         "omittedKeys": 0
       }
     },
@@ -196,8 +196,8 @@
       "code": "HU",
       "name": "Magyar",
       "translation": {
-        "filename": "translations/7f52549f85882cce8aa4ba7f207ecada097d16fab6aee67ddf533a6a5139153f.yaml",
-        "sha256": "7f52549f85882cce8aa4ba7f207ecada097d16fab6aee67ddf533a6a5139153f",
+        "filename": "translations/d377bd5b647a8b481c85266a2c4d90ec262726eccff6cedbd405f4c2f88353d1.yaml",
+        "sha256": "d377bd5b647a8b481c85266a2c4d90ec262726eccff6cedbd405f4c2f88353d1",
         "omittedKeys": 0
       }
     },
@@ -205,8 +205,8 @@
       "code": "LT",
       "name": "Lietuvių",
       "translation": {
-        "filename": "translations/81405649432254136942d630fc82faedecab4e9c3e7f6ed758338d4ad81cd459.yaml",
-        "sha256": "81405649432254136942d630fc82faedecab4e9c3e7f6ed758338d4ad81cd459",
+        "filename": "translations/fab8c7fee3fbf5a162b170a2af0135f7f350d0299655129716230ad040f45967.yaml",
+        "sha256": "fab8c7fee3fbf5a162b170a2af0135f7f350d0299655129716230ad040f45967",
         "omittedKeys": 0
       }
     },
@@ -214,8 +214,8 @@
       "code": "SI",
       "name": "Slovenščina",
       "translation": {
-        "filename": "translations/4316543fb92ac2ff56ee78f2f5b28c9552033d32ee96eaa010f2c51a2d716da5.yaml",
-        "sha256": "4316543fb92ac2ff56ee78f2f5b28c9552033d32ee96eaa010f2c51a2d716da5",
+        "filename": "translations/16f7c8d4a54a0559ac9553136bfcb5446100887da040a03bb842feba63c639a0.yaml",
+        "sha256": "16f7c8d4a54a0559ac9553136bfcb5446100887da040a03bb842feba63c639a0",
         "omittedKeys": 0
       }
     },
@@ -223,8 +223,8 @@
       "code": "CAV",
       "name": "Valencià",
       "translation": {
-        "filename": "translations/ccdaff6c3d2c3dd3c7af6053562a44ccc0231ef40c71222e59e85673f80dbc41.yaml",
-        "sha256": "ccdaff6c3d2c3dd3c7af6053562a44ccc0231ef40c71222e59e85673f80dbc41",
+        "filename": "translations/acb0b63e67f9d2cc1cbbc961e3e58bfc8f2faad4089c637af629bc33d6f2b3e5.yaml",
+        "sha256": "acb0b63e67f9d2cc1cbbc961e3e58bfc8f2faad4089c637af629bc33d6f2b3e5",
         "omittedKeys": 0
       }
     },
@@ -232,8 +232,8 @@
       "code": "HE",
       "name": "עברית",
       "translation": {
-        "filename": "translations/484ec93e31957d440b0eae9b3687902996eb15cb133e18778377b0e2059ff67c.yaml",
-        "sha256": "484ec93e31957d440b0eae9b3687902996eb15cb133e18778377b0e2059ff67c",
+        "filename": "translations/72e643304614cf0ca37a8d418a77c9cc77b636f3a79079b86e1e4306740e2478.yaml",
+        "sha256": "72e643304614cf0ca37a8d418a77c9cc77b636f3a79079b86e1e4306740e2478",
         "omittedKeys": 0
       }
     },
@@ -241,8 +241,8 @@
       "code": "VI",
       "name": "Tiếng Việt",
       "translation": {
-        "filename": "translations/9aa9aea97111cb9411c9071fe0a5ffdfd40ac847aab34c90cf35ff5f12b09e75.yaml",
-        "sha256": "9aa9aea97111cb9411c9071fe0a5ffdfd40ac847aab34c90cf35ff5f12b09e75",
+        "filename": "translations/263d379805f4e4d827839d90a871c65a326830d43e863b5d5fbc94d837961167.yaml",
+        "sha256": "263d379805f4e4d827839d90a871c65a326830d43e863b5d5fbc94d837961167",
         "omittedKeys": 0
       }
     },
@@ -250,8 +250,8 @@
       "code": "SK",
       "name": "Slovenčina",
       "translation": {
-        "filename": "translations/b6bcec216217adfff3310828f45c5922f71afbbc3d2cc162de8c4fadbfce5b7f.yaml",
-        "sha256": "b6bcec216217adfff3310828f45c5922f71afbbc3d2cc162de8c4fadbfce5b7f",
+        "filename": "translations/ac5927b1524f8641b210eb4e35298f54a17b4dc2d9dbffc18acc75a694fadc18.yaml",
+        "sha256": "ac5927b1524f8641b210eb4e35298f54a17b4dc2d9dbffc18acc75a694fadc18",
         "omittedKeys": 0
       }
     },
@@ -259,8 +259,8 @@
       "code": "PT2",
       "name": "Português (Portugal)",
       "translation": {
-        "filename": "translations/9f14e90c979624f0542d33a3a9fe3fed903121f5bfdcaa4cfb790c0119b71f24.yaml",
-        "sha256": "9f14e90c979624f0542d33a3a9fe3fed903121f5bfdcaa4cfb790c0119b71f24",
+        "filename": "translations/42fb8ad4170eb6f03436da3418e872fdb949fddf7db4fe941eac065a6d664eda.yaml",
+        "sha256": "42fb8ad4170eb6f03436da3418e872fdb949fddf7db4fe941eac065a6d664eda",
         "omittedKeys": 0
       }
     },
@@ -268,8 +268,8 @@
       "code": "AR",
       "name": "العربية",
       "translation": {
-        "filename": "translations/0ffe05188d994c54bb75488954a35105c91b4e35349b2fff547077a9f5ce1259.yaml",
-        "sha256": "0ffe05188d994c54bb75488954a35105c91b4e35349b2fff547077a9f5ce1259",
+        "filename": "translations/0c8fe599c4246840196e2eda71274655e7eb1878cad1cdcac08948e09a8828c4.yaml",
+        "sha256": "0c8fe599c4246840196e2eda71274655e7eb1878cad1cdcac08948e09a8828c4",
         "omittedKeys": 0
       }
     },
@@ -277,8 +277,8 @@
       "code": "ET",
       "name": "Eesti",
       "translation": {
-        "filename": "translations/708248b93b108a2d4dbb92d1c55e59a145eb449d47b0bd9c836c6791817e2fc3.yaml",
-        "sha256": "708248b93b108a2d4dbb92d1c55e59a145eb449d47b0bd9c836c6791817e2fc3",
+        "filename": "translations/ffa006a8b9d1f83570f69839052041ffdf3abb5abf07df5edaba63923065df16.yaml",
+        "sha256": "ffa006a8b9d1f83570f69839052041ffdf3abb5abf07df5edaba63923065df16",
         "omittedKeys": 0
       }
     },
@@ -286,8 +286,8 @@
       "code": "NB",
       "name": "Norsk bokmål",
       "translation": {
-        "filename": "translations/229b11ca39db7497c6cc6ef6ec9fad09871d55aca90189929559ca76007403e4.yaml",
-        "sha256": "229b11ca39db7497c6cc6ef6ec9fad09871d55aca90189929559ca76007403e4",
+        "filename": "translations/412e93f4bcde5857bb42548cd74fa1af6d5b4712ced80736d2b26990edde7c40.yaml",
+        "sha256": "412e93f4bcde5857bb42548cd74fa1af6d5b4712ced80736d2b26990edde7c40",
         "omittedKeys": 0
       }
     },
@@ -295,8 +295,8 @@
       "code": "BS",
       "name": "Bosanski",
       "translation": {
-        "filename": "translations/16e4db2caaa8cf0d72fd5a241bf60f3741b266eab0d6c9d48f95dd35d04cf4f7.yaml",
-        "sha256": "16e4db2caaa8cf0d72fd5a241bf60f3741b266eab0d6c9d48f95dd35d04cf4f7",
+        "filename": "translations/7867b2e77b4a1d099634120d52ca3a0c1d1dfb010ad5235e72e158941a20da0c.yaml",
+        "sha256": "7867b2e77b4a1d099634120d52ca3a0c1d1dfb010ad5235e72e158941a20da0c",
         "omittedKeys": 0
       }
     },
@@ -304,8 +304,8 @@
       "code": "ID",
       "name": "Bahasa Indonesia",
       "translation": {
-        "filename": "translations/cac2e682dac2280cde17f85d55ae0c9596d8a018e6888c8a65daa82b91fee119.yaml",
-        "sha256": "cac2e682dac2280cde17f85d55ae0c9596d8a018e6888c8a65daa82b91fee119",
+        "filename": "translations/b7380ac1d64b5f3d078709a18154b1e475e80e03209d0e81e806ea9be485d1d0.yaml",
+        "sha256": "b7380ac1d64b5f3d078709a18154b1e475e80e03209d0e81e806ea9be485d1d0",
         "omittedKeys": 0
       }
     },
@@ -313,8 +313,8 @@
       "code": "BG",
       "name": "Български",
       "translation": {
-        "filename": "translations/85551074a007133a5a03313ce5119501fd6afdd20e63b13e81a86adfce5d6743.yaml",
-        "sha256": "85551074a007133a5a03313ce5119501fd6afdd20e63b13e81a86adfce5d6743",
+        "filename": "translations/a8a8080bbea158d0c73f74cbcde0fba5c4fc945f15203e2a3acfe081d08d7c92.yaml",
+        "sha256": "a8a8080bbea158d0c73f74cbcde0fba5c4fc945f15203e2a3acfe081d08d7c92",
         "omittedKeys": 0
       }
     },
@@ -322,8 +322,8 @@
       "code": "AZ",
       "name": "Azərbaycanca",
       "translation": {
-        "filename": "translations/8715a5f01074d1b3376bb1b7ddbb616f9e37ad9c8fb0233004b0e47bc2767cac.yaml",
-        "sha256": "8715a5f01074d1b3376bb1b7ddbb616f9e37ad9c8fb0233004b0e47bc2767cac",
+        "filename": "translations/863d93ae02d8599268b03df78f8cf4026619e717d74cc5ff562373c859c57360.yaml",
+        "sha256": "863d93ae02d8599268b03df78f8cf4026619e717d74cc5ff562373c859c57360",
         "omittedKeys": 0
       }
     },
@@ -331,16 +331,16 @@
       "code": "FA",
       "name": "فارسی",
       "translation": {
-        "filename": "translations/8a524e020d3af935a3772a101532cac9a9455a42df8e5b7ea7620f0c828c4756.yaml",
-        "sha256": "8a524e020d3af935a3772a101532cac9a9455a42df8e5b7ea7620f0c828c4756",
+        "filename": "translations/1860dbdabdd07d4aa457340df43ac9dd53426fe54f816473c1f80e0afe539d84.yaml",
+        "sha256": "1860dbdabdd07d4aa457340df43ac9dd53426fe54f816473c1f80e0afe539d84",
         "omittedKeys": 0
       }
     }
   ],
   "entries": [
     {
-      "key": "STR_CROSSINK",
-      "english": "CrossInk",
+      "key": "STR_DRYINK",
+      "english": "DryInk",
       "formatted": false,
       "signature": null,
       "active": true
@@ -508,14 +508,14 @@
     },
     {
       "key": "STR_EPUB_OPEN_FAILED_BODY",
-      "english": "CrossInk could not read this EPUB. The file may be invalid or damaged.",
+      "english": "DryInk could not read this EPUB. The file may be invalid or damaged.",
       "formatted": false,
       "signature": null,
       "active": true
     },
     {
       "key": "STR_EPUB_OPEN_MEMORY_BODY",
-      "english": "CrossInk could not open this book because the device ran out of memory.",
+      "english": "DryInk could not open this book because the device ran out of memory.",
       "formatted": false,
       "signature": null,
       "active": true
@@ -1680,8 +1680,8 @@
       "active": true
     },
     {
-      "key": "STR_RENDER_MODE_CROSSINK_DEFAULT",
-      "english": "CrossInk Default",
+      "key": "STR_RENDER_MODE_DRYINK_DEFAULT",
+      "english": "DryInk Default",
       "formatted": false,
       "signature": null,
       "active": true
@@ -2897,7 +2897,7 @@
     },
     {
       "key": "STR_EPUB_CHAPTER_INCOMPLETE_BODY",
-      "english": "This chapter contains malformed EPUB markup. CrossInk stopped at the unreadable part, so some content may be missing.",
+      "english": "This chapter contains malformed EPUB markup. DryInk stopped at the unreadable part, so some content may be missing.",
       "formatted": false,
       "signature": null,
       "active": true

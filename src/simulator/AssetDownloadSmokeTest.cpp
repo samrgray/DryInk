@@ -57,13 +57,13 @@ struct AssetDownloadSmokeTest {
     LOG_ERR("SMOKE", "Asset downloads: %s", message);
     std::_Exit(2);
   }
-  static const char* originalUi() { return std::getenv("CROSSINK_ASSET_SMOKE_UI"); }
+  static const char* originalUi() { return std::getenv("DRYINK_ASSET_SMOKE_UI"); }
   static int stage() {
-    const char* value = std::getenv("CROSSINK_ASSET_SMOKE_STAGE");
+    const char* value = std::getenv("DRYINK_ASSET_SMOKE_STAGE");
     return value ? std::atoi(value) : 0;
   }
   static void capture(const char* name) {
-    const char* output = std::getenv("CROSSINK_SIMULATOR_SMOKE_STATUS_BAR_CAPTURES");
+    const char* output = std::getenv("DRYINK_SIMULATOR_SMOKE_STATUS_BAR_CAPTURES");
     if (!output) return;
     activityManager.requestUpdateAndWait();
     RenderLock lock;
@@ -78,7 +78,7 @@ struct AssetDownloadSmokeTest {
     require(std::fclose(image) == 0, "capture close failed");
   }
   static void checkProgress() {
-    require(APP_STATE.openEpubPath == std::getenv("CROSSINK_SIMULATOR_SMOKE_BOOK"), "book context changed");
+    require(APP_STATE.openEpubPath == std::getenv("DRYINK_SIMULATOR_SMOKE_BOOK"), "book context changed");
     std::ifstream input("fs_/.crosspoint/asset-progress-sentinel", std::ios::binary);
     std::string value;
     std::getline(input, value);
@@ -91,7 +91,7 @@ struct AssetDownloadSmokeTest {
             "EPUB reading position changed");
   }
   static std::string flashBytes() {
-    const char* path = std::getenv("CROSSINK_LANGUAGE_FLASH");
+    const char* path = std::getenv("DRYINK_LANGUAGE_FLASH");
     require(path && *path, "isolated language flash path missing");
     std::ifstream input(path, std::ios::binary);
     require(bool(input), "cannot read language flash image");
@@ -99,10 +99,10 @@ struct AssetDownloadSmokeTest {
   }
   static void unchanged(bool hyphenation) {
     require(originalUi() && !std::strcmp(I18N.getCode(), originalUi()), "download changed active UI language");
-    const char* generation = std::getenv("CROSSINK_ASSET_SMOKE_UI_GENERATION");
+    const char* generation = std::getenv("DRYINK_ASSET_SMOKE_UI_GENERATION");
     require(generation && I18N.getGeneration() == std::strtoull(generation, nullptr, 10),
             "download changed active UI generation");
-    const char* savedGeneration = std::getenv("CROSSINK_ASSET_SMOKE_SETTINGS_GENERATION");
+    const char* savedGeneration = std::getenv("DRYINK_ASSET_SMOKE_SETTINGS_GENERATION");
     require(savedGeneration && SETTINGS.languageCacheGeneration == std::strtoull(savedGeneration, nullptr, 10),
             "download changed saved UI generation");
     require(HyphenationPackStore::isInstalled("de") == !hyphenation, "download changed active hyphenation");
@@ -150,7 +150,7 @@ struct AssetDownloadSmokeTest {
   }
   bool inputTick() {
     if (inputPhase == 1) {
-#if CROSSINK_APP_CAP_TOUCH
+#if DRYINK_APP_CAP_TOUCH
       if (touching)
         mappedInputManager.simulatorInjectTouchDown(touchX, touchY);
       else
@@ -160,7 +160,7 @@ struct AssetDownloadSmokeTest {
       return true;
     }
     if (inputPhase == 2) {
-#if CROSSINK_APP_CAP_TOUCH
+#if DRYINK_APP_CAP_TOUCH
       if (touching)
         mappedInputManager.simulatorInjectTouchRelease(touchX, touchY);
       else
@@ -188,7 +188,7 @@ struct AssetDownloadSmokeTest {
     return 0;
   }
   static void startNetwork(Kind kind, const char* nextStage) {
-    setenv("CROSSINK_ASSET_SMOKE_STAGE", nextStage, 1);
+    setenv("DRYINK_ASSET_SMOKE_STAGE", nextStage, 1);
     RenderLock lock;
     silentRestartToNetwork(
         NetworkBootTarget::DOWNLOAD_ASSETS,
@@ -218,7 +218,7 @@ struct AssetDownloadSmokeTest {
     return std::filesystem::path("fs_/.crosspoint/asset-sources") / entry.sha256 / catalog.revision;
   }
   static std::filesystem::path mockSnapshot(const AssetCatalog::Metadata& catalog) {
-    return std::filesystem::path(std::getenv("CROSSINK_SIM_HTTP_MOCK_ROOT")) / "snapshots" / catalog.revision;
+    return std::filesystem::path(std::getenv("DRYINK_SIM_HTTP_MOCK_ROOT")) / "snapshots" / catalog.revision;
   }
   static std::filesystem::path expectation(Kind kind, const AssetCatalog::Entry& entry) {
     return std::filesystem::path("asset-expected") / (std::string(kindName(kind)) + "-" + entry.code + ".txt");
@@ -384,7 +384,7 @@ struct AssetDownloadSmokeTest {
     options.supportedTranslation = [](const char* code, void*) { return I18n::supportedDownload(code); };
     char relative[AssetCatalog::MAX_CATALOG_PATH];
     require(AssetCatalog::catalogPath(options, relative, sizeof(relative)), "fixture catalog path invalid");
-    std::ifstream input(std::filesystem::path(std::getenv("CROSSINK_SIM_HTTP_MOCK_ROOT")) /
+    std::ifstream input(std::filesystem::path(std::getenv("DRYINK_SIM_HTTP_MOCK_ROOT")) /
                             (activity.kind_ == Kind::Hyphenation ? "hyphenation.json" : relative),
                         std::ios::binary);
     require(bool(input), "fixture catalog absent");
@@ -422,7 +422,7 @@ struct AssetDownloadSmokeTest {
   // Hold back one companion so the unattended install stops at a Retry prompt,
   // where the service-level preservation checks can run before activation.
   static std::filesystem::path heldCompanion(bool hold) {
-    const auto root = std::filesystem::path(std::getenv("CROSSINK_SIM_HTTP_MOCK_ROOT")) / "snapshots";
+    const auto root = std::filesystem::path(std::getenv("DRYINK_SIM_HTTP_MOCK_ROOT")) / "snapshots";
     std::ifstream list("asset-expected/translation-DE.txt");
     std::string relative;
     if (!std::getline(list, relative) || !std::filesystem::is_directory(root)) return {};
@@ -474,14 +474,14 @@ struct AssetDownloadSmokeTest {
               "German row has the wrong status");
       captureMatrix(installed ? "assets-language-downloads-installed" : "assets-language-downloads-install");
       if (mappedInputManager.hasTouchHardware()) {
-        if (!installed) setenv("CROSSINK_ASSET_SMOKE_STAGE", nextStage, 1);
+        if (!installed) setenv("DRYINK_ASSET_SMOKE_STAGE", nextStage, 1);
         tapPopup(settings->optionPopup, row);
         settingsPhase = 3;
       } else if (navLeft) {
         tap(navLeft > 0 ? Button::Down : Button::Up);
         navLeft += navLeft > 0 ? -1 : 1;
       } else {
-        if (!installed) setenv("CROSSINK_ASSET_SMOKE_STAGE", nextStage, 1);
+        if (!installed) setenv("DRYINK_ASSET_SMOKE_STAGE", nextStage, 1);
         tap(Button::Confirm);
         settingsPhase = 3;
       }
@@ -495,7 +495,7 @@ struct AssetDownloadSmokeTest {
               "active language does not offer Update and Cancel");
       captureMatrix("assets-language-active-actions");
       if (mappedInputManager.hasTouchHardware()) {
-        setenv("CROSSINK_ASSET_SMOKE_STAGE", nextStage, 1);
+        setenv("DRYINK_ASSET_SMOKE_STAGE", nextStage, 1);
         tapPopup(settings->optionPopup, 0);
         settingsPhase = 5;
       } else {
@@ -503,7 +503,7 @@ struct AssetDownloadSmokeTest {
         settingsPhase = 4;
       }
     } else if (settingsPhase == 4) {
-      setenv("CROSSINK_ASSET_SMOKE_STAGE", nextStage, 1);
+      setenv("DRYINK_ASSET_SMOKE_STAGE", nextStage, 1);
       tap(Button::Confirm);
       settingsPhase = 5;
     }
@@ -549,7 +549,7 @@ struct AssetDownloadSmokeTest {
         if (!manager || managerPhase > 7 || manager->pending_ != HyphenationManagerActivity::Pending::None) return;
         require(std::strstr(manager->simulatorLabel(2), tr(STR_HYPHENATION_INSTALL_ACTION)),
                 "German is not offered as Install");
-        setenv("CROSSINK_ASSET_SMOKE_STAGE", "1", 1);
+        setenv("DRYINK_ASSET_SMOKE_STAGE", "1", 1);
         tapPopup(manager->popup_, 2);
         managerPhase = 8;
         return;
@@ -582,13 +582,13 @@ struct AssetDownloadSmokeTest {
         return;
       }
       if (!activityManager.isHomeActivity()) return;
-      require(std::getenv("CROSSINK_SIM_HTTP_MOCK_ROOT"), "requires isolated HTTP mock root");
-      setenv("CROSSINK_ASSET_SMOKE_UI", I18N.getCode(), 1);
-      setenv("CROSSINK_ASSET_SMOKE_UI_GENERATION", std::to_string(I18N.getGeneration()).c_str(), 1);
-      setenv("CROSSINK_ASSET_SMOKE_SETTINGS_GENERATION", std::to_string(SETTINGS.languageCacheGeneration).c_str(), 1);
+      require(std::getenv("DRYINK_SIM_HTTP_MOCK_ROOT"), "requires isolated HTTP mock root");
+      setenv("DRYINK_ASSET_SMOKE_UI", I18N.getCode(), 1);
+      setenv("DRYINK_ASSET_SMOKE_UI_GENERATION", std::to_string(I18N.getGeneration()).c_str(), 1);
+      setenv("DRYINK_ASSET_SMOKE_SETTINGS_GENERATION", std::to_string(SETTINGS.languageCacheGeneration).c_str(), 1);
       require(WIFI_STORE.addCredential("asset-smoke", ""), "cannot save synthetic open Wi-Fi fixture");
       WIFI_STORE.setLastConnectedSsid("asset-smoke");
-      APP_STATE.openEpubPath = std::getenv("CROSSINK_SIMULATOR_SMOKE_BOOK");
+      APP_STATE.openEpubPath = std::getenv("DRYINK_SIMULATOR_SMOKE_BOOK");
       require(APP_STATE.saveToFile(), "cannot save book context");
       std::ofstream("fs_/.crosspoint/asset-progress-sentinel") << "book progress retained\n";
       const auto cache = Epub::cachePathForFilePath(APP_STATE.openEpubPath, "/.crosspoint");
@@ -615,7 +615,7 @@ struct AssetDownloadSmokeTest {
     }
     if (bootStage == 8) {
       if (!activityManager.isHomeActivity()) return;
-      const char* previous = std::getenv("CROSSINK_ASSET_SMOKE_UPDATED_GENERATION");
+      const char* previous = std::getenv("DRYINK_ASSET_SMOKE_UPDATED_GENERATION");
       require(previous && !std::strcmp(I18N.getCode(), "DE") &&
                   I18N.getGeneration() == std::strtoull(previous, nullptr, 10) + 1 &&
                   SETTINGS.languageCacheGeneration == I18N.getGeneration(),
@@ -644,7 +644,7 @@ struct AssetDownloadSmokeTest {
         captureMatrix("hyphenation-manager-actions");
       }
       if (mappedInputManager.hasTouchHardware() || updatePhase == 4) {
-        setenv("CROSSINK_ASSET_SMOKE_STAGE", "7", 1);
+        setenv("DRYINK_ASSET_SMOKE_STAGE", "7", 1);
         if (mappedInputManager.hasTouchHardware())
           tapPopup(manager->popup_, 0);
         else
@@ -680,8 +680,8 @@ struct AssetDownloadSmokeTest {
       return;
     }
     const bool expectTranslationRejection =
-        bootStage == 3 && std::getenv("CROSSINK_ASSET_SMOKE_EXPECT_TRANSLATION_REJECTION");
-    const bool expectEmpty = bootStage == 1 && std::getenv("CROSSINK_ASSET_SMOKE_EMPTY_CATALOG");
+        bootStage == 3 && std::getenv("DRYINK_ASSET_SMOKE_EXPECT_TRANSLATION_REJECTION");
+    const bool expectEmpty = bootStage == 1 && std::getenv("DRYINK_ASSET_SMOKE_EMPTY_CATALOG");
     if (expectEmpty && phase == 1 && activityManager.isHomeActivity()) {
       unchanged(true);
       LOG_INF("SMOKE", "Simulator smoke test passed: empty catalog exits to Home without transfer or activation");
@@ -696,7 +696,7 @@ struct AssetDownloadSmokeTest {
     if (bootStage == 1 && !expectEmpty) {
       // Install runs unattended: catalog -> discover -> download -> activate -> restart.
       if (activity && phase == 0) {
-        setenv("CROSSINK_ASSET_SMOKE_STAGE", "2", 1);
+        setenv("DRYINK_ASSET_SMOKE_STAGE", "2", 1);
         phase = 1;
       }
       require(!(phase == 1 && activityManager.isHomeActivity()), "hyphenation install exited without activating");
@@ -722,8 +722,8 @@ struct AssetDownloadSmokeTest {
           startNetwork(Kind::Hyphenation, "11");
         } else {
           require(!edited, "approved overwrite kept the edited source");
-          if (std::getenv("CROSSINK_ASSET_SMOKE_HYPHENATION_ONLY")) success();
-          if (!std::getenv("CROSSINK_ASSET_SMOKE_EXPECT_TRANSLATION_REJECTION")) heldCompanion(true);
+          if (std::getenv("DRYINK_ASSET_SMOKE_HYPHENATION_ONLY")) success();
+          if (!std::getenv("DRYINK_ASSET_SMOKE_EXPECT_TRANSLATION_REJECTION")) heldCompanion(true);
           driveSettings(false, "3");  // Install row: straight to the network boot.
         }
         return;
@@ -770,7 +770,7 @@ struct AssetDownloadSmokeTest {
         return;
       }
       if (!ready(*activity)) return;
-      const bool saveFailure = std::getenv("CROSSINK_ASSET_SMOKE_SAVE_FAILURE");
+      const bool saveFailure = std::getenv("DRYINK_ASSET_SMOKE_SAVE_FAILURE");
       if (phase == 0) {
         require(activity->catalogReady_ && activity->simulatorLastError_ == StrId::STR_DOWNLOAD_FAILED &&
                     !std::strcmp(activity->popup_.simulatorOptionLabel(1), tr(STR_RETRY)),
@@ -797,7 +797,7 @@ struct AssetDownloadSmokeTest {
           blocker.close();
           require(!blocker.fail(), "cannot populate settings write fault");
         }
-        setenv("CROSSINK_ASSET_SMOKE_STAGE", saveFailure ? "6" : "4", 1);
+        setenv("DRYINK_ASSET_SMOKE_STAGE", saveFailure ? "6" : "4", 1);
         if (mappedInputManager.hasTouchHardware()) {
           tapOption(*activity, 1);
           phase = 2;
@@ -845,7 +845,7 @@ struct AssetDownloadSmokeTest {
         seen = true;
         activeFlashBefore = flashBytes();
         activeGenerationBefore = I18N.getGeneration();
-        setenv("CROSSINK_ASSET_SMOKE_STAGE", "9", 1);  // Unchanged must never restart.
+        setenv("DRYINK_ASSET_SMOKE_STAGE", "9", 1);  // Unchanged must never restart.
       }
       if (!activity) {
         if (!seen || !activityManager.isHomeActivity()) return;
@@ -902,8 +902,8 @@ struct AssetDownloadSmokeTest {
       output << yaml;
       output.close();
       require(!output.fail(), "cannot update same-code source metadata");
-      setenv("CROSSINK_ASSET_SMOKE_UPDATED_GENERATION", std::to_string(activeGenerationBefore).c_str(), 1);
-      setenv("CROSSINK_ASSET_SMOKE_STAGE", "8", 1);
+      setenv("DRYINK_ASSET_SMOKE_UPDATED_GENERATION", std::to_string(activeGenerationBefore).c_str(), 1);
+      setenv("DRYINK_ASSET_SMOKE_STAGE", "8", 1);
       phase = 3;
       activity->pending_ = AssetDownloadActivity::Pending::Activate;
       return;
@@ -936,7 +936,7 @@ struct AssetDownloadSmokeTest {
 };
 
 bool tickAssetDownloadSmokeTest() {
-  if (!std::getenv("CROSSINK_SIMULATOR_SMOKE_ASSET_DOWNLOADS")) return false;
+  if (!std::getenv("DRYINK_SIMULATOR_SMOKE_ASSET_DOWNLOADS")) return false;
   static AssetDownloadSmokeTest smoke;
   smoke.tick();
   return true;

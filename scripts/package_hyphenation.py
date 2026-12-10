@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Create CPHY v1 packs from CrossInk's checked-in, generated pattern snapshot.
+"""Create CPHY v1 packs from DryInk's checked-in, generated pattern snapshot.
 
 The binary payload is exactly the old firmware table; no network or TeX compiler
 is needed to package a release. English remains embedded. Format compatibility
@@ -40,7 +40,7 @@ def artifacts(root=ROOT):
             entries[f"hyphenation-sources/{source.relative_to(root / 'assets/hyphenation')}"] = source.read_bytes()
     entries["hyphenation-manifest.json"] = (json.dumps({
         "format": "CPHY v1", "languages": CODES,
-        "source": "CrossInk checked-in generated hyphenation tables",
+        "source": "DryInk checked-in generated hyphenation tables",
         "sha256": {name: hashlib.sha256(data).hexdigest() for name, data in sorted(entries.items())},
     }, indent=2) + "\n").encode()
     return entries

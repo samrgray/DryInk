@@ -31,7 +31,7 @@ with tempfile.TemporaryDirectory(prefix='crossink-upstream-features-') as direct
         book.writestr('chapter.xhtml', '<html xmlns="http://www.w3.org/1999/xhtml"><body><p>GIF image fixture.</p><img src="cover.gif"/></body></html>')
         book.write(sd / 'cover.gif', 'cover.gif')
     env = dict(os.environ, SDL_VIDEODRIVER='dummy', SDL_AUDIODRIVER='dummy',
-               CROSSINK_SIMULATOR_SMOKE_TEST='1', CROSSINK_SIMULATOR_SMOKE_BOOK='/port.epub', CROSSINK_SIMULATOR_SMOKE_UPSTREAM_FEATURES='1')
+               DRYINK_SIMULATOR_SMOKE_TEST='1', DRYINK_SIMULATOR_SMOKE_BOOK='/port.epub', DRYINK_SIMULATOR_SMOKE_UPSTREAM_FEATURES='1')
     result = subprocess.run([str(root / '.pio/build/simulator/program')], cwd=work, env=env,
                             text=True, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, timeout=120)
     print(result.stdout)

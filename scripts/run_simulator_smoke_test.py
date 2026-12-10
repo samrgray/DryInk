@@ -254,21 +254,21 @@ def run_smoke(args: argparse.Namespace) -> int:
             shutil.copytree(Path(args.font_dir), temp_root / "fs_" / "fonts", dirs_exist_ok=True)
         env = os.environ.copy()
         if args.ruled_lines:
-            env["CROSSINK_SIMULATOR_SMOKE_RULED_LINES"] = "1"
+            env["DRYINK_SIMULATOR_SMOKE_RULED_LINES"] = "1"
         if args.text_darkness:
-            env["CROSSINK_SIMULATOR_SMOKE_TEXT_DARKNESS"] = "1"
+            env["DRYINK_SIMULATOR_SMOKE_TEXT_DARKNESS"] = "1"
         if args.touch_availability:
-            env["CROSSINK_SIMULATOR_SMOKE_TOUCH_AVAILABILITY"] = "1"
+            env["DRYINK_SIMULATOR_SMOKE_TOUCH_AVAILABILITY"] = "1"
         if args.sleep_screen_colors:
-            env["CROSSINK_SIMULATOR_SMOKE_SLEEP_SCREEN_COLORS"] = "1"
+            env["DRYINK_SIMULATOR_SMOKE_SLEEP_SCREEN_COLORS"] = "1"
         if args.sleep_screen_captures:
-            env["CROSSINK_SIMULATOR_SMOKE_STATUS_BAR_CAPTURES"] = str(Path(args.sleep_screen_captures).resolve())
+            env["DRYINK_SIMULATOR_SMOKE_STATUS_BAR_CAPTURES"] = str(Path(args.sleep_screen_captures).resolve())
         if args.custom_sleep_images:
-            env["CROSSINK_SIMULATOR_SMOKE_CUSTOM_SLEEP_IMAGES"] = "1"
+            env["DRYINK_SIMULATOR_SMOKE_CUSTOM_SLEEP_IMAGES"] = "1"
             if args.about_captures:
-                env["CROSSINK_UPSTREAM_FEATURE_CAPTURES"] = str(Path(args.about_captures).resolve())
+                env["DRYINK_UPSTREAM_FEATURE_CAPTURES"] = str(Path(args.about_captures).resolve())
         if args.font_browser_return:
-            env["CROSSINK_SIMULATOR_SMOKE_FONT_BROWSER_RETURN"] = "1"
+            env["DRYINK_SIMULATOR_SMOKE_FONT_BROWSER_RETURN"] = "1"
             env["CROSSPOINT_SIM_SILENT_REBOOT_MAGIC"] = str(0xC1EAB007)
             env["CROSSPOINT_SIM_SILENT_REBOOT_TARGET"] = "7"  # Manage Fonts minimal boot
             env["CROSSPOINT_SIM_SILENT_REBOOT_PAYLOAD"] = "0"
@@ -276,44 +276,44 @@ def run_smoke(args: argparse.Namespace) -> int:
             settings.parent.mkdir(parents=True, exist_ok=True)
             settings.write_text(json.dumps({"sdFontFamilyName": args.font_family, "fontSize": 12}))
         if args.dictionary_hints:
-            env["CROSSINK_SIMULATOR_SMOKE_DICTIONARY_HINTS"] = "1"
+            env["DRYINK_SIMULATOR_SMOKE_DICTIONARY_HINTS"] = "1"
         if args.unicode_spaces:
-            env["CROSSINK_SIMULATOR_SMOKE_UNICODE_SPACES"] = "1"
+            env["DRYINK_SIMULATOR_SMOKE_UNICODE_SPACES"] = "1"
         factory_flash = None
         if args.factory_flash:
             factory_flash = temp_root / "language-flash.bin"
             factory_flash.write_bytes(b"\xa5" * 0x14000)
-            env["CROSSINK_LANGUAGE_FLASH"] = str(factory_flash)
+            env["DRYINK_LANGUAGE_FLASH"] = str(factory_flash)
         if args.asset_downloads:
-            env["CROSSINK_SIMULATOR_SMOKE_ASSET_DOWNLOADS"] = "1"
-            env["CROSSINK_ASSET_SMOKE_STAGE"] = "0"
-            env.pop("CROSSINK_ASSET_SMOKE_HYPHENATION_ONLY", None)
-            env.pop("CROSSINK_ASSET_SMOKE_EXPECT_TRANSLATION_REJECTION", None)
-            env.pop("CROSSINK_ASSET_SMOKE_EMPTY_CATALOG", None)
-            env.pop("CROSSINK_ASSET_SMOKE_SAVE_FAILURE", None)
+            env["DRYINK_SIMULATOR_SMOKE_ASSET_DOWNLOADS"] = "1"
+            env["DRYINK_ASSET_SMOKE_STAGE"] = "0"
+            env.pop("DRYINK_ASSET_SMOKE_HYPHENATION_ONLY", None)
+            env.pop("DRYINK_ASSET_SMOKE_EXPECT_TRANSLATION_REJECTION", None)
+            env.pop("DRYINK_ASSET_SMOKE_EMPTY_CATALOG", None)
+            env.pop("DRYINK_ASSET_SMOKE_SAVE_FAILURE", None)
             if args.asset_save_failure:
-                env["CROSSINK_ASSET_SMOKE_SAVE_FAILURE"] = "1"
+                env["DRYINK_ASSET_SMOKE_SAVE_FAILURE"] = "1"
             if args.asset_expect_translation_rejection:
-                env["CROSSINK_ASSET_SMOKE_EXPECT_TRANSLATION_REJECTION"] = "1"
-            env["CROSSINK_SIM_HTTP_MOCK_ROOT"] = str(prepare_asset_mock(temp_root, args.asset_snapshot, args.asset_hyphenation_only))
+                env["DRYINK_ASSET_SMOKE_EXPECT_TRANSLATION_REJECTION"] = "1"
+            env["DRYINK_SIM_HTTP_MOCK_ROOT"] = str(prepare_asset_mock(temp_root, args.asset_snapshot, args.asset_hyphenation_only))
             if args.asset_empty_catalog:
-                catalog_path = Path(env["CROSSINK_SIM_HTTP_MOCK_ROOT"]) / "hyphenation.json"
+                catalog_path = Path(env["DRYINK_SIM_HTTP_MOCK_ROOT"]) / "hyphenation.json"
                 catalog = json.loads(catalog_path.read_bytes())
                 catalog["entries"] = []
                 catalog_path.write_text(json.dumps(catalog, ensure_ascii=False, separators=(",", ":")))
-                env["CROSSINK_ASSET_SMOKE_EMPTY_CATALOG"] = "1"
+                env["DRYINK_ASSET_SMOKE_EMPTY_CATALOG"] = "1"
             env["CROSSPOINT_SIM_WIFI_NETWORKS"] = "asset-smoke:-40:open"
-            env["CROSSINK_LANGUAGE_FLASH"] = str(temp_root / "language-flash.bin")
+            env["DRYINK_LANGUAGE_FLASH"] = str(temp_root / "language-flash.bin")
             if args.asset_hyphenation_only:
-                env["CROSSINK_ASSET_SMOKE_HYPHENATION_ONLY"] = "1"
+                env["DRYINK_ASSET_SMOKE_HYPHENATION_ONLY"] = "1"
             if args.asset_captures:
-                env["CROSSINK_SIMULATOR_SMOKE_STATUS_BAR_CAPTURES"] = str(Path(args.asset_captures).resolve())
+                env["DRYINK_SIMULATOR_SMOKE_STATUS_BAR_CAPTURES"] = str(Path(args.asset_captures).resolve())
         if args.language_file:
             language_path = temp_root / "fs_" / ".crossink" / "languages" / "smoke.yaml"
             language_path.parent.mkdir(parents=True, exist_ok=True)
             shutil.copy2(Path(args.language_file), language_path)
-            env["CROSSINK_LANGUAGE_FLASH"] = str(temp_root / "language-flash.bin")
-            installer_env = dict(env, CROSSINK_TEST_SD=str(temp_root / "fs_"))
+            env["DRYINK_LANGUAGE_FLASH"] = str(temp_root / "language-flash.bin")
+            installer_env = dict(env, DRYINK_TEST_SD=str(temp_root / "fs_"))
             installed = subprocess.run(
                 [str(Path(args.language_installer).resolve()), "install", "EN", "0",
                  "/.crossink/languages/smoke.yaml"],
@@ -348,21 +348,21 @@ def run_smoke(args: argparse.Namespace) -> int:
             data = pack_bytes("de")
             (packs / "hyph-de.cphyph").write_bytes(data)
             (packs / "hyph-fr.cphyph").write_bytes(data)  # mismatched header identity
-            env["CROSSINK_SIMULATOR_SMOKE_HYPHENATION"] = "1"
-            env["CROSSINK_HYPHENATION_SMOKE_UI"] = code if args.language_file else "EN"
+            env["DRYINK_SIMULATOR_SMOKE_HYPHENATION"] = "1"
+            env["DRYINK_HYPHENATION_SMOKE_UI"] = code if args.language_file else "EN"
         if args.hyphenation_captures:
-            env["CROSSINK_SIMULATOR_SMOKE_STATUS_BAR_CAPTURES"] = str(Path(args.hyphenation_captures).resolve())
+            env["DRYINK_SIMULATOR_SMOKE_STATUS_BAR_CAPTURES"] = str(Path(args.hyphenation_captures).resolve())
         if args.filename_font_dir:
             shutil.copytree(Path(args.filename_font_dir), temp_root / "fs_" / ".crossink" / "languages" / "fonts", dirs_exist_ok=True)
         if args.filename_font_family:
-            env["CROSSINK_SIMULATOR_SMOKE_FILENAME_FONT"] = args.filename_font_family
+            env["DRYINK_SIMULATOR_SMOKE_FILENAME_FONT"] = args.filename_font_family
         if args.filename_font_error_family:
-            env["CROSSINK_SIMULATOR_SMOKE_FILENAME_FONT_ERROR"] = args.filename_font_error_family
+            env["DRYINK_SIMULATOR_SMOKE_FILENAME_FONT_ERROR"] = args.filename_font_error_family
         if args.filename_font_captures:
-            env["CROSSINK_SIMULATOR_SMOKE_STATUS_BAR_CAPTURES"] = str(Path(args.filename_font_captures).resolve())
+            env["DRYINK_SIMULATOR_SMOKE_STATUS_BAR_CAPTURES"] = str(Path(args.filename_font_captures).resolve())
         if args.screen_calibration or args.theme_calibration:
-            env["CROSSINK_SIMULATOR_SMOKE_CALIBRATION"] = "1"
-            env["CROSSINK_CALIBRATION_PATH"] = str(temp_root / "device-calibration.nvs")
+            env["DRYINK_SIMULATOR_SMOKE_CALIBRATION"] = "1"
+            env["DRYINK_CALIBRATION_PATH"] = str(temp_root / "device-calibration.nvs")
         if args.theme_calibration:
             # Add a real cover to the disposable book so this mode exercises
             # thumbnail generation as well as the injected pixel-pattern artwork.
@@ -387,19 +387,19 @@ def run_smoke(args: argparse.Namespace) -> int:
                         data = text.encode("utf-8")
                         archive.writestr(str(Path(info.filename).parent / "dashboard-cover.png"), png)
                     archive.writestr(info, data)
-            env["CROSSINK_SIMULATOR_SMOKE_THEME_CALIBRATION"] = "1"
+            env["DRYINK_SIMULATOR_SMOKE_THEME_CALIBRATION"] = "1"
         if args.status_bar_lifecycle:
-            env["CROSSINK_SIMULATOR_SMOKE_STATUS_BAR_LIFECYCLE"] = "1"
+            env["DRYINK_SIMULATOR_SMOKE_STATUS_BAR_LIFECYCLE"] = "1"
         if args.chapter_percentage:
-            env["CROSSINK_SIMULATOR_SMOKE_CHAPTER_PERCENTAGE"] = "1"
+            env["DRYINK_SIMULATOR_SMOKE_CHAPTER_PERCENTAGE"] = "1"
         if args.centered_status_bar:
-            env["CROSSINK_SIMULATOR_SMOKE_CENTERED_STATUS_BAR"] = "1"
+            env["DRYINK_SIMULATOR_SMOKE_CENTERED_STATUS_BAR"] = "1"
         if args.status_bar_feature:
-            env["CROSSINK_SIMULATOR_SMOKE_STATUS_BAR_FEATURE"] = "1"
+            env["DRYINK_SIMULATOR_SMOKE_STATUS_BAR_FEATURE"] = "1"
         if args.status_bar_captures:
-            env["CROSSINK_SIMULATOR_SMOKE_STATUS_BAR_CAPTURES"] = str(Path(args.status_bar_captures).resolve())
+            env["DRYINK_SIMULATOR_SMOKE_STATUS_BAR_CAPTURES"] = str(Path(args.status_bar_captures).resolve())
         if args.clipping_selection:
-            env["CROSSINK_SIMULATOR_SMOKE_CLIPPING_SELECTION"] = "1"
+            env["DRYINK_SIMULATOR_SMOKE_CLIPPING_SELECTION"] = "1"
         if args.dictionary or args.clipping_selection:
             dictionary = temp_root / "fs_" / "dictionary-smoke"
             dictionary.mkdir()
@@ -428,9 +428,9 @@ def run_smoke(args: argparse.Namespace) -> int:
                 (fallback / "dict.syn").write_bytes(b"bottom\0" + struct.pack(">I", 0))
                 (fallback / "dict.ifo").write_text("StarDict's dict ifo file\nsametypesequence=m\n")
             if args.dictionary and not args.clipping_selection:
-                env["CROSSINK_SIMULATOR_SMOKE_DICTIONARY"] = "1"
+                env["DRYINK_SIMULATOR_SMOKE_DICTIONARY"] = "1"
         if args.dictionary_dictzip:
-            env["CROSSINK_SIMULATOR_SMOKE_DICTZIP"] = "1"
+            env["DRYINK_SIMULATOR_SMOKE_DICTZIP"] = "1"
             compressed_dictionary = temp_root / "fs_" / ".dictionaries" / "Dictzip"
             compressed_dictionary.mkdir(parents=True)
             definitions = b"Dictionary power button paging keeps this definition readable.\n" * 60
@@ -438,83 +438,83 @@ def run_smoke(args: argparse.Namespace) -> int:
             (compressed_dictionary / "dict.idx").write_bytes(b"Paging\0" + struct.pack(">II", 0, len(definitions)))
             (compressed_dictionary / "dict.ifo").write_text("StarDict's dict ifo file\nsametypesequence=m\n")
         if args.dictionary_paging:
-            env["CROSSINK_SIMULATOR_SMOKE_DICTIONARY_PAGING"] = "1"
+            env["DRYINK_SIMULATOR_SMOKE_DICTIONARY_PAGING"] = "1"
         if args.font_dir and args.font_family:
-            env["CROSSINK_SIMULATOR_SMOKE_ISOLATED_FONTS"] = "1"
+            env["DRYINK_SIMULATOR_SMOKE_ISOLATED_FONTS"] = "1"
         if args.font_family:
-            env["CROSSINK_SIMULATOR_SMOKE_FONT_FAMILY"] = args.font_family
+            env["DRYINK_SIMULATOR_SMOKE_FONT_FAMILY"] = args.font_family
         if args.reader_font_layout:
-            env["CROSSINK_SIMULATOR_SMOKE_READER_FONT_LAYOUT"] = "1"
+            env["DRYINK_SIMULATOR_SMOKE_READER_FONT_LAYOUT"] = "1"
         if args.font_cache_identity:
-            env["CROSSINK_SIMULATOR_SMOKE_FONT_CACHE_IDENTITY"] = "1"
+            env["DRYINK_SIMULATOR_SMOKE_FONT_CACHE_IDENTITY"] = "1"
         if args.c3_font_sizes:
-            env["CROSSINK_SIMULATOR_SMOKE_C3_FONT_SIZES"] = "1"
+            env["DRYINK_SIMULATOR_SMOKE_C3_FONT_SIZES"] = "1"
         if args.cpfont_heading_sizes:
-            env["CROSSINK_SIMULATOR_SMOKE_CPFONT_HEADINGS"] = "1"
+            env["DRYINK_SIMULATOR_SMOKE_CPFONT_HEADINGS"] = "1"
         if args.font_size_book:
-            env["CROSSINK_SIMULATOR_SMOKE_FONT_SIZE_BOOK"] = "1"
-            env["CROSSINK_SIMULATOR_SMOKE_FONT_SIZE_INITIAL"] = args.font_size_initial
+            env["DRYINK_SIMULATOR_SMOKE_FONT_SIZE_BOOK"] = "1"
+            env["DRYINK_SIMULATOR_SMOKE_FONT_SIZE_INITIAL"] = args.font_size_initial
         if args.gesture_shortcuts:
-            env["CROSSINK_SIMULATOR_SMOKE_GESTURE_SHORTCUTS"] = "1"
+            env["DRYINK_SIMULATOR_SMOKE_GESTURE_SHORTCUTS"] = "1"
         if args.font_recovery:
-            env["CROSSINK_SIMULATOR_SMOKE_FONT_RECOVERY"] = "1"
-        env["CROSSINK_SIMULATOR_SMOKE_TEST"] = "1"
+            env["DRYINK_SIMULATOR_SMOKE_FONT_RECOVERY"] = "1"
+        env["DRYINK_SIMULATOR_SMOKE_TEST"] = "1"
         if args.wifi_transmit_power:
-            env["CROSSINK_SIMULATOR_SMOKE_WIFI_POWER"] = "1"
+            env["DRYINK_SIMULATOR_SMOKE_WIFI_POWER"] = "1"
         if args.image_display:
-            env["CROSSINK_SIMULATOR_SMOKE_IMAGE_DISPLAY"] = "1"
+            env["DRYINK_SIMULATOR_SMOKE_IMAGE_DISPLAY"] = "1"
         if args.tilt_settings:
-            env["CROSSINK_SIMULATOR_SMOKE_TILT_SETTINGS"] = "1"
+            env["DRYINK_SIMULATOR_SMOKE_TILT_SETTINGS"] = "1"
         if args.receive_folder:
-            env["CROSSINK_SIMULATOR_SMOKE_RECEIVE_FOLDER"] = "1"
+            env["DRYINK_SIMULATOR_SMOKE_RECEIVE_FOLDER"] = "1"
         if args.receive_folder_captures:
-            env["CROSSINK_SIMULATOR_SMOKE_STATUS_BAR_CAPTURES"] = str(Path(args.receive_folder_captures).resolve())
-        env["CROSSINK_SIMULATOR_SMOKE_BOOK"] = simulator_book_path
-        env["CROSSINK_SIMULATOR_SMOKE_PAGE_TURNS"] = str(args.page_turns)
+            env["DRYINK_SIMULATOR_SMOKE_STATUS_BAR_CAPTURES"] = str(Path(args.receive_folder_captures).resolve())
+        env["DRYINK_SIMULATOR_SMOKE_BOOK"] = simulator_book_path
+        env["DRYINK_SIMULATOR_SMOKE_PAGE_TURNS"] = str(args.page_turns)
         if args.context_menu_sync_return:
-            env["CROSSINK_SIMULATOR_SMOKE_CONTEXT_MENU_SYNC_RETURN"] = args.context_menu_sync_return
-            env["CROSSINK_SIMULATOR_SMOKE_FILE_BROWSER_SYNC_RETURN"] = "1"
+            env["DRYINK_SIMULATOR_SMOKE_CONTEXT_MENU_SYNC_RETURN"] = args.context_menu_sync_return
+            env["DRYINK_SIMULATOR_SMOKE_FILE_BROWSER_SYNC_RETURN"] = "1"
         if args.file_browser_sync_return:
-            env["CROSSINK_SIMULATOR_SMOKE_FILE_BROWSER_SYNC_RETURN"] = "1"
+            env["DRYINK_SIMULATOR_SMOKE_FILE_BROWSER_SYNC_RETURN"] = "1"
         if args.reader_top_drawer:
-            env["CROSSINK_SIMULATOR_SMOKE_READER_TOP_DRAWER"] = "1"
+            env["DRYINK_SIMULATOR_SMOKE_READER_TOP_DRAWER"] = "1"
         if args.frontlight_sync:
-            env["CROSSINK_SIMULATOR_SMOKE_FRONTLIGHT_SYNC"] = "1"
+            env["DRYINK_SIMULATOR_SMOKE_FRONTLIGHT_SYNC"] = "1"
         if args.frontlight_layout:
-            env["CROSSINK_SIMULATOR_SMOKE_FRONTLIGHT_LAYOUT"] = "1"
+            env["DRYINK_SIMULATOR_SMOKE_FRONTLIGHT_LAYOUT"] = "1"
         if args.frontlight_captures:
             capture_dir = Path(args.frontlight_captures).resolve()
             capture_dir.mkdir(parents=True, exist_ok=True)
-            env["CROSSINK_SIMULATOR_SMOKE_FRONTLIGHT_CAPTURES"] = str(capture_dir)
+            env["DRYINK_SIMULATOR_SMOKE_FRONTLIGHT_CAPTURES"] = str(capture_dir)
         if args.opds_catalog:
-            env["CROSSINK_SIMULATOR_SMOKE_OPDS_CATALOG"] = "1"
+            env["DRYINK_SIMULATOR_SMOKE_OPDS_CATALOG"] = "1"
         if args.support_export:
-            env["CROSSINK_SIMULATOR_SMOKE_SUPPORT_EXPORT"] = "1"
+            env["DRYINK_SIMULATOR_SMOKE_SUPPORT_EXPORT"] = "1"
         if args.bookmarks:
-            env["CROSSINK_SIMULATOR_SMOKE_BOOKMARKS"] = "1"
+            env["DRYINK_SIMULATOR_SMOKE_BOOKMARKS"] = "1"
         if args.clipping_metadata:
-            env["CROSSINK_SIMULATOR_SMOKE_CLIPPING_METADATA"] = "1"
+            env["DRYINK_SIMULATOR_SMOKE_CLIPPING_METADATA"] = "1"
         if args.about:
-            env["CROSSINK_SIMULATOR_SMOKE_ABOUT"] = "1"
+            env["DRYINK_SIMULATOR_SMOKE_ABOUT"] = "1"
         if args.release_notes:
-            env["CROSSINK_SIMULATOR_SMOKE_RELEASE_NOTES"] = "1"
+            env["DRYINK_SIMULATOR_SMOKE_RELEASE_NOTES"] = "1"
         if args.about_captures:
-            env["CROSSINK_SIMULATOR_SMOKE_STATUS_BAR_CAPTURES"] = str(Path(args.about_captures).resolve())
+            env["DRYINK_SIMULATOR_SMOKE_STATUS_BAR_CAPTURES"] = str(Path(args.about_captures).resolve())
         if args.sync_server_captures:
-            env["CROSSINK_SIMULATOR_SMOKE_STATUS_BAR_CAPTURES"] = str(Path(args.sync_server_captures).resolve())
-            env["CROSSINK_SIMULATOR_SMOKE_SYNC_SERVER_CAPTURES"] = "1"
+            env["DRYINK_SIMULATOR_SMOKE_STATUS_BAR_CAPTURES"] = str(Path(args.sync_server_captures).resolve())
+            env["DRYINK_SIMULATOR_SMOKE_SYNC_SERVER_CAPTURES"] = "1"
         if args.settings_back:
-            env["CROSSINK_SIMULATOR_SMOKE_SETTINGS_BACK"] = "1"
+            env["DRYINK_SIMULATOR_SMOKE_SETTINGS_BACK"] = "1"
         if args.interval_layout:
-            env["CROSSINK_SIMULATOR_SMOKE_INTERVAL_LAYOUT"] = "1"
+            env["DRYINK_SIMULATOR_SMOKE_INTERVAL_LAYOUT"] = "1"
         if args.menu_orientation:
-            env["CROSSINK_SIMULATOR_SMOKE_MENU_ORIENTATION"] = "1"
+            env["DRYINK_SIMULATOR_SMOKE_MENU_ORIENTATION"] = "1"
         if args.home_swipe:
-            env["CROSSINK_SIMULATOR_SMOKE_HOME_SWIPE"] = "1"
+            env["DRYINK_SIMULATOR_SMOKE_HOME_SWIPE"] = "1"
         if args.home_themes:
-            env["CROSSINK_SIMULATOR_SMOKE_HOME_THEMES"] = "1"
+            env["DRYINK_SIMULATOR_SMOKE_HOME_THEMES"] = "1"
         if args.theme:
-            env["CROSSINK_SIMULATOR_SMOKE_THEME"] = str(THEMES[args.theme])
+            env["DRYINK_SIMULATOR_SMOKE_THEME"] = str(THEMES[args.theme])
         if args.headless:
             env.setdefault("SDL_VIDEODRIVER", "dummy")
 

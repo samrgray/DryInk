@@ -60,7 +60,7 @@ class HalFile {
     assert(file_);
     ++syncs;
     const bool flushed = std::fflush(file_) == 0;
-    const char* failAt = std::getenv("CROSSINK_TEST_FAIL_SYNC");
+    const char* failAt = std::getenv("DRYINK_TEST_FAIL_SYNC");
     return flushed && (!failAt || syncs != std::strtoul(failAt, nullptr, 10));
   }
   size_t position() const {
@@ -81,7 +81,7 @@ class HalFile {
     std::snprintf(out, length, "%s", name.c_str());
     return name.size();
   }
-  bool allocationFailed() const { return std::getenv("CROSSINK_TEST_DIRECTORY_OOM") != nullptr; }
+  bool allocationFailed() const { return std::getenv("DRYINK_TEST_DIRECTORY_OOM") != nullptr; }
   HalFile openNextFile() {
     if (allocationFailed()) return {};
     return child_ < children_.size() ? HalFile(children_[child_++]) : HalFile();
@@ -109,25 +109,25 @@ class HalStorage {
   }
   HalFile open(const char* path, int flags = O_RDONLY) {
     ++opens;
-    const char* root = std::getenv("CROSSINK_TEST_SD");
+    const char* root = std::getenv("DRYINK_TEST_SD");
     return HalFile(std::string(root ? root : ".") + path, flags);
   }
   bool exists(const char* path) {
-    const char* root = std::getenv("CROSSINK_TEST_SD");
+    const char* root = std::getenv("DRYINK_TEST_SD");
     return std::filesystem::exists(std::string(root ? root : ".") + path);
   }
   bool ensureDirectoryExists(const char* path) {
-    const char* root = std::getenv("CROSSINK_TEST_SD");
+    const char* root = std::getenv("DRYINK_TEST_SD");
     std::error_code ec;
     std::filesystem::create_directories(std::string(root ? root : ".") + path, ec);
     return !ec;
   }
   bool rename(const char* from, const char* to) {
-    const std::string root = std::getenv("CROSSINK_TEST_SD");
+    const std::string root = std::getenv("DRYINK_TEST_SD");
     return std::rename((root + from).c_str(), (root + to).c_str()) == 0;
   }
   bool remove(const char* path) {
-    const char* root = std::getenv("CROSSINK_TEST_SD");
+    const char* root = std::getenv("DRYINK_TEST_SD");
     std::error_code ec;
     return std::filesystem::remove(std::string(root ? root : ".") + path, ec);
   }

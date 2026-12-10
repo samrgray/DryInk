@@ -47,7 +47,7 @@ struct BookmarkListSmokeTest {
   }
 
   static void capture(const char* name) {
-    const char* output = std::getenv("CROSSINK_SIMULATOR_SMOKE_STATUS_BAR_CAPTURES");
+    const char* output = std::getenv("DRYINK_SIMULATOR_SMOKE_STATUS_BAR_CAPTURES");
     if (!output) return;
     RenderLock lock;
     std::filesystem::create_directories(output);
@@ -62,12 +62,12 @@ struct BookmarkListSmokeTest {
   }
 
   static bool tick() {
-    if (std::getenv("CROSSINK_SIMULATOR_SMOKE_CLIPPING_METADATA")) return tickClippingMetadata();
-    if (!std::getenv("CROSSINK_SIMULATOR_SMOKE_BOOKMARKS")) return false;
+    if (std::getenv("DRYINK_SIMULATOR_SMOKE_CLIPPING_METADATA")) return tickClippingMetadata();
+    if (!std::getenv("DRYINK_SIMULATOR_SMOKE_BOOKMARKS")) return false;
     static unsigned phase = 0;
     switch (phase++) {
       case 0: {
-        const char* path = std::getenv("CROSSINK_SIMULATOR_SMOKE_BOOK");
+        const char* path = std::getenv("DRYINK_SIMULATOR_SMOKE_BOOK");
         require(path && BOOKMARKS.loadForBook(path, "Bookmark fixture", "Author", "epub"), "fixture load failed");
         BOOKMARKS.clearAll();
         for (size_t i = 0; i < COUNT; ++i) {
@@ -190,7 +190,7 @@ struct BookmarkListSmokeTest {
     constexpr char unreadablePath[] = "/books/unreadable.epub";
     switch (phase++) {
       case 0: {
-        const char* path = std::getenv("CROSSINK_SIMULATOR_SMOKE_BOOK");
+        const char* path = std::getenv("DRYINK_SIMULATOR_SMOKE_BOOK");
         require(path != nullptr, "missing metadata fixture");
         {
           Epub epub(path, "/.crosspoint");

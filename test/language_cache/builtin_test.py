@@ -45,7 +45,7 @@ with tempfile.TemporaryDirectory(prefix="crossink-builtins-") as temporary:
         sd = build / "sd/.crossink/languages"
         sd.mkdir(parents=True)
         flash = build / "flash.bin"
-        env = dict(os.environ, CROSSINK_TEST_SD=str(build / "sd"), CROSSINK_LANGUAGE_FLASH=str(flash))
+        env = dict(os.environ, DRYINK_TEST_SD=str(build / "sd"), DRYINK_LANGUAGE_FLASH=str(flash))
 
         def run(*args):
             result = subprocess.run([str(binary), *map(str, args)], env=env, text=True, capture_output=True)

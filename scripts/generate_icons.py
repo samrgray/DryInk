@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generate CrossInk icon headers from a pinned SVG icon library."""
+"""Generate DryInk icon headers from a pinned SVG icon library."""
 
 import argparse
 from pathlib import Path

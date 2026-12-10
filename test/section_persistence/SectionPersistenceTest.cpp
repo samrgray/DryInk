@@ -67,7 +67,7 @@ struct SectionHarness {
   Epub epub{"/books/test.epub", "/cache"};
   GfxRenderer renderer;
   Section section;
-  explicit SectionHarness(EpubRenderMode mode = EpubRenderMode::CrossInkDefault)
+  explicit SectionHarness(EpubRenderMode mode = EpubRenderMode::DryInkDefault)
       : section(epub, 0, renderer, sectionCacheSuffixForRenderMode(mode)) {}
   ReaderRenderSpec spec = renderSpec();
 
@@ -335,7 +335,7 @@ TEST_F(SectionPersistenceTest, PartialPositionLookupRejectsOffsetsBeyondCommitte
 }  // namespace
 
 TEST_F(SectionPersistenceTest, SyncLookupsUseTheSelectedRenderModesCache) {
-  const EpubRenderMode modes[] = {EpubRenderMode::CrossInkDefault, EpubRenderMode::Balanced, EpubRenderMode::Light};
+  const EpubRenderMode modes[] = {EpubRenderMode::DryInkDefault, EpubRenderMode::Balanced, EpubRenderMode::Light};
   for (int i = 0; i < 3; ++i) {
     SectionHarness harness(modes[i]);
     harness.spec.renderMode = modes[i];

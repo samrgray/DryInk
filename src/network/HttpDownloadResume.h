@@ -7,7 +7,7 @@
 #include <string_view>
 
 // Range validation and bounded recovery, adapted from FreeInk ResumableFetch.
-// Shared by both CrossInk transports; no HTTP, TLS or filesystem ownership here.
+// Shared by both DryInk transports; no HTTP, TLS or filesystem ownership here.
 namespace HttpDownloadResume {
 inline bool range(std::string_view value, size_t offset, size_t knownTotal, bool hasLength, size_t length,
                   size_t& total, size_t& endOffset) {

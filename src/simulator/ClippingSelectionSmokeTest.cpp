@@ -1,4 +1,4 @@
-#if defined(SIMULATOR) && CROSSINK_APP_CAP_TOUCH
+#if defined(SIMULATOR) && DRYINK_APP_CAP_TOUCH
 #include "ClippingSelectionSmokeTest.h"
 
 #include <Arduino.h>
@@ -34,7 +34,7 @@ void require(bool condition, const char* message) {
 }
 
 void capture(const char* name) {
-  const char* directory = std::getenv("CROSSINK_SIMULATOR_SMOKE_STATUS_BAR_CAPTURES");
+  const char* directory = std::getenv("DRYINK_SIMULATOR_SMOKE_STATUS_BAR_CAPTURES");
   if (!directory) return;
   std::filesystem::create_directories(directory);
   const auto path = std::filesystem::path(directory) / (std::string(name) + ".pgm");
@@ -632,7 +632,7 @@ bool ClippingSelectionSmokeTest::tick() {
       choose(StrId::STR_DICTIONARY, "Primary");
 
       require(EpubReaderActivity::saveBookRenderMode(reader->epub->getPath(),
-                                                     static_cast<uint8_t>(EpubRenderMode::CrossInkDefault)),
+                                                     static_cast<uint8_t>(EpubRenderMode::DryInkDefault)),
               "Could not create pre-override reader settings");
       stage = 87;
       break;

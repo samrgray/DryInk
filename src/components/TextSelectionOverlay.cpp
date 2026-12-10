@@ -1,5 +1,5 @@
 #include "TextSelectionOverlay.h"
-#if CROSSINK_APP_CAP_TOUCH
+#if DRYINK_APP_CAP_TOUCH
 #include <FreeInkUIGfxRenderer.h>
 #include <FreeInkUIIcon.h>
 #include <GfxRenderer.h>

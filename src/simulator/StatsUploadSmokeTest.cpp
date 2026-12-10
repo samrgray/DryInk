@@ -43,10 +43,10 @@ void require(bool ok, const char* what) {
 }  // namespace
 
 void verifyStatsUploadContract() {
-  if (const char* mode = std::getenv("CROSSINK_STATS_TEST_RESET")) {
-    const char* server = std::getenv("CROSSINK_STATS_TEST_SERVER");
-    const char* user = std::getenv("CROSSINK_STATS_TEST_USER");
-    const char* password = std::getenv("CROSSINK_STATS_TEST_PASSWORD");
+  if (const char* mode = std::getenv("DRYINK_STATS_TEST_RESET")) {
+    const char* server = std::getenv("DRYINK_STATS_TEST_SERVER");
+    const char* user = std::getenv("DRYINK_STATS_TEST_USER");
+    const char* password = std::getenv("DRYINK_STATS_TEST_PASSWORD");
     require(server && user && password, "explicit reset test credentials");
     KOREADER_STORE.setCredentials(user, password);
     KOREADER_STORE.setServerUrl(server);
@@ -156,19 +156,19 @@ void verifyStatsUploadContract() {
   Storage.remove(StatsStorage::localPath("/.crosspoint/global_stats.bin").c_str());
   Storage.remove((StatsStorage::localPath("/.crosspoint/global_stats.bin") + ".bak").c_str());
 
-  const char* server = std::getenv("CROSSINK_STATS_TEST_SERVER");
+  const char* server = std::getenv("DRYINK_STATS_TEST_SERVER");
   if (server) {
-    const char* user = std::getenv("CROSSINK_STATS_TEST_USER");
-    const char* password = std::getenv("CROSSINK_STATS_TEST_PASSWORD");
+    const char* user = std::getenv("DRYINK_STATS_TEST_USER");
+    const char* password = std::getenv("DRYINK_STATS_TEST_PASSWORD");
     require(user && password, "explicit test credentials required");
     KOREADER_STORE.setCredentials(user, password);
     KOREADER_STORE.setServerUrl(server);
-    if (std::getenv("CROSSINK_STATS_TEST_EMPTY_LIBRARY")) {
+    if (std::getenv("DRYINK_STATS_TEST_EMPTY_LIBRARY")) {
       // Stats sync is off by default; the fixture opts in explicitly.
       KOREADER_STORE.setSyncStats(true);
       global = {};
       global.save();
-      if (std::getenv("CROSSINK_STATS_TEST_DAILY")) {
+      if (std::getenv("DRYINK_STATS_TEST_DAILY")) {
         require(DailyReadingStats::record(9769, 61) && DailyReadingStats::flush(), "manual daily fixture");
       }
       return;  // The main smoke state machine drives the actual activity.
@@ -176,7 +176,7 @@ void verifyStatsUploadContract() {
     StatsUploadClient client;
     char id[32];
     require(StatsUploadClient::deviceId(id, sizeof(id)), "simulator identity");
-    if (const char* countText = std::getenv("CROSSINK_STATS_TEST_BATCH")) {
+    if (const char* countText = std::getenv("DRYINK_STATS_TEST_BATCH")) {
       const unsigned count = std::atoi(countText);
       require(count > 0 && count <= StatsUploadPayload::BookBatch::MAX_ITEMS, "batch count");
       std::vector<char> batchPayload(4096);
@@ -188,14 +188,14 @@ void verifyStatsUploadContract() {
         require(batch.add(document, BookReadingStats{}), "batch item");
       }
       require(batch.finish(), "batch finish");
-      const char* expected = std::getenv("CROSSINK_STATS_TEST_ERROR");
+      const char* expected = std::getenv("DRYINK_STATS_TEST_ERROR");
       const auto wanted =
           expected ? static_cast<StatsUploadClient::Result>(std::atoi(expected)) : StatsUploadClient::Result::Ok;
       require(client.put("/api/v1/stats/books", batch.payload(), count) == wanted, "batch acknowledgment count");
       LOG_INF("SMOKE", "Stats upload transport smoke passed");
       std::_Exit(0);
     }
-    if (const char* mode = std::getenv("CROSSINK_STATS_TEST_STEP")) {
+    if (const char* mode = std::getenv("DRYINK_STATS_TEST_STEP")) {
       using Step = ReadingSyncUpload::GlobalStatsStep;
       using Result = StatsUploadClient::Result;
       SETTINGS.trackReadingStats = 1;
@@ -265,11 +265,11 @@ void verifyStatsUploadContract() {
       LOG_INF("SMOKE", "All-time stats failed-step smoke passed");
       std::_Exit(0);
     }
-    if (const char* mode = std::getenv("CROSSINK_STATS_TEST_STREAK")) {
+    if (const char* mode = std::getenv("DRYINK_STATS_TEST_STREAK")) {
       SETTINGS.trackReadingStats = 1;
       SETTINGS.clockUtcOffsetQ = 48;
       KOREADER_STORE.setSyncStats(true);
-      const char* fixtureDay = std::getenv("CROSSINK_STATS_TEST_STREAK_DAY");
+      const char* fixtureDay = std::getenv("DRYINK_STATS_TEST_STREAK_DAY");
       require(fixtureDay, "streak fixture day required");
       const uint32_t todayDay = std::strtoul(fixtureDay, nullptr, 10);
       ReadingStatsDate today;
@@ -323,7 +323,7 @@ void verifyStatsUploadContract() {
     global = {};
     book = {};
     require(StatsUploadPayload::global(payload.data(), payload.size(), id, global), "test global payload");
-    if (const char* mode = std::getenv("CROSSINK_STATS_TEST_SESSION")) {
+    if (const char* mode = std::getenv("DRYINK_STATS_TEST_SESSION")) {
       SETTINGS.trackReadingStats = 1;
       ReadingSessionJournal::Record record;
       strcpy(record.id, "0123456789abcdef0123456789abcdef");
@@ -360,18 +360,18 @@ void verifyStatsUploadContract() {
       LOG_INF("SMOKE", "Reading session acknowledgment and retry smoke passed");
       std::_Exit(0);
     }
-    const char* expected = std::getenv("CROSSINK_STATS_TEST_ERROR");
+    const char* expected = std::getenv("DRYINK_STATS_TEST_ERROR");
     auto result = client.put("/api/v1/stats/global", payload.data(), 0);
     if (expected) {
       const auto wanted = static_cast<StatsUploadClient::Result>(std::atoi(expected));
       require(result == wanted, "expected transport failure classification");
     } else {
       require(result == StatsUploadClient::Result::Ok, "global upload");
-      if (std::getenv("CROSSINK_STATS_TEST_DAILY")) {
+      if (std::getenv("DRYINK_STATS_TEST_DAILY")) {
         SETTINGS.trackReadingStats = 1;
         global.save();
         require(DailyReadingStats::record(9769, 61), "daily fixture");
-        if (std::getenv("CROSSINK_STATS_TEST_DAILY_NO_ACK")) {
+        if (std::getenv("DRYINK_STATS_TEST_DAILY_NO_ACK")) {
           require(ReadingSyncUpload::globalStats() == StatsUploadClient::Result::InvalidResponse,
                   "old server daily ack missing");
           DailyReadingStats::Counter pending;
@@ -512,7 +512,7 @@ struct SyncDiagnosticsSmokeTest {
   }
 
   static void run(GfxRenderer& renderer, MappedInputManager& input) {
-    const char* directory = std::getenv("CROSSINK_SYNC_DIAGNOSTICS_CAPTURES");
+    const char* directory = std::getenv("DRYINK_SYNC_DIAGNOSTICS_CAPTURES");
     std::filesystem::create_directories(directory);
     KOREADER_STORE.setSyncStats(true);
     KOREADER_STORE.setSyncClippings(true);
@@ -528,7 +528,7 @@ struct SyncDiagnosticsSmokeTest {
         for (int x = 0; x < renderer.getScreenWidth(); ++x) fputc(renderer.isPixelBlack(x, y) ? 0 : 255, file);
       require(fclose(file) == 0, "close diagnostic screenshot");
     };
-    SDL_setenv("CROSSINK_FAIL_STORAGE_SYNC", "1", 1);
+    SDL_setenv("DRYINK_FAIL_STORAGE_SYNC", "1", 1);
     require(!silentRestartToNetwork(NetworkBootTarget::KOREADER_SYNC), "failed flush cancels network restart");
     require(APP_STATE.hasPendingAlert.load(), "failed flush queues a dismissible storage alert");
     armSilentRestartReaderPageBuild("/books/Example.epub", 1, 3, false);
@@ -540,7 +540,7 @@ struct SyncDiagnosticsSmokeTest {
     bool stagedAutomatic = false;
     require(!consumeSilentRestartReaderPageBuild("/books/Example.epub", stagedSpine, stagedPage, stagedAutomatic),
             "failed restart clears staged page-build token");
-    SDL_setenv("CROSSINK_FAIL_STORAGE_SYNC", "0", 1);
+    SDL_setenv("DRYINK_FAIL_STORAGE_SYNC", "0", 1);
     APP_STATE.hasPendingAlert.store(false);
 
     auto history = GlobalReadingStats::load();
@@ -664,7 +664,7 @@ struct SyncDiagnosticsSmokeTest {
   }
 };
 void verifySyncDiagnosticsScreens(GfxRenderer& renderer, MappedInputManager& input) {
-  if (std::getenv("CROSSINK_PROGRESS_DISCOVERY_TEST")) {
+  if (std::getenv("DRYINK_PROGRESS_DISCOVERY_TEST")) {
     SyncDiagnosticsSmokeTest::verifyProgressDiscovery(renderer, input);
   }
   SyncDiagnosticsSmokeTest::run(renderer, input);

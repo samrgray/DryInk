@@ -11,8 +11,8 @@ with tempfile.TemporaryDirectory(prefix="crossink-dates-") as tmp:
     base = Path(tmp)
     sources = base / "sd/.crossink/languages"
     sources.mkdir(parents=True)
-    env = dict(os.environ, CROSSINK_TEST_SD=str(base / "sd"),
-               CROSSINK_LANGUAGE_FLASH=str(base / "flash.bin"))
+    env = dict(os.environ, DRYINK_TEST_SD=str(base / "sd"),
+               DRYINK_LANGUAGE_FLASH=str(base / "flash.bin"))
     subprocess.run([program, "EN"], env=env, check=True)
     for source in sorted((root / "lib/I18n/translations").glob("*.yaml")):
         if source.name == "english.yaml":

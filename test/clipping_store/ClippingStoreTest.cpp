@@ -93,7 +93,7 @@ void cannotMutate(const std::string& original) {
 }
 }  // namespace
 int main() {
-  // Every readable version still loads and rewrites in CrossInk's v7 format.
+  // Every readable version still loads and rewrites in DryInk's v7 format.
   for (uint8_t version = 1; version <= 7; ++version) {
     reset();
     fake::add(path(), fixture(version));

@@ -242,7 +242,7 @@ TEST(VerticalGlyphBounds, ConsumesOneLookupAndKeepsFallbackMetrics) {
 TEST(ScaledFallback, MatchesDrawingFromTheOwningFont) {
   fakeheap::reset(false);
   // Include the runtime TTF bitmap callback in the scalable-enabled test target.
-#if CROSSINK_SCALABLE_FONTS
+#if DRYINK_SCALABLE_FONTS
   constexpr int sourceCount = 3;
 #else
   constexpr int sourceCount = 2;
@@ -271,7 +271,7 @@ TEST(ScaledFallback, MatchesDrawingFromTheOwningFont) {
     fallbackData.bitmap = compressed ? encoded.data() : packed;
     fallbackData.groups = compressed ? &group : nullptr;
     fallbackData.groupCount = compressed ? 1 : 0;
-#if CROSSINK_SCALABLE_FONTS
+#if DRYINK_SCALABLE_FONTS
     if (source == 2) {
       fallbackData.bitmap = nullptr;
       fallbackData.glyphMissCtx = const_cast<uint8_t*>(packed);

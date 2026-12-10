@@ -45,24 +45,24 @@ class EegoA4ReleaseTest(unittest.TestCase):
                 self.assertEqual(get('board_build.partitions'), 'partitions.csv')
                 self.assertEqual(get('custom_firmware_device_type'), 'eego_a4')
                 flags = get('build_flags')
-                for define in ('FREEINK_DEVICE_EEGO_A4', 'CROSSINK_APP_CAP_TOUCH',
+                for define in ('FREEINK_DEVICE_EEGO_A4', 'DRYINK_APP_CAP_TOUCH',
                                'FREEINK_FB_PSRAM', 'FREEINK_CAP_USB_MSC',
-                               'CROSSINK_APP_CAP_USB_DRIVE', 'USE_BLOCK_DEVICE_INTERFACE',
-                               'CROSSINK_SCALABLE_FONTS', 'ARDUINO_USB_MODE'):
+                               'DRYINK_APP_CAP_USB_DRIVE', 'USE_BLOCK_DEVICE_INTERFACE',
+                               'DRYINK_SCALABLE_FONTS', 'ARDUINO_USB_MODE'):
                     self.assertIn(f'-D{define}=1', flags)
                 self.assertIn('-DBOARD_HAS_PSRAM', flags)
                 self.assertEqual([f for f in flags if f.startswith('-DLOG_LEVEL=')],
                                  ['-DLOG_LEVEL=1'])
-                self.assertFalse(any(f.startswith('-DCROSSINK_VERSION=') for f in flags))
+                self.assertFalse(any(f.startswith('-DDRYINK_VERSION=') for f in flags))
                 self.assertEqual('-DCROSSPOINT_WAIT_FOR_USB_SERIAL' in flags, name.endswith('-debug'))
 
     def test_release_and_rc_versions(self):
         env = ArtifactEnv(self.config, 'eego_a4')
         with patch.dict(os.environ, {}, clear=True):
             self.assertTrue(VERSION['get_hardware_version'](str(ROOT), env['PIOENV']).endswith('-eego_a4'))
-        with patch.dict(os.environ, {'CROSSINK_RELEASE_VERSION': '2.0.0'}, clear=True):
+        with patch.dict(os.environ, {'DRYINK_RELEASE_VERSION': '2.0.0'}, clear=True):
             self.assertEqual(VERSION['get_hardware_version'](str(ROOT), env['PIOENV']), '2.0.0-eego_a4')
-        with patch.dict(os.environ, {'CROSSINK_RELEASE_VERSION': '1', 'CROSSINK_RC_HASH': 'abc1234'}, clear=True):
+        with patch.dict(os.environ, {'DRYINK_RELEASE_VERSION': '1', 'DRYINK_RC_HASH': 'abc1234'}, clear=True):
             expected = VERSION['get_crossink_version'](str(ROOT)) + '-abc1234-RC'
             self.assertEqual(VERSION['get_hardware_version'](str(ROOT), env['PIOENV']), expected)
 
@@ -79,9 +79,9 @@ class EegoA4ReleaseTest(unittest.TestCase):
                 binary.write_bytes(payload)
                 for variables, expected in (
                     ({}, 'firmware-eego_a4.bin'),
-                    ({'CROSSINK_RELEASE_VERSION': '2.0.0'}, 'firmware-eego_a4-v2.0.0.bin'),
-                    ({'CROSSINK_RELEASE_VERSION': '1', 'CROSSINK_RC_BRANCH': '2.0.0',
-                      'CROSSINK_RC_HASH': 'abc1234'}, 'firmware-eego_a4-2.0.0-abc1234-RC.bin'),
+                    ({'DRYINK_RELEASE_VERSION': '2.0.0'}, 'firmware-eego_a4-v2.0.0.bin'),
+                    ({'DRYINK_RELEASE_VERSION': '1', 'DRYINK_RC_BRANCH': '2.0.0',
+                      'DRYINK_RC_HASH': 'abc1234'}, 'firmware-eego_a4-2.0.0-abc1234-RC.bin'),
                 ):
                     with patch.dict(os.environ, variables, clear=True):
                         RENAME['rename_firmware'](None, [binary], env)

@@ -17,7 +17,7 @@ jobs:
       - name: Dispatch triage workflow
         uses: actions/github-script@v7
         with:
-          github-token: ${{ secrets.CROSSINK_DISPATCH_TOKEN }}
+          github-token: ${{ secrets.DRYINK_DISPATCH_TOKEN }}
           script: |
             await github.rest.actions.createWorkflowDispatch({
               owner: 'uxjulia',

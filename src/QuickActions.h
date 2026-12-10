@@ -1,6 +1,6 @@
 #pragma once
 
-#include <CrossInkHalFrontlight.h>
+#include <DryInkHalFrontlight.h>
 #include <HalGPIO.h>
 #include <HalTiltSensor.h>
 #include <I18n.h>

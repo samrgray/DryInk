@@ -3,7 +3,7 @@
 #include <Logging.h>
 
 #include "FontInstaller.h"
-#if CROSSINK_SCALABLE_FONTS
+#if DRYINK_SCALABLE_FONTS
 #include <HalScalableFont.h>
 #endif
 #include <cctype>
@@ -25,7 +25,7 @@ bool FontInstaller::isValidCpfontFilename(const char* name) {
   if (strchr(name, '/') != nullptr) return false;
   if (strchr(name, '\\') != nullptr) return false;
 
-#if CROSSINK_SCALABLE_FONTS
+#if DRYINK_SCALABLE_FONTS
   if (fontfiles::isScalable(name)) {
     for (const char* p = name; *p; ++p)
       if (!isSafeFontPathChar(*p)) return false;
@@ -69,7 +69,7 @@ bool FontInstaller::validateCpfontFile(const char* path) {
     return false;
   }
 
-#if CROSSINK_SCALABLE_FONTS
+#if DRYINK_SCALABLE_FONTS
   if (scalable) {
     HalScalableFont::Info info;
     return HalScalableFont::inspectFile(path, info);

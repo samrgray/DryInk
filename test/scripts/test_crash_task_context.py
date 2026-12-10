@@ -28,7 +28,7 @@ harness = r'''
 #define CONFIG_IDF_TARGET_ARCH_XTENSA 0
 #define IRAM_ATTR
 #define portNUM_PROCESSORS 1
-#define CROSSINK_FIRMWARE_DEVICE_TYPE "x3-x4"
+#define DRYINK_FIRMWARE_DEVICE_TYPE "x3-x4"
 constexpr uint32_t PANIC_CAPTURE_MAGIC = 0x50414e49;
 constexpr size_t MAX_PANIC_STACK_DEPTH = 32, MAX_PANIC_BACKTRACE_DEPTH = 32;
 char panicMessage[256] = {};

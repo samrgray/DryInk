@@ -181,8 +181,8 @@ TEST(AdobeFontObfuscation, PropagatesAndCanResumeShortWritesIncludingTail) {
 TEST(AdobeFontObfuscation, SuppliedBookFontsPassPreflightAndRasterize) {
   // Optional private fixture: extract only content.opf, encryption.xml and fonts
   // outside the repo. No copyrighted book assets are committed with this test.
-  const char* fixture = std::getenv("CROSSINK_ADOBE_FONT_FIXTURE");
-  if (!fixture) GTEST_SKIP() << "Set CROSSINK_ADOBE_FONT_FIXTURE for a local EPUB font integration check";
+  const char* fixture = std::getenv("DRYINK_ADOBE_FONT_FIXTURE");
+  if (!fixture) GTEST_SKIP() << "Set DRYINK_ADOBE_FONT_FIXTURE for a local EPUB font integration check";
   const std::filesystem::path root(fixture);
   AdobeFontObfuscation packageParser;
   ASSERT_TRUE(parse(packageParser, readText(root / "content.opf"), 31));

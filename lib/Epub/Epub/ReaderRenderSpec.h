@@ -32,7 +32,7 @@ struct ReaderRenderSpec {
   bool ruled = false;
   PublisherFonts publisherFonts = PublisherFonts::Off;
   uint32_t publisherFontSignature = 0;
-  EpubRenderMode renderMode = EpubRenderMode::CrossInkDefault;
+  EpubRenderMode renderMode = EpubRenderMode::DryInkDefault;
 };
 
 inline uint32_t readerRenderSpecSignature(const ReaderRenderSpec& spec) {

@@ -132,7 +132,7 @@ def main():
     parser.add_argument("--headless", action="store_true", help="Native diagnostic run without a window")
     parser.add_argument("--backend", choices=("native", "browser"), default="native")
     parser.add_argument("--runtime", help="Pinned qemu directory; defaults to installed versioned cache")
-    parser.add_argument("--build-dir", default=defaults["build_dir"], type=Path, help="CrossInk build inputs; defaults to installed verified image")
+    parser.add_argument("--build-dir", default=defaults["build_dir"], type=Path, help="DryInk build inputs; defaults to installed verified image")
     parser.add_argument("--fixture", choices=("blank-home", "reading", "sd-assets"), default="sd-assets")
     parser.add_argument("--sd", type=Path, help="Read-only input seed; runner always copies it")
     parser.add_argument("--output", default=defaults["output"])

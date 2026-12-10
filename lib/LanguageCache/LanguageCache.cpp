@@ -272,7 +272,7 @@ Result parseDocument(Input input, const Schema& schema, Workspace* work, Metadat
     haveStrings = true;
     if (!found || !*value) continue;
     const char* english = schema.english(known.id);
-#if !defined(CROSSINK_LANGUAGE_BENCHMARK)
+#if !defined(DRYINK_LANGUAGE_BENCHMARK)
     if (std::strcmp(english, value) == 0) continue;
 #endif
     if (known.formatted && !compatibleFormat(english, value)) continue;

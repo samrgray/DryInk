@@ -78,7 +78,7 @@ struct Theme {
 } GUI;
 struct GPIO { bool isUsbConnected() { return usb; } } gpio;
 struct HalPowerManager { struct ChargerStatus {}; };
-#if CROSSINK_BATTERY_DIAG_LOG
+#if DRYINK_BATTERY_DIAG_LOG
 namespace BoardConfig { struct { const char* name = "picco"; } ACTIVE; }
 struct { bool ready() const { return true; } } Storage;
 #endif
@@ -115,7 +115,7 @@ int main() {
   assert(!holdSleepWhileUsbPowered());
   assert(callbacks == 2 && paints == 2 && restores == 1 && logs == 0 && !locked);
   assert(lockAcquisitions == 3 && bolts == 1);
-#if CROSSINK_BATTERY_DIAG_LOG
+#if DRYINK_BATTERY_DIAG_LOG
   assert((BatteryDiagnosticLog::observed == std::vector<int>{42, 43}));
 #else
   assert(BatteryDiagnosticLog::observed.empty());
@@ -142,13 +142,13 @@ int main() {
   reset(); retainedSupported = false;
   assert(!holdSleepWhileUsbPowered());
   assert(paints == 0 && restores == 0 && !locked);
-#if CROSSINK_BATTERY_DIAG_LOG
+#if DRYINK_BATTERY_DIAG_LOG
   assert((BatteryDiagnosticLog::observed == std::vector<int>{-1, -1}));
 #endif
   reset(); allocationFails = true;
   assert(!holdSleepWhileUsbPowered());
   assert(callbacks == 0 && paints == 0 && logs == 1);
-#if CROSSINK_BATTERY_DIAG_LOG
+#if DRYINK_BATTERY_DIAG_LOG
   assert((BatteryDiagnosticLog::observed == std::vector<int>{-1, -1}));
 #endif
   reset(); usb = false;
@@ -171,7 +171,7 @@ with tempfile.TemporaryDirectory(prefix="sleep-charge-overlay-") as tmp:
     exe = Path(tmp) / "test"
     for diagnostic in (0, 1):
         subprocess.run([os.environ.get("CXX", "c++"), "-std=c++20", "-Wall", "-Wextra",
-                        f"-DCROSSINK_BATTERY_DIAG_LOG={diagnostic}", str(cpp), "-o", str(exe)], check=True)
+                        f"-DDRYINK_BATTERY_DIAG_LOG={diagnostic}", str(cpp), "-o", str(exe)], check=True)
         subprocess.run([str(exe)], check=True)
 print("PASS: USB sleep overlay bounds, image preservation, unplug/wake, unsupported driver and OOM")
 

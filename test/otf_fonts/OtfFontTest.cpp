@@ -1,7 +1,7 @@
 #include <FontCatalogIndex.h>
 #include <FontInstaller.h>
 #include <HalStorage.h>
-#if CROSSINK_SCALABLE_FONTS
+#if DRYINK_SCALABLE_FONTS
 #include <HalScalableFont.h>
 #include <TrueTypeFormat.h>
 #endif
@@ -27,7 +27,7 @@ static void put(const char* path, const Bytes& bytes) {
   f.write(reinterpret_cast<const char*>(bytes.data()), bytes.size());
   assert(f.good());
 }
-#if CROSSINK_SCALABLE_FONTS
+#if DRYINK_SCALABLE_FONTS
 static void put32(Bytes& b, size_t at, uint32_t value) {
   for (unsigned i = 0; i < 4; ++i) b[at + i] = value >> (24 - 8 * i);
 }
@@ -74,7 +74,7 @@ int main(int argc, char** argv) {
   const char* names[] = {"Regular.otf", "Bold.OTF", "Italic.TtF", "BoldItalic.oTf"};
   const char* sources[] = {"bitter_regular.ttf", "bitter_bold.ttf", "bitter_italic.ttf", "bitter_bolditalic.ttf"};
   for (int i = 0; i < 4; ++i) {
-    assert(FontInstaller::isValidCpfontFilename(names[i]) == bool(CROSSINK_SCALABLE_FONTS));
+    assert(FontInstaller::isValidCpfontFilename(names[i]) == bool(DRYINK_SCALABLE_FONTS));
     put((std::string("/fonts/Bitter/") + names[i]).c_str(), read(fonts + sources[i]));
   }
   for (const char* name : {"../Bad.otf", "A/Bad.otf", "A\\Bad.otf", "Bad.otf.tmp", ".otf", "Bad.ttc"})
@@ -87,8 +87,8 @@ int main(int argc, char** argv) {
   SdCardFontRegistry registry;
   assert(registry.loadNames());
   assert(registry.findFamily("Bitmap"));
-  assert(bool(registry.findFamily("Cff")) == bool(CROSSINK_SCALABLE_FONTS));
-#if CROSSINK_SCALABLE_FONTS
+  assert(bool(registry.findFamily("Cff")) == bool(DRYINK_SCALABLE_FONTS));
+#if DRYINK_SCALABLE_FONTS
   const auto* family = registry.findFamily("Bitter");
   assert(family && family->isScalable() && family->files.size() == 4);
   for (unsigned style = 0; style < 4; ++style) assert(family->findFile(0, style));

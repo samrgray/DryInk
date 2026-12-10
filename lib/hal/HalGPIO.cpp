@@ -159,7 +159,7 @@ void HalGPIO::begin() {
                             : x3IsUc8279  ? BoardConfig::Board::XteinkX3Uc8279
                                           : BoardConfig::Board::XteinkX3);
 
-  // CrossInk's X3 override/cache remains authoritative. X4 has no equivalent
+  // DryInk's X3 override/cache remains authoritative. X4 has no equivalent
   // local override, so use the SDK's factory-aware controller selection before
   // SPI claims the display pins.
   if (deviceIsX4()) {
@@ -192,7 +192,7 @@ bool HalGPIO::isToggleSwitchOn() const { return inputMgr.isToggleSwitchOn(); }
 
 void HalGPIO::update() {
   if (InputWake::capturing()) {
-#if CROSSINK_APP_CAP_TOUCH
+#if DRYINK_APP_CAP_TOUCH
     // Touch remains owned by the main thread. Physical buttons come from the
     // independent sampler; on C3 this also avoids a second ADC reader.
     inputMgr.update();
@@ -257,7 +257,7 @@ unsigned long HalGPIO::getPowerButtonHeldTime() const {
   return InputWake::capturing() ? buttonFrame.powerHeldMs : inputMgr.getPowerButtonHeldTime();
 }
 
-#if CROSSINK_APP_CAP_TOUCH
+#if DRYINK_APP_CAP_TOUCH
 bool HalGPIO::hasTouch() const { return inputMgr.hasTouch(); }
 
 bool HalGPIO::supportsMultiTouch() const { return inputMgr.supportsMultiTouch(); }

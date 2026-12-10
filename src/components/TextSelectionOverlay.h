@@ -1,7 +1,7 @@
 #pragma once
 
 #include <AppCapabilities.h>
-#if CROSSINK_APP_CAP_TOUCH
+#if DRYINK_APP_CAP_TOUCH
 #include <FreeInkUICore.h>
 
 class GfxRenderer;

@@ -6,7 +6,7 @@
 
 #include <cstdint>
 
-#if defined(CROSSINK_LANGUAGE_BACKEND_PSRAM)
+#if defined(DRYINK_LANGUAGE_BACKEND_PSRAM)
 #include <Memory.h>
 #endif
 
@@ -93,7 +93,7 @@ class I18n {
   AssetCacheStorage::Mapping mapping_;
   language_cache::Metadata active_;
   const uint8_t* activeData_ = nullptr;
-#if defined(CROSSINK_LANGUAGE_BACKEND_PSRAM)
+#if defined(DRYINK_LANGUAGE_BACKEND_PSRAM)
   HeapByteBuffer psram_;  // Diagnostic backend only; normal firmware keeps mapped flash.
 #endif
   uint64_t generation_ = 0;

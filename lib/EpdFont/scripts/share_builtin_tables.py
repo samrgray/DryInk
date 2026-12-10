@@ -111,5 +111,5 @@ else:
         source = Path(env.subst("$PROJECT_DIR")) / "lib/EpdFont/builtinFonts"
         output = Path(env.subst("$BUILD_DIR")) / "crossink_builtin_fonts"
         count = generate(source, output)
-        env.Append(CPPPATH=[str(output)], CPPDEFINES=["CROSSINK_SHARED_BUILTIN_FONT_TABLES"])
+        env.Append(CPPPATH=[str(output)], CPPDEFINES=["DRYINK_SHARED_BUILTIN_FONT_TABLES"])
         print(f"Shared {count} built-in font tables")

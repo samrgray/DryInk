@@ -1,6 +1,6 @@
 #include "BookFontSystem.h"
 
-#if CROSSINK_SCALABLE_FONTS
+#if DRYINK_SCALABLE_FONTS
 #include <Epub.h>
 #include <FsHelpers.h>
 #include <GfxRenderer.h>

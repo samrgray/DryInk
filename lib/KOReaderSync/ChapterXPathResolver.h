@@ -40,7 +40,7 @@ class ChapterXPathResolver {
   // minimumPathDepth keeps split-book anchors inside the mapped children,
   // selecting the next child (or the last content character at the end).
   // Resolve a zero-based visible Unicode codepoint offset. This is the stable
-  // page position stored in CrossInk's section cache, independent of layout.
+  // page position stored in DryInk's section cache, independent of layout.
   // Text may live directly in body or in any visible element. XML whitespace
   // targets advance to the next non-whitespace codepoint without renumbering
   // text nodes. With no following text, return empty (or the split-book fallback).

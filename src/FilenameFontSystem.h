@@ -6,7 +6,7 @@
 #include <vector>
 
 #include "AppCapabilities.h"
-#if CROSSINK_SCALABLE_FONTS
+#if DRYINK_SCALABLE_FONTS
 #include <HalScalableFont.h>
 #include <SdCardFontRegistry.h>
 #endif
@@ -16,7 +16,7 @@ class GfxRenderer;
 // The persisted filename-font choice fills missing characters in shared UI fonts.
 class FilenameFontSystem {
  public:
-#if CROSSINK_SCALABLE_FONTS
+#if DRYINK_SCALABLE_FONTS
   struct Family {
     std::string name;
     FontLoadError error = FontLoadError::None;
@@ -37,7 +37,7 @@ class FilenameFontSystem {
 
  private:
   std::atomic<bool> dirty_{true};
-#if CROSSINK_SCALABLE_FONTS
+#if DRYINK_SCALABLE_FONTS
   unsigned suspensionCount_ = 0;
   char attemptedFamily_[64] = {};
   std::unique_ptr<HalScalableFont> regular_, bold_;

@@ -28,7 +28,7 @@ struct CrossPointSettings {
   static constexpr uint8_t MIN_SCREEN_MARGIN = 5, MAX_WORD_SPACING = 8, MAX_CHARACTER_SPACING = 10;
 };
 enum class PublisherFonts : uint8_t { Off, Accents, All };
-enum class EpubRenderMode : uint8_t { CrossInkDefault };
+enum class EpubRenderMode : uint8_t { DryInkDefault };
 uint8_t normalizeRenderModeRaw(uint8_t v) { return v < 3 ? v : 0; }
 uint16_t clampAutoPageTurnIntervalSeconds(uint16_t v) { return std::clamp<uint16_t>(v, 5, 120); }
 struct FsFile {

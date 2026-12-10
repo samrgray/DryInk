@@ -72,14 +72,14 @@ jobs:
           # Use the ignored PlatformIO override so About reports the checkout's Git state.
           printf '[crossink]\nversion = %s-RC\n' "$RC_BRANCH_RAW" > platformio.local.ini
 
-      - name: Build CrossInk
+      - name: Build DryInk
         shell: bash
         env:
-          CROSSINK_RELEASE_VERSION: "1"
-          CROSSINK_ASSET_BASE_URL: ${{ vars.CROSSINK_ASSET_BASE_URL }}
-          CROSSINK_FONT_BASE_URL: ${{ vars.CROSSINK_FONT_BASE_URL }}
-          CROSSINK_RC_BRANCH: ${{ env.RC_BRANCH_RAW }}
-          CROSSINK_RC_HASH: ${{ env.RC_HASH_SHORT }}
+          DRYINK_RELEASE_VERSION: "1"
+          DRYINK_ASSET_BASE_URL: ${{ vars.DRYINK_ASSET_BASE_URL }}
+          DRYINK_FONT_BASE_URL: ${{ vars.DRYINK_FONT_BASE_URL }}
+          DRYINK_RC_BRANCH: ${{ env.RC_BRANCH_RAW }}
+          DRYINK_RC_HASH: ${{ env.RC_HASH_SHORT }}
         run: pio run -j1 -e ${{ matrix.environment }}
 
       - name: Upload firmware artifact

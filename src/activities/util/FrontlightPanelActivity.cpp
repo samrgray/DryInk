@@ -1,6 +1,6 @@
 #include "FrontlightPanelActivity.h"
 
-#include <CrossInkHalFrontlight.h>
+#include <DryInkHalFrontlight.h>
 #include <FsHelpers.h>
 #include <GfxRenderer.h>
 #include <I18n.h>

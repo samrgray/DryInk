@@ -125,7 +125,7 @@ void I18n::begin(const char* preferredCode, uint64_t generation) {
     return;
   }
   activeData_ = mapping_.data;
-#if defined(CROSSINK_LANGUAGE_BACKEND_PSRAM)
+#if defined(DRYINK_LANGUAGE_BACKEND_PSRAM)
   // Explicit diagnostic selection, never an implicit C3 internal-heap fallback.
   psram_ = makePsramByteBufferNoThrow(SLOT_SIZE);
   if (psram_) {
@@ -141,7 +141,7 @@ void I18n::begin(const char* preferredCode, uint64_t generation) {
   LOG_INF("LANG", "Mapped %s in %llu us; index=%u bytes, generation=%llu", active_.code,
           static_cast<unsigned long long>(microseconds() - start), static_cast<unsigned>(sizeof(offsets_)),
           static_cast<unsigned long long>(generation_));
-#if defined(CROSSINK_LANGUAGE_BENCHMARK)
+#if defined(DRYINK_LANGUAGE_BENCHMARK)
   benchmark();
 #endif
 }

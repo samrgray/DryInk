@@ -23,7 +23,7 @@ void FilenameFontSystem::invalidateForPath(const char* path) {
   if (strncasecmp(path, FONT_DIR, length) == 0 && (path[length] == '/' || path[length] == '\0')) invalidate();
 }
 
-#if CROSSINK_SCALABLE_FONTS
+#if DRYINK_SCALABLE_FONTS
 namespace {
 constexpr size_t MaxFamilies = 64;
 struct ScanScratch {
@@ -184,7 +184,7 @@ bool FilenameFontSystem::discover(std::vector<Family>& families) {
 #endif
 
 void FilenameFontSystem::release(GfxRenderer& renderer) {
-#if CROSSINK_SCALABLE_FONTS
+#if DRYINK_SCALABLE_FONTS
   ScalableFontAccess access;
   renderer.clearFilenameFallbacks();  // unregister borrowed font pointers first
   bold_.reset();
@@ -198,7 +198,7 @@ void FilenameFontSystem::release(GfxRenderer& renderer) {
 }
 
 bool FilenameFontSystem::ensureLoaded(GfxRenderer& renderer) {
-#if CROSSINK_SCALABLE_FONTS
+#if DRYINK_SCALABLE_FONTS
   ScalableFontAccess access;
   const char* wanted = SETTINGS.filenameFallbackFont;
   if (suspensionCount_) return !wanted[0];
@@ -265,7 +265,7 @@ bool FilenameFontSystem::ensureLoaded(GfxRenderer& renderer) {
 }
 
 void FilenameFontSystem::suspend(GfxRenderer& renderer) {
-#if CROSSINK_SCALABLE_FONTS
+#if DRYINK_SCALABLE_FONTS
   ScalableFontAccess access;
   ++suspensionCount_;
   release(renderer);
@@ -273,7 +273,7 @@ void FilenameFontSystem::suspend(GfxRenderer& renderer) {
 }
 
 void FilenameFontSystem::resume() {
-#if CROSSINK_SCALABLE_FONTS
+#if DRYINK_SCALABLE_FONTS
   ScalableFontAccess access;
   if (suspensionCount_) --suspensionCount_;
   invalidate();
@@ -281,7 +281,7 @@ void FilenameFontSystem::resume() {
 }
 
 uint32_t FilenameFontSystem::fingerprint() const {
-#if CROSSINK_SCALABLE_FONTS
+#if DRYINK_SCALABLE_FONTS
   return (regular_ ? regular_->fingerprint() : 0) ^ (bold_ ? bold_->fingerprint() * 16777619u : 0);
 #else
   return 0;

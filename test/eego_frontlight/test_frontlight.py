@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Exercise CrossInk HAL and the pinned SDK's real optional A4 light backend.
+"""Exercise DryInk HAL and the pinned SDK's real optional A4 light backend.
 
 I2C/GPIO are modeled; this does not validate a physical unit's wiring or curve.
 """

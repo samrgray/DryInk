@@ -46,7 +46,7 @@ def release_artifacts(root=legacy.ROOT):
     entries["hyphenation-sources/extra/package_hyphenation_sd.py"] = Path(__file__).read_bytes()
     entries["hyphenation-sources/extra/package_hyphenation.py"] = (root / "scripts/package_hyphenation.py").read_bytes()
     manifest["languages"] = sorted([*legacy.CODES, *pinned["packs"]])
-    manifest["source"] = "CrossInk checked-in tables and pinned Hypher SD-only tries"
+    manifest["source"] = "DryInk checked-in tables and pinned Hypher SD-only tries"
     manifest["sha256"] = {name: hashlib.sha256(data).hexdigest() for name, data in sorted(entries.items())}
     entries["hyphenation-manifest.json"] = (json.dumps(manifest, indent=2) + "\n").encode()
     return entries

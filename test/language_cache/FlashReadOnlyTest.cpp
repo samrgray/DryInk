@@ -11,7 +11,7 @@ int main() {
   assert(fd >= 0);
   close(fd);
   assert(unlink(path) == 0);
-  assert(setenv("CROSSINK_LANGUAGE_FLASH", path, 1) == 0);
+  assert(setenv("DRYINK_LANGUAGE_FLASH", path, 1) == 0);
   {
     HalFlashPartition flash;
     assert(flash.begin(false));

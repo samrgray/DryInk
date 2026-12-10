@@ -107,7 +107,7 @@ struct OpdsCatalogSmokeTest {
   }
 
   static void capture(const char* name) {
-    const char* output = std::getenv("CROSSINK_SIMULATOR_OPDS_CAPTURES");
+    const char* output = std::getenv("DRYINK_SIMULATOR_OPDS_CAPTURES");
     if (!output) return;
     std::filesystem::create_directories(output);
     const auto path = std::filesystem::path(output) / (std::string(name) + ".pgm");
@@ -162,7 +162,7 @@ struct OpdsCatalogSmokeTest {
         editor->selectedIndex = 5;
         editor->topIndex = 4;
         render();
-#if CROSSINK_APP_CAP_TOUCH
+#if DRYINK_APP_CAP_TOUCH
         if (mappedInputManager.hasTouchHardware()) {
           freeink::ui::Interaction hit;
           bool found = false;
@@ -218,7 +218,7 @@ struct OpdsCatalogSmokeTest {
         editor->selectedIndex = 6;
         editor->topIndex = 6;
         render();
-#if CROSSINK_APP_CAP_TOUCH
+#if DRYINK_APP_CAP_TOUCH
         if (mappedInputManager.hasTouchHardware()) {
           freeink::ui::Interaction hit;
           bool found = false;
@@ -301,7 +301,7 @@ struct OpdsCatalogSmokeTest {
   }
 
   static bool tick() {
-    if (!std::getenv("CROSSINK_SIMULATOR_SMOKE_OPDS_CATALOG")) return false;
+    if (!std::getenv("DRYINK_SIMULATOR_SMOKE_OPDS_CATALOG")) return false;
     if (settingsTick()) return true;
     static int phase = 0;
     static OpdsBookBrowserActivity* browser = nullptr;

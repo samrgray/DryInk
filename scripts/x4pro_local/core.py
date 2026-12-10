@@ -1,4 +1,4 @@
-"""CrossInk-owned, offline x4prosim control. Python standard library only."""
+"""DryInk-owned, offline x4prosim control. Python standard library only."""
 from __future__ import annotations
 
 import hashlib
@@ -125,7 +125,7 @@ def stop_owned_group(process, grace=3):
 
 
 def compose(build, output, chip=9):
-    """Keep CrossInk's own bootloader/table, and validate the app0 bounds."""
+    """Keep DryInk's own bootloader/table, and validate the app0 bounds."""
     build, output = Path(build).resolve(), Path(output)
     boot = (build / "bootloader.bin").read_bytes()
     table = (build / "partitions.bin").read_bytes()
@@ -180,9 +180,9 @@ def synthetic_epub(path):
     files = {
         "mimetype": "application/epub+zip",
         "META-INF/container.xml": '<container version="1.0" xmlns="urn:oasis:names:tc:opendocument:xmlns:container"><rootfiles><rootfile full-path="OEBPS/content.opf" media-type="application/oebps-package+xml"/></rootfiles></container>',
-        "OEBPS/content.opf": '<package version="2.0" unique-identifier="id" xmlns="http://www.idpf.org/2007/opf"><metadata xmlns:dc="http://purl.org/dc/elements/1.1/"><dc:identifier id="id">crossink-test-001</dc:identifier><dc:title>CrossInk Test Book</dc:title><dc:creator>CrossInk tests</dc:creator><dc:language>en</dc:language></metadata><manifest><item id="chapter" href="chapter.xhtml" media-type="application/xhtml+xml"/><item id="ncx" href="toc.ncx" media-type="application/x-dtbncx+xml"/></manifest><spine toc="ncx"><itemref idref="chapter"/></spine></package>',
-        "OEBPS/chapter.xhtml": '<html xmlns="http://www.w3.org/1999/xhtml"><head><title>Test chapter</title></head><body><h1>CrossInk Test Book</h1>' + text + '</body></html>',
-        "OEBPS/toc.ncx": '<ncx version="2005-1" xmlns="http://www.daisy.org/z3986/2005/ncx/"><head><meta name="dtb:uid" content="crossink-test-001"/></head><docTitle><text>CrossInk Test Book</text></docTitle><navMap><navPoint id="p1" playOrder="1"><navLabel><text>Test chapter</text></navLabel><content src="chapter.xhtml"/></navPoint></navMap></ncx>',
+        "OEBPS/content.opf": '<package version="2.0" unique-identifier="id" xmlns="http://www.idpf.org/2007/opf"><metadata xmlns:dc="http://purl.org/dc/elements/1.1/"><dc:identifier id="id">crossink-test-001</dc:identifier><dc:title>DryInk Test Book</dc:title><dc:creator>DryInk tests</dc:creator><dc:language>en</dc:language></metadata><manifest><item id="chapter" href="chapter.xhtml" media-type="application/xhtml+xml"/><item id="ncx" href="toc.ncx" media-type="application/x-dtbncx+xml"/></manifest><spine toc="ncx"><itemref idref="chapter"/></spine></package>',
+        "OEBPS/chapter.xhtml": '<html xmlns="http://www.w3.org/1999/xhtml"><head><title>Test chapter</title></head><body><h1>DryInk Test Book</h1>' + text + '</body></html>',
+        "OEBPS/toc.ncx": '<ncx version="2005-1" xmlns="http://www.daisy.org/z3986/2005/ncx/"><head><meta name="dtb:uid" content="crossink-test-001"/></head><docTitle><text>DryInk Test Book</text></docTitle><navMap><navPoint id="p1" playOrder="1"><navLabel><text>Test chapter</text></navLabel><content src="chapter.xhtml"/></navPoint></navMap></ncx>',
     }
     with zipfile.ZipFile(path, "w") as archive:
         for name, data in files.items():
@@ -233,7 +233,7 @@ def fixture(destination, name, network=False):
     write_json(destination / "fixture.json", dict(name=name, sha256=sha(image),
         files={str(p.relative_to(tree)): sha(p) for p in sorted(tree.rglob("*")) if p.is_file()},
         text_license="Synthetic test EPUB text: CC0-1.0",
-        hyphenation_license="See assets/hyphenation/ notices in this CrossInk source"))
+        hyphenation_license="See assets/hyphenation/ notices in this DryInk source"))
     return image
 
 
@@ -387,7 +387,7 @@ class Native:
         self.wait_log(r"Entering activity: Home[\s\S]*" + profile["refresh"], after, timeout)
         board_log = profile.get("board_log", re.escape("Device: " + profile["board"]) + r"(?:\s|$)")
         if not re.search(board_log, self.logs()):
-            raise AssertionError("CrossInk did not report its " + profile["board"] + " board")
+            raise AssertionError("DryInk did not report its " + profile["board"] + " board")
         self.shot("home" if not after else f"home-{after}")
 
     def shot(self, name):

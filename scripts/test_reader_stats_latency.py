@@ -237,14 +237,14 @@ int main(){
   m.gpio.pending=true;assert(m.hasPendingActivity());m.gpio.pending=false;
 #else
   m.simulatorReleased[2]=true;assert(m.hasPendingActivity());m.simulatorReleased[2]=false;
-#if CROSSINK_APP_CAP_TOUCH
+#if DRYINK_APP_CAP_TOUCH
   m.simulatorTouch.releasedThisFrame=true;m.simulatorTouch.longPressFired=true;
   assert(m.hasPendingActivity());assert(m.hasPendingActivity());
   assert(m.simulatorTouch.releasedThisFrame && m.simulatorTouch.longPressFired);
   m.simulatorTouch.releasedThisFrame=false;
 #endif
 #endif
-#if CROSSINK_APP_CAP_TOUCH
+#if DRYINK_APP_CAP_TOUCH
   m.gpio.touchEdge=true;assert(m.hasPendingActivity());m.gpio.touchEdge=false;
   m.gpio.touchHeld=true;assert(m.hasPendingActivity());m.gpio.touchHeld=false;
 #endif
@@ -259,7 +259,7 @@ with tempfile.TemporaryDirectory(prefix='reader-input-peek-') as tmp:
     for touch in (0, 1):
         for sim in (False, True):
             exe = Path(tmp) / f'test-{touch}-{sim}'
-            subprocess.run(['c++', '-std=c++20', f'-DCROSSINK_APP_CAP_TOUCH={touch}',
+            subprocess.run(['c++', '-std=c++20', f'-DDRYINK_APP_CAP_TOUCH={touch}',
                             *(['-DSIMULATOR'] if sim else []), str(cpp), '-o', str(exe)], check=True)
             subprocess.run([str(exe)], check=True)
 print('Input readiness peek: four non-consuming configurations passed')

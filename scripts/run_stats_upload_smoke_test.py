@@ -24,24 +24,24 @@ def run(program, server, credentials, error=None, empty_library=False, step=None
     with tempfile.TemporaryDirectory(prefix="crossink-stats-smoke-") as directory:
         (Path(directory) / "fs_").mkdir()
         env = os.environ.copy()
-        env.update(SDL_VIDEODRIVER="dummy", CROSSINK_SIMULATOR_SMOKE_TEST="1",
-                   CROSSINK_STATS_TEST_SERVER=server,
-                   CROSSINK_STATS_TEST_USER=credentials["username"],
-                   CROSSINK_STATS_TEST_PASSWORD=credentials["password"])
-        env.pop("CROSSINK_STATS_TEST_EMPTY_LIBRARY", None)
-        env.pop("CROSSINK_STATS_TEST_BATCH", None)
+        env.update(SDL_VIDEODRIVER="dummy", DRYINK_SIMULATOR_SMOKE_TEST="1",
+                   DRYINK_STATS_TEST_SERVER=server,
+                   DRYINK_STATS_TEST_USER=credentials["username"],
+                   DRYINK_STATS_TEST_PASSWORD=credentials["password"])
+        env.pop("DRYINK_STATS_TEST_EMPTY_LIBRARY", None)
+        env.pop("DRYINK_STATS_TEST_BATCH", None)
         if batch is not None:
-            env["CROSSINK_STATS_TEST_BATCH"] = str(batch)
+            env["DRYINK_STATS_TEST_BATCH"] = str(batch)
         if empty_library:
-            env["CROSSINK_STATS_TEST_EMPTY_LIBRARY"] = "1"
+            env["DRYINK_STATS_TEST_EMPTY_LIBRARY"] = "1"
         if step is not None:
-            env["CROSSINK_STATS_TEST_STEP"] = step
+            env["DRYINK_STATS_TEST_STEP"] = step
         else:
-            env.pop("CROSSINK_STATS_TEST_STEP", None)
+            env.pop("DRYINK_STATS_TEST_STEP", None)
         if error is not None:
-            env["CROSSINK_STATS_TEST_ERROR"] = str(error)
+            env["DRYINK_STATS_TEST_ERROR"] = str(error)
         else:
-            env.pop("CROSSINK_STATS_TEST_ERROR", None)
+            env.pop("DRYINK_STATS_TEST_ERROR", None)
         result = subprocess.run([str(program)], cwd=directory, env=env, capture_output=True, text=True, timeout=120)
         marker = "All-time stats failed-step smoke passed" if step else "Stats upload transport smoke passed"
         if result.returncode or marker not in result.stdout + result.stderr:

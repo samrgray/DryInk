@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build the current CrossInk checkout and open an actual device firmware emulator."""
+"""Build the current DryInk checkout and open an actual device firmware emulator."""
 from __future__ import annotations
 
 import argparse
@@ -53,15 +53,15 @@ def runtime_path(device, network=False):
 def source_root(path):
     root = Path(command(["git", "rev-parse", "--show-toplevel"], cwd=path).stdout.decode().strip())
     if not (root / "src/main.cpp").is_file() or not (root / "platformio.ini").is_file():
-        raise ValueError("Select a CrossInk checkout with --source /path/to/crossink")
+        raise ValueError("Select a DryInk checkout with --source /path/to/crossink")
     return root
 
 
 def selected_source(explicit=None):
     if explicit is not None:
         return source_root(explicit)
-    if os.environ.get("CROSSINK_SOURCE"):
-        return source_root(Path(os.environ["CROSSINK_SOURCE"]))
+    if os.environ.get("DRYINK_SOURCE"):
+        return source_root(Path(os.environ["DRYINK_SOURCE"]))
     try:
         return source_root(Path.cwd())
     except (ValueError, subprocess.CalledProcessError):

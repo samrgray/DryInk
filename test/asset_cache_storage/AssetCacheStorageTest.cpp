@@ -17,12 +17,12 @@ int main() {
   const std::filesystem::path root(temporary);
   const auto flashPath = root / "factory.bin";
   const auto sdPath = root / ".crosspoint/asset-cache.bin";
-  assert(setenv("CROSSINK_LANGUAGE_FLASH", flashPath.c_str(), 1) == 0);
-  assert(setenv("CROSSINK_TEST_SD", temporary, 1) == 0);
+  assert(setenv("DRYINK_LANGUAGE_FLASH", flashPath.c_str(), 1) == 0);
+  assert(setenv("DRYINK_TEST_SD", temporary, 1) == 0);
   const std::string factory(0x14000, '\x5a');
   std::ofstream(flashPath, std::ios::binary).write(factory.data(), factory.size());
   AssetCacheStorage storage;
-#ifdef CROSSINK_ASSET_CACHE_TEST_PSRAM
+#ifdef DRYINK_ASSET_CACHE_TEST_PSRAM
   assert(storage.begin(false) && storage.usesSd());
   assert(!std::filesystem::exists(sdPath));
   uint8_t data[128];
@@ -128,7 +128,7 @@ int main() {
   const std::string actual((std::istreambuf_iterator<char>(file)), {});
   file.close();
   assert(actual == factory);
-#ifdef CROSSINK_ASSET_CACHE_TEST_PSRAM
+#ifdef DRYINK_ASSET_CACHE_TEST_PSRAM
   // Stock Picco. Both old banks and the two language slots contain distinct data.
   constexpr size_t slot = 65536, oldBank = (0x80000 - 2 * slot) / 2;
   std::string picco(0x80000, 'A');

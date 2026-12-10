@@ -1,6 +1,6 @@
 #pragma once
 
-#if CROSSINK_SCALABLE_FONTS
+#if DRYINK_SCALABLE_FONTS
 
 #include <FreeInkApp.h>
 #include <FreeInkUIGfxRenderer.h>

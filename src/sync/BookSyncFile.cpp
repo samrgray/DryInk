@@ -86,7 +86,7 @@ std::string BookSyncFile::documentId(const std::string& bookPath) {
     // Filename matching hashes the name only: nothing to read or cache.
     id = KOReaderDocumentId::calculateFromFilename(bookPath);
   } else {
-    // An SD card can be edited outside CrossInk, even preserving size and timestamps.
+    // An SD card can be edited outside DryInk, even preserving size and timestamps.
     uint32_t size = 0;
     id = KOReaderDocumentId::calculate(bookPath, &size);
     uint8_t fresh[16];

@@ -31,7 +31,7 @@ bool deviceSecret(uint8_t (&out)[32]) {
 #ifdef SIMULATOR
     // Native device state lives outside the simulated SD root. Never regenerate
     // an unreadable existing secret: doing so would orphan wrapped book keys.
-    const char* configured = std::getenv("CROSSINK_DEVICE_SECRET_PATH");
+    const char* configured = std::getenv("DRYINK_DEVICE_SECRET_PATH");
     const char* path = configured ? configured : ".crossink-device-secret";
     int fd = ::open(path, O_RDONLY | O_NOFOLLOW);
     if (fd >= 0) {

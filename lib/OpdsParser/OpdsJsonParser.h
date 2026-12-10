@@ -8,7 +8,7 @@
 #include "OpdsParser.h"
 
 // OPDS 2 SAX parser adapted from the pinned FreeInk Opds2Parser. Uses the
-// same bounded caller-owned storage as CrossInk's Atom parser. Groups and
+// same bounded caller-owned storage as DryInk's Atom parser. Groups and
 // facets become navigation rows; unsupported service acquisitions stay disabled.
 class OpdsJsonParser final : public Print {
  public:

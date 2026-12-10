@@ -20,7 +20,7 @@
 #include "TouchReaderPreviewModel.h"
 #include "activities/Activity.h"
 #include "util/ButtonNavigator.h"
-#if CROSSINK_SCALABLE_FONTS
+#if DRYINK_SCALABLE_FONTS
 #include "TtfRenderProfileStore.h"
 #include "components/OptionPopup.h"
 #endif
@@ -51,7 +51,7 @@ class EpubReaderDrawerActivity final : public Activity {
       const char* dictionaryFontFamilyName = nullptr, uint8_t dictionaryFontPointSize = 0,
       bool hasDictionaryFontOverride = false, DictionaryFontChangedCallback dictionaryFontChangedCallback = nullptr,
       void* dictionaryFontChangedContext = nullptr,
-      ReaderDrawerState initialState = initialReaderDrawerState(CROSSINK_APP_CAP_TOUCH),
+      ReaderDrawerState initialState = initialReaderDrawerState(DRYINK_APP_CAP_TOUCH),
       std::unique_ptr<EpubReaderPreviewModel> ownedPreviewModel = nullptr);
 
   using SaveBookWordHoldAction = bool (*)(void* ctx, uint8_t action);
@@ -63,7 +63,7 @@ class EpubReaderDrawerActivity final : public Activity {
 
   // Button menu only: shown under the book title. Set before the activity starts.
   void setChapterTitle(std::string title) { chapterTitle = std::move(title); }
-#if CROSSINK_SCALABLE_FONTS
+#if DRYINK_SCALABLE_FONTS
   using PublisherBodyFontProbe = uint32_t (*)(void* context);
   void setPublisherBodyFontProbe(PublisherBodyFontProbe probe, void* context) {
     publisherBodyFontProbe = probe;
@@ -89,7 +89,7 @@ class EpubReaderDrawerActivity final : public Activity {
   // A dirty preview can rebuild the page area itself; after a TTF ID change,
   // an unavailable text snapshot is replaced with a safe blank background.
   bool requiresFreshBackdrop() const override {
-#if CROSSINK_APP_READER_SAMPLE_PREVIEW
+#if DRYINK_APP_READER_SAMPLE_PREVIEW
     return false;  // The full-screen menu paints every pixel itself.
 #else
     return readerDrawerNeedsExternalBackdrop(previewDirty, previewModel && previewModel->valid(),
@@ -141,7 +141,7 @@ class EpubReaderDrawerActivity final : public Activity {
   const bool chapterPageCountEstimated = false;
   const uint32_t stablePageSeed = 0;
   std::string chapterTitle;
-#if CROSSINK_SCALABLE_FONTS
+#if DRYINK_SCALABLE_FONTS
   uint32_t publisherBodyFontFamily = 0;
   PublisherBodyFontProbe publisherBodyFontProbe = nullptr;
   void* publisherBodyFontContext = nullptr;
@@ -316,7 +316,7 @@ class EpubReaderDrawerActivity final : public Activity {
   void renderPreviewText(const ReaderSettingsDraft& previewSettings, int previewFontId);
   void discoverFonts();
   void refreshTtfRenderingRow();
-#if CROSSINK_SCALABLE_FONTS
+#if DRYINK_SCALABLE_FONTS
   OptionPopup ttfResetPopup;
   TtfRenderProfile ttfRenderProfile{};
   TtfRenderProfile initialTtfRenderProfile{};

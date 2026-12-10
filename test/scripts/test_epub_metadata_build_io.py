@@ -16,7 +16,7 @@ with tempfile.TemporaryDirectory(prefix='crossink-metadata-build-io-') as tmp:
     (build / 'CheckedMetadataReads.inc').write_text(source[start:end] + source[accessors:])
     executable = build / 'test'
     compiler = shlex.split(os.environ.get('CXX', 'c++'))
-    sanitizers = ['-fsanitize=address,undefined'] if os.environ.get('CROSSINK_TEST_SANITIZERS') == '1' else []
+    sanitizers = ['-fsanitize=address,undefined'] if os.environ.get('DRYINK_TEST_SANITIZERS') == '1' else []
     subprocess.run([*compiler, '-std=c++20', '-Wall', '-Wextra', *sanitizers,
                     '-I' + str(build), str(ROOT / 'test/epub_metadata_build_io/MetadataBuildIoTest.cpp'),
                     '-o', str(executable)], check=True)
