@@ -1,3 +1,13 @@
+## [Unreleased]
+
+### Added
+
+- On BOOX Picco, set `Settings > Controls > Slide Switch` to `Lock All Touch` to block touch everywhere, including menus opened with buttons. Move the switch again or press Up + Down to turn touch back on.
+
+### Fixed
+
+- The user guide now explains that on BOOX Picco, `Disable Touchscreen` blocks touch outside books too.
+
 ## [v2.0.0] - 2026-11-24
 
 ### Added

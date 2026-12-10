@@ -12,7 +12,7 @@ FIXTURE = r'''
 
 struct ReaderSettingsSnapshot { int fontSize; };
 struct CrossPointSettings {
-  enum class SlideSwitchAction { Light, NightMode, TouchControls, TiltPageTurn };
+  enum class SlideSwitchAction { Light, NightMode, TouchControls, TiltPageTurn, LockAllTouch };
   SlideSwitchAction slideSwitchAction = SlideSwitchAction::TouchControls;
   enum { TILT_OFF, TILT_ON };
   int tiltPageTurn = TILT_OFF;
@@ -59,6 +59,14 @@ int main() {
     assert(SETTINGS.saved.fontSize == 14);
     assert(SETTINGS.active.fontSize == 16);
   }
+  // Lock All Touch flips the same persisted touchscreen lock.
+  SETTINGS.slideSwitchAction = CrossPointSettings::SlideSwitchAction::LockAllTouch;
+  for (int movement = 0; movement < 2; ++movement) {
+    gpio.on = !gpio.on;
+    assert(handleSlideSwitch());
+    assert(SETTINGS.savedTouchDisabled == SETTINGS.disableReaderTouchscreen);
+  }
+  assert(!SETTINGS.disableReaderTouchscreen);
 }
 '''
 
@@ -74,7 +82,7 @@ def main():
         source.write_text(FIXTURE + production + CASES)
         subprocess.run(["c++", "-std=c++17", "-I", str(ROOT / "src"), str(source), "-o", str(binary)], check=True)
         subprocess.run([str(binary)], check=True)
-    print("PASS: Picco saves both touchscreen toggles and preserves the global and active EPUB font sizes")
+    print("PASS: Picco saves both touchscreen toggles (including Lock All Touch) and preserves the global and active EPUB font sizes")
 
 
 if __name__ == "__main__":
