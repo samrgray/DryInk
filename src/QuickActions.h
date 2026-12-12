@@ -63,7 +63,7 @@ inline constexpr std::array<StrId, CrossPointSettings::QUICK_ACTION_SLOT_ACTION_
 
 // Shared display order for shortcut pickers. The values remain the persisted
 // SHORT_PWRBTN IDs; only their presentation order is centralized here.
-inline constexpr std::array<CrossPointSettings::SHORT_PWRBTN, 36> shortcutActionOrder = {
+inline constexpr std::array<CrossPointSettings::SHORT_PWRBTN, 40> shortcutActionOrder = {
     CrossPointSettings::IGNORE,
     CrossPointSettings::SLEEP,
     CrossPointSettings::PAGE_TURN,
@@ -96,6 +96,10 @@ inline constexpr std::array<CrossPointSettings::SHORT_PWRBTN, 36> shortcutAction
     CrossPointSettings::QUICK_ACTIONS,
     CrossPointSettings::QUICK_LOCK,
     CrossPointSettings::TOGGLE_FRONTLIGHT,
+    CrossPointSettings::INCREASE_BRIGHTNESS,
+    CrossPointSettings::DECREASE_BRIGHTNESS,
+    CrossPointSettings::RUN_ACTION_SEQUENCE_1,
+    CrossPointSettings::RUN_ACTION_SEQUENCE_2,
     CrossPointSettings::TOGGLE_TOUCHSCREEN,
     CrossPointSettings::TOGGLE_PAGE_TURN_GESTURES,
     CrossPointSettings::BACK_HOME,
@@ -111,7 +115,11 @@ inline bool isActionAvailable(const uint8_t action) {
       action == CrossPointSettings::ROTATE_FLIP)
     return true;
   if (action == CrossPointSettings::QUICK_ACTIONS || action == CrossPointSettings::QUICK_LOCK) return true;
-  if (action == CrossPointSettings::TOGGLE_FRONTLIGHT) return Frontlight.present();
+  if (action == CrossPointSettings::TOGGLE_FRONTLIGHT || action == CrossPointSettings::INCREASE_BRIGHTNESS ||
+      action == CrossPointSettings::DECREASE_BRIGHTNESS)
+    return Frontlight.present();
+  if (action == CrossPointSettings::RUN_ACTION_SEQUENCE_1 || action == CrossPointSettings::RUN_ACTION_SEQUENCE_2)
+    return true;
   if (action == CrossPointSettings::TOGGLE_TOUCHSCREEN || action == CrossPointSettings::TOGGLE_PAGE_TURN_GESTURES)
     return gpio.hasTouch();
   if (action == CrossPointSettings::HOME_READER || action == CrossPointSettings::BACK_HOME) return true;
@@ -144,6 +152,10 @@ inline StrId actionLabel(const uint8_t action) {
   if (action == CrossPointSettings::BACK_HOME) return StrId::STR_BACK_HOME;
   if (action == CrossPointSettings::SELECT_CHAPTER) return StrId::STR_SELECT_CHAPTER;
   if (action == CrossPointSettings::ROTATE_FLIP) return StrId::STR_ROTATE_FLIP;
+  if (action == CrossPointSettings::INCREASE_BRIGHTNESS) return StrId::STR_INCREASE_BRIGHTNESS;
+  if (action == CrossPointSettings::DECREASE_BRIGHTNESS) return StrId::STR_DECREASE_BRIGHTNESS;
+  if (action == CrossPointSettings::RUN_ACTION_SEQUENCE_1) return StrId::STR_RUN_ACTION_SEQUENCE_1;
+  if (action == CrossPointSettings::RUN_ACTION_SEQUENCE_2) return StrId::STR_RUN_ACTION_SEQUENCE_2;
   return StrId::STR_HOME_BUTTON_LOCK;
 }
 

@@ -15,6 +15,7 @@
 #include <iterator>
 
 #include "AboutActivity.h"
+#include "ActionSequenceLevelPicker.h"
 #include "AppCapabilities.h"
 #include "AppVersion.h"
 #include "BackupStatsActivity.h"
@@ -95,7 +96,7 @@ const StrId SettingsActivity::categoryNames[categoryCount] = {StrId::STR_CAT_DIS
 namespace {
 constexpr int systemVersionFooterSideMargin = 20;
 constexpr int systemVersionFooterBottomInset = 15;
-constexpr size_t controlsParentBaseCount = 3;
+constexpr size_t controlsParentBaseCount = 4;
 constexpr size_t controlsHomeButtonCount = 4;
 constexpr size_t controlsPowerMinCount = 2;
 constexpr size_t controlsPowerMaxCount = 3;
@@ -386,6 +387,7 @@ void SettingsActivity::rebuildSettingsLists() {
   controlsTapsGesturesSettings = buildControlsTapsGesturesSettingsList(allSettings);
   controlsTwoFingerSwipeSettings = buildControlsTwoFingerSwipeSettingsList(allSettings);
   controlsEdgeGestureSettings = buildControlsEdgeGestureSettingsList(allSettings);
+  controlsActionSequenceSettings = buildControlsActionSequenceSettingsList(allSettings);
   const size_t expectedSideButtonCount =
       controlsSideButtonBaseCount + (hasSideButtonChordSetting(allSettings) ? 1u : 0u);
   const bool hasFrontButtons = deviceHasFrontButtons();
@@ -479,6 +481,9 @@ void SettingsActivity::setCurrentSettingsForCategory() {
         case SettingAction::ControlsEdgeGestures:
           currentSettings = &controlsEdgeGestureSettings;
           break;
+        case SettingAction::ControlsActionSequences:
+          currentSettings = &controlsActionSequenceSettings;
+          break;
         default:
           currentSettings = &controlsSettings;
           break;
@@ -544,6 +549,8 @@ StrId SettingsActivity::activeSubmenuTitleId() const {
       return StrId::STR_TWO_FINGER_SWIPE;
     case SettingAction::ControlsEdgeGestures:
       return StrId::STR_EDGE_GESTURES;
+    case SettingAction::ControlsActionSequences:
+      return StrId::STR_ACTION_SEQUENCES;
     case SettingAction::SystemDevice:
       return StrId::STR_SYSTEM_DEVICE;
     case SettingAction::SystemAdvanced:
@@ -1450,6 +1457,10 @@ void SettingsActivity::toggleCurrentSetting() {
     openIdleTimeThresholdPicker();
     return;
   }
+  if (isActionSequenceLevelSetting(setting)) {
+    openActionSequenceLevelPicker(*this, renderer, mappedInput, setting);
+    return;
+  }
   if (setting.valuePtr == &CrossPointSettings::clockUtcOffsetQ) {
     startActivityForResult(std::make_unique<ClockOffsetActivity>(renderer, mappedInput), [this](const ActivityResult&) {
       SETTINGS.saveToFile();
@@ -1682,6 +1693,7 @@ void SettingsActivity::toggleCurrentSetting() {
       case SettingAction::ControlsTapsGestures:
       case SettingAction::ControlsTwoFingerSwipe:
       case SettingAction::ControlsEdgeGestures:
+      case SettingAction::ControlsActionSequences:
       case SettingAction::SystemDevice:
       case SettingAction::SystemAdvanced:
       case SettingAction::SystemFilesCache:

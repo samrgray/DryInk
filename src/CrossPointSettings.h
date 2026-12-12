@@ -296,6 +296,10 @@ class CrossPointSettings : public PersistableStore<CrossPointSettings> {
     SELECT_CHAPTER = 38,
     ROTATE_FLIP = 39,
     TOGGLE_PAGE_TURN_GESTURES = 40,
+    INCREASE_BRIGHTNESS = 41,
+    DECREASE_BRIGHTNESS = 42,
+    RUN_ACTION_SEQUENCE_1 = 43,
+    RUN_ACTION_SEQUENCE_2 = 44,
     SHORT_PWRBTN_COUNT
   };
 
@@ -340,6 +344,10 @@ class CrossPointSettings : public PersistableStore<CrossPointSettings> {
     CHORD_SELECT_CHAPTER = 34,
     CHORD_ROTATE_FLIP = 35,
     CHORD_TOGGLE_PAGE_TURN_GESTURES = 36,
+    CHORD_INCREASE_BRIGHTNESS = 37,
+    CHORD_DECREASE_BRIGHTNESS = 38,
+    CHORD_RUN_ACTION_SEQUENCE_1 = 39,
+    CHORD_RUN_ACTION_SEQUENCE_2 = 40,
     POWER_CHORD_ACTION_COUNT
   };
 
@@ -717,6 +725,34 @@ class CrossPointSettings : public PersistableStore<CrossPointSettings> {
   uint8_t frontlightBrightness = 60;
   uint8_t frontlightWarmth = 50;  // 0 = cool .. 100 = warm
   uint8_t frontlightOn = 0;
+  // Action sequences: up to four steps that one shortcut runs in order. The
+  // step values are persisted, so append new steps only.
+  enum ACTION_SEQUENCE_STEP : uint8_t {
+    SEQ_STEP_NONE = 0,
+    SEQ_STEP_DARK_MODE_ON,
+    SEQ_STEP_DARK_MODE_OFF,
+    SEQ_STEP_TOGGLE_DARK_MODE,
+    SEQ_STEP_FRONTLIGHT_ON,
+    SEQ_STEP_FRONTLIGHT_OFF,
+    SEQ_STEP_TOGGLE_FRONTLIGHT,
+    SEQ_STEP_SET_BRIGHTNESS,
+    SEQ_STEP_INCREASE_BRIGHTNESS,
+    SEQ_STEP_DECREASE_BRIGHTNESS,
+    SEQ_STEP_SET_WARMTH,
+    ACTION_SEQUENCE_STEP_COUNT
+  };
+  uint8_t actionSequence1Step1 = SEQ_STEP_NONE;
+  uint8_t actionSequence1Step2 = SEQ_STEP_NONE;
+  uint8_t actionSequence1Step3 = SEQ_STEP_NONE;
+  uint8_t actionSequence1Step4 = SEQ_STEP_NONE;
+  uint8_t actionSequence1Brightness = 1;
+  uint8_t actionSequence1Warmth = 50;
+  uint8_t actionSequence2Step1 = SEQ_STEP_NONE;
+  uint8_t actionSequence2Step2 = SEQ_STEP_NONE;
+  uint8_t actionSequence2Step3 = SEQ_STEP_NONE;
+  uint8_t actionSequence2Step4 = SEQ_STEP_NONE;
+  uint8_t actionSequence2Brightness = 50;
+  uint8_t actionSequence2Warmth = 50;
 #if FREEINK_DEVICE_PICCO
   // Append new actions only: the raw value is persisted.
   enum class SlideSwitchAction : uint8_t { Light, NightMode, TouchControls, TiltPageTurn, LockAllTouch };

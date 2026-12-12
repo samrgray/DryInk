@@ -92,6 +92,7 @@ inline esp_sleep_wakeup_cause_t esp_sleep_get_wakeup_cause() { return ESP_SLEEP_
 #include <nvs.h>
 #endif
 
+#include "ActionSequences.h"
 #include "AppVersion.h"
 #include "CrossPointSettings.h"
 #include "CrossPointState.h"
@@ -715,6 +716,13 @@ bool handleGlobalPowerButtonAction(const CrossPointSettings::SHORT_PWRBTN action
       LOG_INF("LIGHT", "Frontlight toggled %s by shortcut", lightOn ? "on" : "off");
       return true;
     }
+    case CrossPointSettings::SHORT_PWRBTN::INCREASE_BRIGHTNESS:
+    case CrossPointSettings::SHORT_PWRBTN::DECREASE_BRIGHTNESS:
+      return ActionSequences::adjustBrightness(action == CrossPointSettings::SHORT_PWRBTN::INCREASE_BRIGHTNESS);
+    case CrossPointSettings::SHORT_PWRBTN::RUN_ACTION_SEQUENCE_1:
+      return ActionSequences::run(0);
+    case CrossPointSettings::SHORT_PWRBTN::RUN_ACTION_SEQUENCE_2:
+      return ActionSequences::run(1);
     case CrossPointSettings::SHORT_PWRBTN::TOGGLE_PAGE_TURN_GESTURES:
       if (!gpio.hasTouch()) return false;
       SETTINGS.disablePageTurnGestures = !SETTINGS.disablePageTurnGestures;
@@ -829,6 +837,14 @@ CrossPointSettings::SHORT_PWRBTN chordPowerAction(const ButtonShortcutController
       return Power::TOGGLE_FRONTLIGHT;
     case Chord::TogglePageTurnGestures:
       return Power::TOGGLE_PAGE_TURN_GESTURES;
+    case Chord::IncreaseBrightness:
+      return Power::INCREASE_BRIGHTNESS;
+    case Chord::DecreaseBrightness:
+      return Power::DECREASE_BRIGHTNESS;
+    case Chord::RunActionSequence1:
+      return Power::RUN_ACTION_SEQUENCE_1;
+    case Chord::RunActionSequence2:
+      return Power::RUN_ACTION_SEQUENCE_2;
     case Chord::ToggleTouchscreen:
       return Power::TOGGLE_TOUCHSCREEN;
     default:

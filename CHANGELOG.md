@@ -2,6 +2,8 @@
 
 ### Added
 
+- Chain up to four steps, such as Dark Mode On and a 1% brightness level, into an action sequence and run it from one button press. Set up two sequences in `Settings > Controls > Action Sequences`, then assign `Run Sequence 1` or `Run Sequence 2` to a button.
+- Assign `Increase Brightness` or `Decrease Brightness` to a button on devices with a frontlight. Each press moves 1% at a time up to 10%, then 5% at a time.
 - On BOOX Picco, brightness 1–9% are night levels below the old minimum. 1% is roughly a quarter of the old dimmest setting, and 10–100% cover the previous range.
 - On BOOX Picco, set `Settings > Controls > Slide Switch` to `Lock All Touch` to block touch everywhere, including menus opened with buttons. Move the switch again or press Up + Down to turn touch back on.
 
