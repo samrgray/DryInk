@@ -318,6 +318,8 @@ bool MappedInputManager::shouldMirrorPowerAsConfirmHold() const {
 bool MappedInputManager::touchInputEnabled() const {
   // Picco locks touch across the app, but explicitly opened reader controls
   // must remain usable so the Up + Down recovery menu can re-enable touch.
+  // Lock All Touch has no exceptions; Up + Down then toggles touch directly.
+  if (SETTINGS.isStrictTouchLockActive()) return false;
   if (deviceUsesGlobalTouchscreenLock())
     return gpio.hasTouch() && (!SETTINGS.disableReaderTouchscreen || (readerMode && readerTouchscreenOverride) ||
                                touchscreenRecoveryOverride);

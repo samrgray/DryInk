@@ -854,7 +854,10 @@ bool dispatchButtonShortcut(const ButtonShortcutController::Result& result) {
     case ButtonShortcutController::Event::ConfiguredAction:
       return dispatchShortcutAction(chordPowerAction(result.action));
     case ButtonShortcutController::Event::TouchscreenEscapeHatch:
-      if (activityManager.openReaderSettingsForTouchscreenEscapeHatch()) return true;
+      // Lock All Touch would leave the reader menu touch-locked too, so
+      // unlock directly instead of opening it.
+      if (!SETTINGS.isStrictTouchLockActive() && activityManager.openReaderSettingsForTouchscreenEscapeHatch())
+        return true;
       return deviceUsesGlobalTouchscreenLock() && SETTINGS.disableReaderTouchscreen &&
              dispatchShortcutAction(CrossPointSettings::SHORT_PWRBTN::TOGGLE_TOUCHSCREEN);
   }
@@ -1928,6 +1931,7 @@ static bool handleSlideSwitch() {
       SETTINGS.screenInverted = SETTINGS.screenInverted ? 0 : 1;
       break;
     case CrossPointSettings::SlideSwitchAction::TouchControls:
+    case CrossPointSettings::SlideSwitchAction::LockAllTouch:
       SETTINGS.disableReaderTouchscreen = SETTINGS.disableReaderTouchscreen ? 0 : 1;
       break;
     case CrossPointSettings::SlideSwitchAction::TiltPageTurn:

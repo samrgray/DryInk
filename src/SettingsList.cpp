@@ -292,10 +292,10 @@ void forEachBaseSetting(SettingVisitor visitor, void* context) {
                         StrId::STR_CAT_CONTROLS));
 
 #if FREEINK_DEVICE_PICCO
-  add(SettingInfo::Enum(
-      StrId::STR_SLIDE_SWITCH, &CrossPointSettings::slideSwitchAction,
-      {StrId::STR_FRONTLIGHT, StrId::STR_READER_DARK_MODE, StrId::STR_TOGGLE_TOUCHSCREEN, StrId::STR_TILT_PAGE_TURN},
-      "slideSwitchAction", StrId::STR_CAT_CONTROLS));
+  add(SettingInfo::Enum(StrId::STR_SLIDE_SWITCH, &CrossPointSettings::slideSwitchAction,
+                        {StrId::STR_FRONTLIGHT, StrId::STR_READER_DARK_MODE, StrId::STR_TOGGLE_TOUCHSCREEN,
+                         StrId::STR_TILT_PAGE_TURN, StrId::STR_LOCK_ALL_TOUCH},
+                        "slideSwitchAction", StrId::STR_CAT_CONTROLS));
 #endif
 
   // --- System ---
