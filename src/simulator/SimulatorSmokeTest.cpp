@@ -7172,8 +7172,7 @@ class SimulatorSmokeTest {
       return;
     }
     if (std::string_view(phase) == "drawer") {
-      if (scriptIndex + 1 == inputScript.size())
-        setenv("DRYINK_SIMULATOR_SMOKE_FILE_BROWSER_SYNC_PHASE", "network", 1);
+      if (scriptIndex + 1 == inputScript.size()) setenv("DRYINK_SIMULATOR_SMOKE_FILE_BROWSER_SYNC_PHASE", "network", 1);
       runReaderInputScript();
       return;
     }
@@ -9493,8 +9492,7 @@ class SimulatorSmokeTest {
           verifyFrontlightTouchRecovery();
           break;
         }
-        if (std::getenv("DRYINK_SIMULATOR_SMOKE_UNICODE_SPACES") ||
-            std::getenv("DRYINK_SIMULATOR_SMOKE_RULED_LINES")) {
+        if (std::getenv("DRYINK_SIMULATOR_SMOKE_UNICODE_SPACES") || std::getenv("DRYINK_SIMULATOR_SMOKE_RULED_LINES")) {
           const char* book = std::getenv("DRYINK_SIMULATOR_SMOKE_BOOK");
           if (!book || !Storage.exists(book)) fail("Reader fixture is missing");
           if (std::getenv("DRYINK_SIMULATOR_SMOKE_RULED_LINES")) {
@@ -9550,8 +9548,7 @@ class SimulatorSmokeTest {
             std::_Exit(0);
           }
           if (!Storage.writeFile("/menu-network-checked", "checked")) fail("Cannot mark menu sync reboot");
-          const char* selectedBook =
-              std::getenv("DRYINK_READING_TEST_COLD") ? "/read/unread.epub" : "/read/first.epub";
+          const char* selectedBook = std::getenv("DRYINK_READING_TEST_COLD") ? "/read/unread.epub" : "/read/first.epub";
           if (APP_STATE.openEpubPath != selectedBook || !activityManager.hasActivityNamed(KOReaderSyncActivity::NAME))
             fail("Book menu did not reboot into selected book sync");
           inputScript.clear();
@@ -9676,8 +9673,7 @@ class SimulatorSmokeTest {
               fail("Cannot keep a remote position");
             BookActions::syncProgress(
                 renderer, mappedInputManager,
-                std::getenv("DRYINK_READING_TEST_COLD") ? "/read/unread.epub" : "/read/first.epub",
-                std::move(resume));
+                std::getenv("DRYINK_READING_TEST_COLD") ? "/read/unread.epub" : "/read/first.epub", std::move(resume));
             break;
           }
           const bool currentBook = std::getenv("DRYINK_READING_TEST_CURRENT");
@@ -9743,8 +9739,7 @@ class SimulatorSmokeTest {
             activityManager.replaceActivity(std::make_unique<StatsUploadActivity>(renderer, mappedInputManager));
           } else {
             // Bulk sync screens follow the reader orientation setting.
-            if (std::getenv("DRYINK_READING_TEST_LANDSCAPE"))
-              SETTINGS.orientation = CrossPointSettings::LANDSCAPE_CCW;
+            if (std::getenv("DRYINK_READING_TEST_LANDSCAPE")) SETTINGS.orientation = CrossPointSettings::LANDSCAPE_CCW;
             activityManager.replaceActivity(
                 std::make_unique<StatsUploadActivity>(renderer, mappedInputManager, "/read"));
           }
@@ -9815,7 +9810,7 @@ class SimulatorSmokeTest {
 #endif
           } else {
             addTap(std::getenv("DRYINK_READING_TEST_DONE_CONFIRM") ? MappedInputManager::Button::Confirm
-                                                                     : MappedInputManager::Button::Back);
+                                                                   : MappedInputManager::Button::Back);
           }
           inputScript.push_back(assertActivity("Home"));
           step = SmokeStep::ReaderInput;
