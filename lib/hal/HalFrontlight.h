@@ -21,7 +21,8 @@ class HalFrontlight {
   bool hasColorTemperature() const { return manager.hasColorTemperature(); }
 
   // Brightness as 0-100 (total light on a warm/cool pair). Setting a value
-  // while off leaves the light off; it is applied on the next on().
+  // while off leaves the light off; it is applied on the next on(). On Picco,
+  // 1-9 are night levels below the SDK's 1% and 10-100 cover the SDK's 1-100%.
   void setBrightness(uint8_t percent);
   // Warm/cool mix, 0 = cool .. 100 = warm. No-op on single-channel boards.
   void setWarmth(uint8_t warmPercent);
@@ -33,6 +34,17 @@ class HalFrontlight {
 
  private:
   HalFrontlight() = default;
+
+  // Write lastBrightness (or off) to the hardware.
+  void applyBrightness();
+#if FREEINK_DEVICE_PICCO
+  bool hasPiccoNightLevels() const;
+  void applyPiccoNightLevel(uint8_t level);
+  // Per-channel {cool PWM, warm PWM, cool current, warm current} that the SDK
+  // writes for its 1% at the current warmth: the top of the night range.
+  uint8_t piccoNightTop[4] = {};
+  bool piccoNightTopValid = false;
+#endif
 
   FrontlightManager manager;
   bool initialized = false;

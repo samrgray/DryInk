@@ -2,6 +2,7 @@
 
 ### Added
 
+- On BOOX Picco, brightness 1–9% are night levels below the old minimum. 1% is roughly a quarter of the old dimmest setting, and 10–100% cover the previous range.
 - On BOOX Picco, set `Settings > Controls > Slide Switch` to `Lock All Touch` to block touch everywhere, including menus opened with buttons. Move the switch again or press Up + Down to turn touch back on.
 
 ### Changed

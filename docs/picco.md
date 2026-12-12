@@ -38,6 +38,9 @@ with the buttons:
 - Outside a book, swipe up from the bottom edge to return Home.
 - Adjust brightness and warmth in the frontlight panel. Its icons follow any
   changes made with the slide switch.
+- Brightness 1–9% are night levels, dimmer than the stock minimum. 1% is the
+  dimmest the light can go; 10% matches the old 1%. For the very dimmest
+  light, set warmth to 0% or 100% so only one set of LEDs is lit.
 
 Two-finger gestures appear in Controls only when the touchscreen supports them.
 See [Controls](./controls.md) for pinch, rotation, and swipe options.
