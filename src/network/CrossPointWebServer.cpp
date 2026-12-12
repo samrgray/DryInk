@@ -163,6 +163,11 @@ bool isWebSettingAvailable(const SettingInfo& setting) {
     return false;
   }
 
+  if ((setting.nameId == StrId::STR_SEQUENCE_BRIGHTNESS && !Frontlight.present()) ||
+      (setting.nameId == StrId::STR_SEQUENCE_WARMTH && !(Frontlight.present() && Frontlight.hasColorTemperature()))) {
+    return false;
+  }
+
   const bool isTouchSetting =
       setting.nameId == StrId::STR_WORD_HOLD_ACTION || setting.nameId == StrId::STR_DISABLE_TOUCHSCREEN ||
       setting.nameId == StrId::STR_NEXT_PAGE || setting.nameId == StrId::STR_PREV_PAGE ||
@@ -1896,6 +1901,11 @@ void CrossPointWebServer::handleGetSettings() const {
     if (isSideButtonActionSetting(s)) {
       const bool up = settingKeyIs(s, "sideButtonUpShort") || settingKeyIs(s, "sideButtonUpLong");
       doc["name"] = sideButtonGroupLabel(up) + " " + I18N.get(s.nameId);
+    } else if (isActionSequenceSetting(s)) {
+      // Both sequences share row labels; prefix the sequence on the flat web list.
+      const bool second = std::strncmp(s.key, "actionSequence2", 15) == 0;
+      doc["name"] = std::string(I18N.get(second ? StrId::STR_ACTION_SEQUENCE_2 : StrId::STR_ACTION_SEQUENCE_1)) + " " +
+                    I18N.get(s.nameId);
     } else {
       doc["name"] = I18N.get(s.nameId);
     }

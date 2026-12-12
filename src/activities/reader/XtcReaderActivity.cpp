@@ -1108,6 +1108,10 @@ bool XtcReaderActivity::supportsQuickAction(const CrossPointSettings::SHORT_PWRB
     case CrossPointSettings::SHORT_PWRBTN::TOGGLE_FRONTLIGHT:
     case CrossPointSettings::SHORT_PWRBTN::TOGGLE_PAGE_TURN_GESTURES:
     case CrossPointSettings::SHORT_PWRBTN::TOGGLE_TOUCHSCREEN:
+    case CrossPointSettings::SHORT_PWRBTN::INCREASE_BRIGHTNESS:
+    case CrossPointSettings::SHORT_PWRBTN::DECREASE_BRIGHTNESS:
+    case CrossPointSettings::SHORT_PWRBTN::RUN_ACTION_SEQUENCE_1:
+    case CrossPointSettings::SHORT_PWRBTN::RUN_ACTION_SEQUENCE_2:
     case CrossPointSettings::SHORT_PWRBTN::BACK_HOME:
     case CrossPointSettings::SHORT_PWRBTN::HOME_READER:
       return true;
@@ -1166,6 +1170,10 @@ bool XtcReaderActivity::executeReaderShortcutAction(const CrossPointSettings::SH
     case CrossPointSettings::SHORT_PWRBTN::TOGGLE_FRONTLIGHT:
     case CrossPointSettings::SHORT_PWRBTN::TOGGLE_PAGE_TURN_GESTURES:
     case CrossPointSettings::SHORT_PWRBTN::TOGGLE_TOUCHSCREEN:
+    case CrossPointSettings::SHORT_PWRBTN::INCREASE_BRIGHTNESS:
+    case CrossPointSettings::SHORT_PWRBTN::DECREASE_BRIGHTNESS:
+    case CrossPointSettings::SHORT_PWRBTN::RUN_ACTION_SEQUENCE_1:
+    case CrossPointSettings::SHORT_PWRBTN::RUN_ACTION_SEQUENCE_2:
       return handleGlobalPowerButtonAction(action);
     default:
       return false;

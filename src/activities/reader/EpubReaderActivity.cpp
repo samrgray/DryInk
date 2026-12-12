@@ -5781,6 +5781,10 @@ bool EpubReaderActivity::handleShortcutAction(const uint8_t rawAction) {
     case CrossPointSettings::SHORT_PWRBTN::TOGGLE_FRONTLIGHT:
     case CrossPointSettings::SHORT_PWRBTN::TOGGLE_PAGE_TURN_GESTURES:
     case CrossPointSettings::SHORT_PWRBTN::TOGGLE_TOUCHSCREEN:
+    case CrossPointSettings::SHORT_PWRBTN::INCREASE_BRIGHTNESS:
+    case CrossPointSettings::SHORT_PWRBTN::DECREASE_BRIGHTNESS:
+    case CrossPointSettings::SHORT_PWRBTN::RUN_ACTION_SEQUENCE_1:
+    case CrossPointSettings::SHORT_PWRBTN::RUN_ACTION_SEQUENCE_2:
       return handleGlobalPowerButtonAction(action);
     case CrossPointSettings::SHORT_PWRBTN::SLEEP:
     case CrossPointSettings::SHORT_PWRBTN::SLEEP_ONLY:
@@ -5879,6 +5883,10 @@ bool EpubReaderActivity::handleShortcutAction(const CrossPointSettings::SHORT_PW
     case CrossPointSettings::SHORT_PWRBTN::TOGGLE_FRONTLIGHT:
     case CrossPointSettings::SHORT_PWRBTN::TOGGLE_PAGE_TURN_GESTURES:
     case CrossPointSettings::SHORT_PWRBTN::TOGGLE_TOUCHSCREEN:
+    case CrossPointSettings::SHORT_PWRBTN::INCREASE_BRIGHTNESS:
+    case CrossPointSettings::SHORT_PWRBTN::DECREASE_BRIGHTNESS:
+    case CrossPointSettings::SHORT_PWRBTN::RUN_ACTION_SEQUENCE_1:
+    case CrossPointSettings::SHORT_PWRBTN::RUN_ACTION_SEQUENCE_2:
       return handleGlobalPowerButtonAction(action);
     default:
       return false;
@@ -6089,6 +6097,10 @@ bool EpubReaderActivity::executeShortPowerButtonAction() {
     case CrossPointSettings::SHORT_PWRBTN::TOGGLE_FRONTLIGHT:
     case CrossPointSettings::SHORT_PWRBTN::TOGGLE_PAGE_TURN_GESTURES:
     case CrossPointSettings::SHORT_PWRBTN::TOGGLE_TOUCHSCREEN:
+    case CrossPointSettings::SHORT_PWRBTN::INCREASE_BRIGHTNESS:
+    case CrossPointSettings::SHORT_PWRBTN::DECREASE_BRIGHTNESS:
+    case CrossPointSettings::SHORT_PWRBTN::RUN_ACTION_SEQUENCE_1:
+    case CrossPointSettings::SHORT_PWRBTN::RUN_ACTION_SEQUENCE_2:
       // The global dispatcher pauses briefly after wake, so retain the reader
       // fallback for that first release and use the configured short action.
       return handleGlobalPowerButtonAction(static_cast<CrossPointSettings::SHORT_PWRBTN>(SETTINGS.shortPwrBtn));

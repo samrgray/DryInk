@@ -19,6 +19,7 @@ that have the matching hardware:
 | **Front Buttons** | Button devices (Xteink X3 and X4) |
 | **Side Buttons** | All devices |
 | **Quick Actions** | All devices |
+| **Action Sequences** | All devices |
 | **Taps & Gestures** | Touchscreen devices (Sticky and X4 Pro) |
 | **Tilt Page Turn**, **Tilt Direction** | Devices with a tilt sensor (X3 and Sticky) |
 | **Menu navigation** | Button devices |
@@ -243,12 +244,14 @@ Available actions include:
 - **Create Clipping**, **Look Up Word**
 - **Quick Lock**, **Quick Actions**
 - **Back/Home**, **Home/Reader**
-- **Toggle Frontlight** (devices with a frontlight)
+- **Toggle Frontlight**, **Increase Brightness**, **Decrease Brightness**
+  (devices with a frontlight)
+- **Run Sequence 1**, **Run Sequence 2** (see [Action Sequences](#action-sequences))
 - **Toggle Touchscreen** (touchscreen devices)
 
 Not every list offers every action. For example, **Long-press Back** and
-**Long-press Menu** have no **Next Page**, **Previous Page**, or **Nearby
-Position Sync**, and the **Power + Up Combo** has no **Tilt Page Turn**. Actions
+**Long-press Menu** have no **Next Page**, **Previous Page**, **Nearby
+Position Sync**, brightness, or sequence actions, and the **Power + Up Combo** has no **Tilt Page Turn**. Actions
 for hardware your device does not have are hidden.
 
 Power short- and long-press actions are separate. A short press wakes the
@@ -311,6 +314,34 @@ short- or long-press Power, **Power + Up Combo**, **Up + Down Combo**, each
 side-button short or long press, and on X4 Pro, **Tap Home**, **Long-Press
 Home**, or **Double Tap Home**. Button devices can also use **Long-press Back**
 and **Long-press Menu**. EEGO does not offer **Up + Down Combo** as a trigger.
+
+## Action Sequences
+
+An action sequence runs up to four steps from a single button press. For
+example, a sequence of **Dark Mode On** and **Set Brightness Level** at 1% gives
+you a night setup in one press, and a second sequence of **Dark Mode Off** and
+**Set Brightness Level** at 50% undoes it.
+
+Open **Settings > Controls > Action Sequences** to set up **Sequence 1** and
+**Sequence 2**. Each has four **Step** rows, run in order, and a **Brightness
+Level** used by **Set Brightness Level**. Devices with warm and cool light also
+have a **Warmth Level** for **Set Warmth Level**. Steps left at **None** are
+skipped. The steps are:
+
+- **Dark Mode On**, **Dark Mode Off**, **Toggle Dark Mode**
+- **Frontlight On**, **Frontlight Off**, **Toggle Frontlight**
+- **Set Brightness Level**, **Increase Brightness**, **Decrease Brightness**
+- **Set Warmth Level** (devices with warm and cool light)
+
+Frontlight steps only appear on devices with a frontlight. To run a sequence,
+assign **Run Sequence 1** or **Run Sequence 2** to a button press, such as a
+Power press, a side button, a combo shortcut, or a Quick Actions slot. The same
+settings appear under **Action Sequences** in web settings.
+
+**Increase Brightness** and **Decrease Brightness** move the light one notch:
+1% at a time up to 10%, then 5% at a time. Increasing turns the light on at its
+last level if it was off. Decreasing does nothing while the light is off, and
+never goes below 1%.
 
 ## Quick Lock
 

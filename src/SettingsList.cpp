@@ -298,6 +298,33 @@ void forEachBaseSetting(SettingVisitor visitor, void* context) {
                         "slideSwitchAction", StrId::STR_CAT_CONTROLS));
 #endif
 
+  // Action sequences: persisted and web-exposed under their own heading. On
+  // device they live in Controls > Action Sequences.
+  add(buildActionSequenceStepSetting(StrId::STR_SEQUENCE_STEP_1, &CrossPointSettings::actionSequence1Step1,
+                                     "actionSequence1Step1"));
+  add(buildActionSequenceStepSetting(StrId::STR_SEQUENCE_STEP_2, &CrossPointSettings::actionSequence1Step2,
+                                     "actionSequence1Step2"));
+  add(buildActionSequenceStepSetting(StrId::STR_SEQUENCE_STEP_3, &CrossPointSettings::actionSequence1Step3,
+                                     "actionSequence1Step3"));
+  add(buildActionSequenceStepSetting(StrId::STR_SEQUENCE_STEP_4, &CrossPointSettings::actionSequence1Step4,
+                                     "actionSequence1Step4"));
+  add(SettingInfo::Value(StrId::STR_SEQUENCE_BRIGHTNESS, &CrossPointSettings::actionSequence1Brightness, {1, 100, 1},
+                         "actionSequence1Brightness", StrId::STR_ACTION_SEQUENCES));
+  add(SettingInfo::Value(StrId::STR_SEQUENCE_WARMTH, &CrossPointSettings::actionSequence1Warmth, {0, 100, 5},
+                         "actionSequence1Warmth", StrId::STR_ACTION_SEQUENCES));
+  add(buildActionSequenceStepSetting(StrId::STR_SEQUENCE_STEP_1, &CrossPointSettings::actionSequence2Step1,
+                                     "actionSequence2Step1"));
+  add(buildActionSequenceStepSetting(StrId::STR_SEQUENCE_STEP_2, &CrossPointSettings::actionSequence2Step2,
+                                     "actionSequence2Step2"));
+  add(buildActionSequenceStepSetting(StrId::STR_SEQUENCE_STEP_3, &CrossPointSettings::actionSequence2Step3,
+                                     "actionSequence2Step3"));
+  add(buildActionSequenceStepSetting(StrId::STR_SEQUENCE_STEP_4, &CrossPointSettings::actionSequence2Step4,
+                                     "actionSequence2Step4"));
+  add(SettingInfo::Value(StrId::STR_SEQUENCE_BRIGHTNESS, &CrossPointSettings::actionSequence2Brightness, {1, 100, 1},
+                         "actionSequence2Brightness", StrId::STR_ACTION_SEQUENCES));
+  add(SettingInfo::Value(StrId::STR_SEQUENCE_WARMTH, &CrossPointSettings::actionSequence2Warmth, {0, 100, 5},
+                         "actionSequence2Warmth", StrId::STR_ACTION_SEQUENCES));
+
   // --- System ---
   add(SettingInfo::Enum(StrId::STR_WIFI_TRANSMIT_POWER, &CrossPointSettings::wifiTransmitPower,
                         {StrId::STR_DEFAULT_VALUE, StrId::STR_WIFI_TX_POWER_15, StrId::STR_WIFI_TX_POWER_8_5,

@@ -38,6 +38,10 @@ inline bool isPowerButtonActionAvailableOutsideReader(const CrossPointSettings::
     case CrossPointSettings::SHORT_PWRBTN::LIBRARY:
     case CrossPointSettings::SHORT_PWRBTN::HOME_READER:
     case CrossPointSettings::SHORT_PWRBTN::BACK_HOME:
+    case CrossPointSettings::SHORT_PWRBTN::INCREASE_BRIGHTNESS:
+    case CrossPointSettings::SHORT_PWRBTN::DECREASE_BRIGHTNESS:
+    case CrossPointSettings::SHORT_PWRBTN::RUN_ACTION_SEQUENCE_1:
+    case CrossPointSettings::SHORT_PWRBTN::RUN_ACTION_SEQUENCE_2:
       return true;
     case CrossPointSettings::SHORT_PWRBTN::IGNORE:
     case CrossPointSettings::SHORT_PWRBTN::PAGE_TURN:

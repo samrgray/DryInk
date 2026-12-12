@@ -11,6 +11,7 @@
 #include "MappedInputManager.h"
 #include "QuickActions.h"
 #include "SettingsList.h"
+#include "activities/settings/ActionSequenceLevelPicker.h"
 #include "activities/settings/ButtonRemapActivity.h"
 #include "activities/settings/QuickActionsActivity.h"
 #include "components/TouchHeaderBackButton.h"
@@ -95,6 +96,7 @@ void ControlsOptionsActivity::rebuildSettingsList() {
   tapsGesturesSettings.clear();
   twoFingerSwipeSettings.clear();
   edgeGestureSettings.clear();
+  actionSequenceSettings.clear();
 
   const auto allSettings = getSettingsList();
   settings = buildControlsSettingsParentList(allSettings);
@@ -103,6 +105,7 @@ void ControlsOptionsActivity::rebuildSettingsList() {
   tapsGesturesSettings = buildControlsTapsGesturesSettingsList(allSettings);
   twoFingerSwipeSettings = buildControlsTwoFingerSwipeSettingsList(allSettings);
   edgeGestureSettings = buildControlsEdgeGestureSettingsList(allSettings);
+  actionSequenceSettings = buildControlsActionSequenceSettingsList(allSettings);
 #if DRYINK_APP_CAP_TOUCH
   if (!gpio.hasTouch()) {
     frontButtonSettings = buildControlsFrontButtonSettingsList(allSettings);
@@ -139,6 +142,9 @@ void ControlsOptionsActivity::setCurrentSettings() {
     case SettingAction::ControlsEdgeGestures:
       currentSettings = &edgeGestureSettings;
       break;
+    case SettingAction::ControlsActionSequences:
+      currentSettings = &actionSequenceSettings;
+      break;
     default:
       currentSettings = &settings;
       break;
@@ -162,6 +168,8 @@ StrId ControlsOptionsActivity::activeSubmenuTitleId() const {
       return StrId::STR_TWO_FINGER_SWIPE;
     case SettingAction::ControlsEdgeGestures:
       return StrId::STR_EDGE_GESTURES;
+    case SettingAction::ControlsActionSequences:
+      return StrId::STR_ACTION_SEQUENCES;
     default:
       return StrId::STR_NONE_OPT;
   }
@@ -267,6 +275,9 @@ void ControlsOptionsActivity::toggleCurrentSetting() {
     }
     QuickActions::settingChanged(SETTINGS, setting.valuePtr);
     SETTINGS.saveToFile();
+  } else if (isActionSequenceLevelSetting(setting)) {
+    openActionSequenceLevelPicker(*this, renderer, mappedInput, setting);
+    return;
   } else if (setting.type == SettingType::VALUE && setting.valuePtr != nullptr) {
     const int8_t cur = SETTINGS.*(setting.valuePtr);
     if (cur + setting.valueRange.step > setting.valueRange.max) {

@@ -439,6 +439,14 @@ inline uint8_t shortcutRawValue(const ShortcutOptionCatalog catalog, const Cross
           return Chord::CHORD_TOGGLE_TOUCHSCREEN;
         case Action::TOGGLE_PAGE_TURN_GESTURES:
           return Chord::CHORD_TOGGLE_PAGE_TURN_GESTURES;
+        case Action::INCREASE_BRIGHTNESS:
+          return Chord::CHORD_INCREASE_BRIGHTNESS;
+        case Action::DECREASE_BRIGHTNESS:
+          return Chord::CHORD_DECREASE_BRIGHTNESS;
+        case Action::RUN_ACTION_SEQUENCE_1:
+          return Chord::CHORD_RUN_ACTION_SEQUENCE_1;
+        case Action::RUN_ACTION_SEQUENCE_2:
+          return Chord::CHORD_RUN_ACTION_SEQUENCE_2;
         case Action::QUICK_LOCK:
           return Chord::CHORD_QUICK_LOCK;
         case Action::HOME_READER:
@@ -519,6 +527,10 @@ inline uint8_t shortcutRawValue(const ShortcutOptionCatalog catalog, const Cross
         case Action::TOGGLE_HOME_BUTTON_IN_READER:
         case Action::TOGGLE_FRONTLIGHT:
         case Action::TOGGLE_TOUCHSCREEN:
+        case Action::INCREASE_BRIGHTNESS:
+        case Action::DECREASE_BRIGHTNESS:
+        case Action::RUN_ACTION_SEQUENCE_1:
+        case Action::RUN_ACTION_SEQUENCE_2:
           return SHORTCUT_OPTION_UNAVAILABLE;
         default:
           return SHORTCUT_OPTION_UNAVAILABLE;
@@ -609,6 +621,34 @@ inline SettingInfo buildSideButtonActionSetting(const StrId nameId, uint8_t Cros
   return setting;
 }
 
+inline SettingInfo buildActionSequenceStepSetting(const StrId nameId, uint8_t CrossPointSettings::* const valuePtr,
+                                                  const char* const key) {
+  using C = CrossPointSettings;
+  SettingInfo setting = SettingInfo::Enum(nameId, valuePtr, {StrId::STR_NONE_OPT}, key, StrId::STR_ACTION_SEQUENCES);
+  setting.withEnumRawValues({C::SEQ_STEP_NONE});
+  const auto addStep = [&setting](const C::ACTION_SEQUENCE_STEP step, const StrId label) {
+    setting.enumValues.push_back(label);
+    setting.enumRawValues.push_back(step);
+  };
+  addStep(C::SEQ_STEP_DARK_MODE_ON, StrId::STR_DARK_MODE_ON);
+  addStep(C::SEQ_STEP_DARK_MODE_OFF, StrId::STR_DARK_MODE_OFF);
+  addStep(C::SEQ_STEP_TOGGLE_DARK_MODE, StrId::STR_TOGGLE_DARK_MODE);
+  if (Frontlight.present()) {
+    addStep(C::SEQ_STEP_FRONTLIGHT_ON, StrId::STR_FRONTLIGHT_ON);
+    addStep(C::SEQ_STEP_FRONTLIGHT_OFF, StrId::STR_FRONTLIGHT_OFF);
+    addStep(C::SEQ_STEP_TOGGLE_FRONTLIGHT, StrId::STR_TOGGLE_FRONTLIGHT);
+    addStep(C::SEQ_STEP_SET_BRIGHTNESS, StrId::STR_SET_BRIGHTNESS_LEVEL);
+    addStep(C::SEQ_STEP_INCREASE_BRIGHTNESS, StrId::STR_INCREASE_BRIGHTNESS);
+    addStep(C::SEQ_STEP_DECREASE_BRIGHTNESS, StrId::STR_DECREASE_BRIGHTNESS);
+    if (Frontlight.hasColorTemperature()) addStep(C::SEQ_STEP_SET_WARMTH, StrId::STR_SET_WARMTH_LEVEL);
+  }
+  return setting;
+}
+
+inline bool isActionSequenceSetting(const SettingInfo& setting) {
+  return setting.category == StrId::STR_ACTION_SEQUENCES;
+}
+
 // Shared settings list used by both the device settings UI and the web settings API.
 // Each entry has a key (for JSON API) and category (for grouping).
 // ACTION-type entries and entries without a key are device-only.
@@ -616,9 +656,9 @@ inline SettingInfo buildSideButtonActionSetting(const StrId nameId, uint8_t Cros
 // UI consumers own their descriptors; persistence visits and releases each entry.
 // Counts include conditional publisher-font, touch and slide-switch entries.
 #if DRYINK_SCALABLE_FONTS
-inline constexpr size_t BASE_SETTINGS_CAPACITY = 113 + (DRYINK_APP_CAP_TOUCH ? 5 : 0);
+inline constexpr size_t BASE_SETTINGS_CAPACITY = 125 + (DRYINK_APP_CAP_TOUCH ? 5 : 0);
 #else
-inline constexpr size_t BASE_SETTINGS_CAPACITY = 112 + (DRYINK_APP_CAP_TOUCH ? 5 : 0);
+inline constexpr size_t BASE_SETTINGS_CAPACITY = 124 + (DRYINK_APP_CAP_TOUCH ? 5 : 0);
 #endif
 
 #if FREEINK_DEVICE_PICCO
@@ -930,7 +970,7 @@ inline std::vector<SettingInfo> buildControlsSettingsParentList(const std::vecto
   const bool hasHomeKey = gpio.hasHomeKey();
 
   std::vector<SettingInfo> settings;
-  settings.reserve(3 + SLIDE_SWITCH_SETTINGS_COUNT + (hasHomeKey ? 1u : 0u) + (hasFrontButtons ? 2u : 0u) +
+  settings.reserve(4 + SLIDE_SWITCH_SETTINGS_COUNT + (hasHomeKey ? 1u : 0u) + (hasFrontButtons ? 2u : 0u) +
                    (hasTiltPageTurnSetting ? 1u : 0u) + (hasTiltPageTurnDirectionSetting ? 1u : 0u) +
                    (hasTiltNextPageOnlySetting ? 1u : 0u) + (hasTiltSensitivitySetting ? 1u : 0u) +
                    (hasTapsGestures ? 1u : 0u));
@@ -943,6 +983,7 @@ inline std::vector<SettingInfo> buildControlsSettingsParentList(const std::vecto
   }
   settings.push_back(SettingInfo::Submenu(StrId::STR_SIDE_BUTTONS, SettingAction::ControlsSideButtons));
   settings.push_back(SettingInfo::Action(StrId::STR_QUICK_ACTIONS, SettingAction::QuickActions));
+  settings.push_back(SettingInfo::Submenu(StrId::STR_ACTION_SEQUENCES, SettingAction::ControlsActionSequences));
   if (hasTapsGestures) {
     settings.push_back(SettingInfo::Submenu(StrId::STR_TAPS_AND_GESTURES, SettingAction::ControlsTapsGestures));
   }
@@ -1000,6 +1041,29 @@ inline std::vector<SettingInfo> buildControlsEdgeGestureSettingsList(const std::
   settings.push_back(SettingInfo::SectionHeader(StrId::STR_RIGHT_EDGE));
   addSettingByName(settings, allSettings, StrId::STR_RIGHT_EDGE_UP);
   addSettingByName(settings, allSettings, StrId::STR_RIGHT_EDGE_DOWN);
+  return settings;
+}
+
+// Device page for Controls > Action Sequences. Brightness and warmth rows only
+// appear where the light can use them, matching the web settings page.
+inline std::vector<SettingInfo> buildControlsActionSequenceSettingsList(const std::vector<SettingInfo>& allSettings) {
+  static constexpr const char* const sequenceKeys[2][6] = {
+      {"actionSequence1Step1", "actionSequence1Step2", "actionSequence1Step3", "actionSequence1Step4",
+       "actionSequence1Brightness", "actionSequence1Warmth"},
+      {"actionSequence2Step1", "actionSequence2Step2", "actionSequence2Step3", "actionSequence2Step4",
+       "actionSequence2Brightness", "actionSequence2Warmth"},
+  };
+  const bool hasLight = Frontlight.present();
+  const bool hasWarmth = hasLight && Frontlight.hasColorTemperature();
+  std::vector<SettingInfo> settings;
+  settings.reserve(2 * 7);
+  for (size_t sequence = 0; sequence < 2; ++sequence) {
+    settings.push_back(
+        SettingInfo::SectionHeader(sequence == 0 ? StrId::STR_ACTION_SEQUENCE_1 : StrId::STR_ACTION_SEQUENCE_2));
+    for (size_t step = 0; step < 4; ++step) addSettingByKey(settings, allSettings, sequenceKeys[sequence][step]);
+    if (hasLight) addSettingByKey(settings, allSettings, sequenceKeys[sequence][4]);
+    if (hasWarmth) addSettingByKey(settings, allSettings, sequenceKeys[sequence][5]);
+  }
   return settings;
 }
 
