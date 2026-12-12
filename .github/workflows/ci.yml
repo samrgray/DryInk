@@ -85,7 +85,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        environment: [default, x4-pro, eego_a4, eego_a4-debug]
+        environment: [default, x4-pro, picco, eego_a4, eego_a4-debug]
     steps:
       - uses: actions/checkout@v6
         with:
