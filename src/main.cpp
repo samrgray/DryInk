@@ -854,7 +854,10 @@ bool dispatchButtonShortcut(const ButtonShortcutController::Result& result) {
     case ButtonShortcutController::Event::ConfiguredAction:
       return dispatchShortcutAction(chordPowerAction(result.action));
     case ButtonShortcutController::Event::TouchscreenEscapeHatch:
-      if (activityManager.openReaderSettingsForTouchscreenEscapeHatch()) return true;
+      // Lock All Touch would leave the reader menu touch-locked too, so
+      // unlock directly instead of opening it.
+      if (!SETTINGS.isStrictTouchLockActive() && activityManager.openReaderSettingsForTouchscreenEscapeHatch())
+        return true;
       return deviceUsesGlobalTouchscreenLock() && SETTINGS.disableReaderTouchscreen &&
              dispatchShortcutAction(CrossPointSettings::SHORT_PWRBTN::TOGGLE_TOUCHSCREEN);
   }
@@ -1484,9 +1487,8 @@ void setup() {
   // X4 Pro and X4 Classic both map Up to the GPIO0 boot strap. Use Down for
   // recovery so holding the recovery chord cannot strand either S3 board in a
   // boot-mode loop.
-  const auto recoveryButton = (BoardConfig::isX4Pro() || DRYINK_APP_DEVICE_X4CLASSIC)
-                                  ? MappedInputManager::Button::Down
-                                  : MappedInputManager::Button::Up;
+  const auto recoveryButton = (BoardConfig::isX4Pro() || DRYINK_APP_DEVICE_X4CLASSIC) ? MappedInputManager::Button::Down
+                                                                                      : MappedInputManager::Button::Up;
   const bool recoveryFirmwareMode = wakeupReason == HalGPIO::WakeupReason::PowerButton && !BoardConfig::isPaperMono() &&
                                     !FREEINK_DEVICE_PICCO && mappedInputManager.isPressed(recoveryButton);
 #else
@@ -1929,6 +1931,7 @@ static bool handleSlideSwitch() {
       SETTINGS.screenInverted = SETTINGS.screenInverted ? 0 : 1;
       break;
     case CrossPointSettings::SlideSwitchAction::TouchControls:
+    case CrossPointSettings::SlideSwitchAction::LockAllTouch:
       SETTINGS.disableReaderTouchscreen = SETTINGS.disableReaderTouchscreen ? 0 : 1;
       break;
     case CrossPointSettings::SlideSwitchAction::TiltPageTurn:

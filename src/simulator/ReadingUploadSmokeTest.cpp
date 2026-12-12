@@ -81,7 +81,7 @@ bool prepareReadingUploadSmokeTest() {
     KOREADER_STORE.setServerSupport(SyncServerSupport::SUPPORTED);
   KOREADER_STORE.setSendMetadata(true);
   KOREADER_STORE.setSyncBehavior(std::getenv("DRYINK_READING_TEST_ASK") ? KOReaderSyncBehavior::ASK_EVERY_TIME
-                                                                          : KOReaderSyncBehavior::SMART);
+                                                                        : KOReaderSyncBehavior::SMART);
   KOREADER_STORE.setSyncStats(!std::getenv("DRYINK_READING_TEST_DISABLED"));
   KOREADER_STORE.setSyncClippings(!std::getenv("DRYINK_READING_TEST_DISABLED"));
   SETTINGS.trackReadingStats = 1;

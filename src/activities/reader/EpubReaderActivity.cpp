@@ -8982,9 +8982,8 @@ bool EpubReaderActivity::drawCurrentPageToBuffer(const std::string& filePath, Gf
   if (readerSettings.hasSafeModeOverride) {
     applySafeModeReaderSettings();
   }
-  SETTINGS.epubRenderMode = readerSettings.hasRenderModeOverride
-                                ? normalizeRenderModeRaw(readerSettings.renderMode)
-                                : static_cast<uint8_t>(EpubRenderMode::DryInkDefault);
+  SETTINGS.epubRenderMode = readerSettings.hasRenderModeOverride ? normalizeRenderModeRaw(readerSettings.renderMode)
+                                                                 : static_cast<uint8_t>(EpubRenderMode::DryInkDefault);
 
   // Load CSS when embeddedStyle is enabled, as createSectionFile may need it to rebuild the cache.
   {
