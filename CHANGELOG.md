@@ -1,5 +1,9 @@
 ## [Unreleased]
 
+### Added
+
+- On BOOX Picco, brightness 1–9% are night levels below the old minimum. 1% is roughly a quarter of the old dimmest setting, and 10–100% cover the previous range.
+
 ### Changed
 
 - Renamed the firmware from CrossInk to DryInk throughout the interface, docs, and build.
