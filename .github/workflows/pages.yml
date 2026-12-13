@@ -1,26 +1,67 @@
 name: Deploy Pages
 
+# Builds firmware for every supported reader from main and publishes it on
+# GitHub Pages with the web flasher (flasher/). Serving the binaries from the
+# same origin as the page avoids GitHub release downloads, which send no CORS
+# headers and so can't be fetched by a browser page.
+
 on:
   push:
     branches: [main]
-    paths:
-      - "docs/**"
-      - "site/**"
-      - ".github/workflows/pages.yml"
   workflow_dispatch:
 
 permissions:
   contents: read
-  pages: write
-  id-token: write
 
+# Only the newest main commit needs to reach Pages.
 concurrency:
   group: pages
-  cancel-in-progress: false
+  cancel-in-progress: true
 
 jobs:
-  deploy:
+  test-flasher:
     runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+      - run: node --test flasher/test/*.test.mjs
+
+  firmware:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: true
+      matrix:
+        environment: [default, x4-pro, x4-classic, picco, sticky, eego_a4]
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          submodules: recursive
+          # scripts/git_branch.py derives the version shown in Settings from git.
+          fetch-depth: 0
+
+      - uses: ./.github/actions/setup-platformio
+        with:
+          cache-scope: ${{ matrix.environment }}
+
+      - name: Build ${{ matrix.environment }} firmware
+        run: pio run -j1 -e ${{ matrix.environment }}
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: flasher-firmware-${{ matrix.environment }}
+          path: .pio/build/${{ matrix.environment }}/firmware-*.bin
+          if-no-files-found: error
+          retention-days: 7
+
+  deploy:
+    needs: [test-flasher, firmware]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
@@ -29,21 +70,35 @@ jobs:
 
       - uses: actions/configure-pages@v6
 
-      - uses: actions/setup-node@v5
+      - uses: actions/setup-python@v6
         with:
-          node-version: 22
-          cache: npm
-          cache-dependency-path: site/package-lock.json
+          python-version: "3.14"
 
-      - run: npm ci
-        working-directory: site
+      - uses: actions/download-artifact@v7
+        with:
+          pattern: flasher-firmware-*
+          merge-multiple: true
+          path: firmware
 
-      - run: npm run build
-        working-directory: site
+      - name: Assemble flasher site
+        run: |
+          set -euo pipefail
+          mkdir -p public/firmware
+          cp -R flasher/. public/
+          rm -rf public/test
+          cp firmware/firmware-*.bin public/firmware/
+          version="$(sed -n '/^\[crossink\]$/,/^\[/s/^version = //p' platformio.ini)"
+          python3 scripts/build_flasher_manifest.py \
+            --firmware-dir public/firmware \
+            --commit "$GITHUB_SHA" \
+            --version "$version" \
+            --run-url "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID" \
+            --output public/build.json
+          ls -la public public/firmware
 
       - uses: actions/upload-pages-artifact@v4
         with:
-          path: ./site/dist
+          path: ./public
 
       - name: Deploy to GitHub Pages
         id: deployment
