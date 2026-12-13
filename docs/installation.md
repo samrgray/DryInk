@@ -23,17 +23,21 @@ reader. See [Languages](./languages.md) for setup and recovery.
 
 ## Web Installation via USB
 
-#### For new installs and updates.
+#### For updates and new installs.
 
-Flashing means writing the DryInk firmware (the reader's software) onto the device. Inky does this from your browser over a USB cable. Use a browser that supports it, such as Chrome or Edge.
+Flashing means writing the DryInk firmware (the reader's software) onto the device. The DryInk flasher does this from your browser over a USB cable. Use a browser that supports it, such as Chrome or Edge on a computer.
 
-1. Connect your reader to your computer with a USB-C cable.
-2. Open [https://inky.crossink.dev/#flash-tools](https://inky.crossink.dev/#flash-tools) and select your device model.
-3. The latest version is selected for you. To go back to an earlier build, pick it from the dropdown.
-4. Choose the firmware option you want to install.
-5. Click **Flash Firmware** and follow the prompts.
+1. Connect your reader to your computer with a USB-C data cable.
+2. Open [the DryInk flasher](https://samrgray.github.io/DryInk/) and choose your reader.
+3. Leave **Latest build** selected. It is built automatically from the newest DryInk code on `main`.
+4. Click **Connect and install**, pick your reader from the browser's list, and follow the steps on the page.
 
-Keep the reader connected until Inky says it is finished. Some devices need to be put into download mode first. If Inky asks, follow the steps it shows. Always select your exact device model.
+Keep the reader connected until the page says it is finished. The flasher never erases the reader or rewrites its bootloader, and your books and settings stay in place:
+
+- On Xteink, Sticky, and EEGO readers it writes DryInk into the spare update slot, so an interrupted install still starts the previous firmware.
+- On the BOOX Picco it writes only the app partition and leaves the factory recovery partition alone.
+
+The Seeed Sticky and EEGO Reader A4 must already run DryInk or CrossInk; the flasher checks this before writing. For a first install on those readers, use [Inky](https://inky.crossink.dev/#flash-tools) or PlatformIO.
 
 ## USB Drive
 
@@ -49,7 +53,7 @@ The reader returns to the Home screen once the drive is ejected or the cable is 
 
 #### For installing newer versions of DryInk. Can be used by USB locked devices.
 
-1. Follow the steps from the Web Installation method above. Inky has an option to download the firmware instead of flashing over USB.
+1. Open [the DryInk flasher](https://samrgray.github.io/DryInk/), choose your reader, and click **Download this .bin**.
 2. Copy the downloaded `firmware-*.bin` file to your SD card. It can go in any folder.
 3. On the reader, go to **Settings > System > SD Card Firmware Update**, choose the `.bin` file, and confirm the update.
 4. Do not turn the reader off until the update finishes.
