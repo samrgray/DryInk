@@ -77,6 +77,16 @@ jobs:
           raise SystemExit(main())
           PY
 
+  flasher:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+      - name: Test web flasher safety logic
+        run: node --test flasher/test/*.test.mjs
+
   build:
     # Firmware artifacts are validated on pull requests; release builds stay
     # in the dedicated release workflow.
@@ -122,6 +132,7 @@ jobs:
       - build
       - clang-format
       - cppcheck
+      - flasher
     if: always()
     runs-on: ubuntu-latest
     steps:

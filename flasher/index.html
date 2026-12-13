@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>DryInk Flasher</title>
+  <meta name="description" content="Install the latest DryInk e-reader firmware from your browser over USB.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <header class="masthead">
+    <div class="wrap">
+      <p class="mark"><span class="drop" aria-hidden="true"></span>DryInk</p>
+      <h1>Install DryInk from your browser</h1>
+      <p class="lede">Pick your reader, connect it over USB, and write the latest build from the
+        <a href="https://github.com/samrgray/DryInk">DryInk repository</a>. Your books, settings, and SD card are left alone.</p>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div id="unsupported" class="notice warn" hidden>
+      This browser can’t talk to USB devices. Open this page in Chrome or Edge on a computer.
+      You can still download the firmware below.
+    </div>
+
+    <section class="step" aria-labelledby="step-device">
+      <h2 id="step-device"><span class="num">1</span>Choose your reader</h2>
+      <div id="devices" class="devices" role="radiogroup" aria-labelledby="step-device"></div>
+    </section>
+
+    <section class="step" aria-labelledby="step-firmware">
+      <h2 id="step-firmware"><span class="num">2</span>Firmware</h2>
+      <div class="source" role="radiogroup" aria-label="Firmware source">
+        <label class="choice">
+          <input type="radio" name="source" value="latest" checked>
+          <span><strong>Latest build</strong> <span id="build-summary" class="muted">Loading…</span></span>
+        </label>
+        <label class="choice">
+          <input type="radio" name="source" value="file">
+          <span><strong>A .bin file from my computer</strong> <span class="muted">for testing a specific build</span></span>
+        </label>
+      </div>
+      <div id="file-row" class="file-row" hidden>
+        <input id="file" type="file" accept=".bin,application/octet-stream">
+      </div>
+      <p id="download-row" class="small" hidden><a id="download" href="#" download>Download this .bin</a> for an SD card update.</p>
+    </section>
+
+    <section class="step" aria-labelledby="step-install">
+      <h2 id="step-install"><span class="num">3</span>Install</h2>
+      <div id="device-notes" class="notes"><p class="muted">Choose a reader first.</p></div>
+      <button id="install" class="install" type="button" disabled>Connect and install</button>
+
+      <div id="progress" class="progress" hidden>
+        <ol id="steps" class="steps"></ol>
+        <div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span id="bar"></span></div>
+        <p id="status" class="status" role="status" aria-live="polite"></p>
+        <details class="log">
+          <summary>Technical log</summary>
+          <pre id="log"></pre>
+        </details>
+      </div>
+    </section>
+
+    <section class="aside">
+      <h2>How it stays safe</h2>
+      <ul>
+        <li>The flasher never erases the device and never writes the bootloader or partition table.</li>
+        <li>On Xteink, Sticky, and EEGO readers, DryInk goes into the spare update slot. The firmware you have now stays in place until the new one is selected, so an interrupted install still starts the old one.</li>
+        <li>On the BOOX Picco, only the app partition is written. Its recovery partition is never touched.</li>
+        <li>Each download is checked against the build’s checksum, and the reader’s chip and partition table are checked before anything is written.</li>
+      </ul>
+    </section>
+  </main>
+
+  <footer class="wrap foot">
+    <p>Firmware comes from <a href="https://github.com/samrgray/DryInk/actions">DryInk’s GitHub builds</a>.
+      Flashing code adapted from <a href="https://github.com/crosspoint-reader/crosspoint-tools">crosspoint-tools</a> (MIT).
+      <a href="https://github.com/samrgray/DryInk/blob/main/flasher/THIRD_PARTY_NOTICES.md">Notices</a></p>
+  </footer>
+</body>
+</html>
