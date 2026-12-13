@@ -55,8 +55,8 @@ X4 Pro only. See [Home Button (X4 Pro)](#home-button-x4-pro) below.
 
 - **Orientation Aware**
 - **Up + Down Combo** (X4 and touchscreen devices except EEGO)
-- **Left/Up** short-press and long-press actions
-- **Right/Down** short-press and long-press actions
+- **Left/Up** short-press, long-press, and double-click actions
+- **Right/Down** short-press, long-press, and double-click actions
 
 ### Taps & Gestures
 
@@ -189,6 +189,13 @@ Open **Settings > Controls > Side Buttons** to give each side button a
 about 0.7 seconds). You can set **Left/Up** and **Right/Down** separately.
 These actions apply while reading. A long press does not also run the short
 action.
+
+Each side button also has a **Double-click** action, off by default. Two quick
+presses run it instead of the short-press action. While a button has a
+double-click action, its short-press action waits about 0.3 seconds after you
+let go to make sure no second press is coming, so a page turn on that button
+feels slightly slower. Buttons without a double-click action respond as before.
+**Quick Lock** and **Quick Actions** are not offered for double-click.
 
 By default, **Left/Up** goes to the previous page (long press: previous
 chapter) and **Right/Down** goes to the next page (long press: next chapter).

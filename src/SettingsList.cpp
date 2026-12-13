@@ -226,6 +226,10 @@ void forEachBaseSetting(SettingVisitor visitor, void* context) {
                                    "sideButtonDownShort"));
   add(buildSideButtonActionSetting(StrId::STR_LONG_PRESS_ACTION, &CrossPointSettings::sideButtonDownLong,
                                    "sideButtonDownLong"));
+  add(buildSideButtonDoubleClickSetting(StrId::STR_DOUBLE_CLICK_ACTION, &CrossPointSettings::sideButtonUpDouble,
+                                        "sideButtonUpDouble"));
+  add(buildSideButtonDoubleClickSetting(StrId::STR_DOUBLE_CLICK_ACTION, &CrossPointSettings::sideButtonDownDouble,
+                                        "sideButtonDownDouble"));
   add(SettingInfo::Enum(StrId::STR_ORIENTATION_AWARE, &CrossPointSettings::frontButtonOrientationAware,
                         {StrId::STR_NO, StrId::STR_NAV_BUTTONS, StrId::STR_ALL_BUTTONS}, "frontButtonOrientationAware",
                         StrId::STR_CAT_CONTROLS));

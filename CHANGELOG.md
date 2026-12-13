@@ -2,6 +2,7 @@
 
 ### Added
 
+- Give each side button a `Double-click` action in `Settings > Controls > Side Buttons`, such as `Run Sequence 1`. A button with a double-click action waits about 0.3 seconds after a single press before running its short-press action.
 - Chain up to four steps, such as Dark Mode On and a 1% brightness level, into an action sequence and run it from one button press. Set up two sequences in `Settings > Controls > Action Sequences`, then assign `Run Sequence 1` or `Run Sequence 2` to a button.
 - Assign `Increase Brightness` or `Decrease Brightness` to a button on devices with a frontlight. Each press moves 1% at a time up to 10%, then 5% at a time.
 - On BOOX Picco, brightness 1–9% are night levels below the old minimum. 1% is roughly a quarter of the old dimmest setting, and 10–100% cover the previous range.

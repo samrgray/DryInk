@@ -1899,7 +1899,8 @@ void CrossPointWebServer::handleGetSettings() const {
     doc.clear();
     doc["key"] = s.key;
     if (isSideButtonActionSetting(s)) {
-      const bool up = settingKeyIs(s, "sideButtonUpShort") || settingKeyIs(s, "sideButtonUpLong");
+      const bool up = settingKeyIs(s, "sideButtonUpShort") || settingKeyIs(s, "sideButtonUpLong") ||
+                      settingKeyIs(s, "sideButtonUpDouble");
       doc["name"] = sideButtonGroupLabel(up) + " " + I18N.get(s.nameId);
     } else if (isActionSequenceSetting(s)) {
       // Both sequences share row labels; prefix the sequence on the flat web list.

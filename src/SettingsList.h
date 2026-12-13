@@ -93,7 +93,8 @@ inline bool isPageGestureSettingDisabled(const SettingInfo& setting) {
 
 inline bool isSideButtonActionSetting(const SettingInfo& setting) {
   return settingKeyIs(setting, "sideButtonUpShort") || settingKeyIs(setting, "sideButtonUpLong") ||
-         settingKeyIs(setting, "sideButtonDownShort") || settingKeyIs(setting, "sideButtonDownLong");
+         settingKeyIs(setting, "sideButtonDownShort") || settingKeyIs(setting, "sideButtonDownLong") ||
+         settingKeyIs(setting, "sideButtonUpDouble") || settingKeyIs(setting, "sideButtonDownDouble");
 }
 
 inline bool isFrontButtonActionSetting(const SettingInfo& setting) {
@@ -621,6 +622,17 @@ inline SettingInfo buildSideButtonActionSetting(const StrId nameId, uint8_t Cros
   return setting;
 }
 
+// Double-click offers the side-button catalog minus the two shortcuts that
+// must own a single, unambiguous trigger: Quick Lock needs the same gesture to
+// unlock, and Quick Actions tracks exactly one owning trigger.
+inline SettingInfo buildSideButtonDoubleClickSetting(const StrId nameId, uint8_t CrossPointSettings::* const valuePtr,
+                                                     const char* const key) {
+  SettingInfo setting = buildSideButtonActionSetting(nameId, valuePtr, key);
+  removeEnumRawValue(setting, CrossPointSettings::QUICK_LOCK);
+  removeEnumRawValue(setting, CrossPointSettings::QUICK_ACTIONS);
+  return setting;
+}
+
 inline SettingInfo buildActionSequenceStepSetting(const StrId nameId, uint8_t CrossPointSettings::* const valuePtr,
                                                   const char* const key) {
   using C = CrossPointSettings;
@@ -656,9 +668,9 @@ inline bool isActionSequenceSetting(const SettingInfo& setting) {
 // UI consumers own their descriptors; persistence visits and releases each entry.
 // Counts include conditional publisher-font, touch and slide-switch entries.
 #if DRYINK_SCALABLE_FONTS
-inline constexpr size_t BASE_SETTINGS_CAPACITY = 125 + (DRYINK_APP_CAP_TOUCH ? 5 : 0);
+inline constexpr size_t BASE_SETTINGS_CAPACITY = 127 + (DRYINK_APP_CAP_TOUCH ? 5 : 0);
 #else
-inline constexpr size_t BASE_SETTINGS_CAPACITY = 124 + (DRYINK_APP_CAP_TOUCH ? 5 : 0);
+inline constexpr size_t BASE_SETTINGS_CAPACITY = 126 + (DRYINK_APP_CAP_TOUCH ? 5 : 0);
 #endif
 
 #if FREEINK_DEVICE_PICCO
@@ -1109,7 +1121,7 @@ inline std::vector<SettingInfo> buildControlsFrontButtonSettingsList(const std::
 inline std::vector<SettingInfo> buildControlsSideButtonSettingsList(const std::vector<SettingInfo>& allSettings) {
   std::vector<SettingInfo> settings;
   const bool hasChord = hasSideButtonChordSetting(allSettings);
-  settings.reserve(8 + (hasChord ? 1u : 0u));
+  settings.reserve(10 + (hasChord ? 1u : 0u));
   addSettingByKey(settings, allSettings, "sideButtonOrientationAware");
   if (hasChord) {
     addSettingByName(settings, allSettings, StrId::STR_SIDE_BUTTON_CHORD);
@@ -1117,9 +1129,11 @@ inline std::vector<SettingInfo> buildControlsSideButtonSettingsList(const std::v
   settings.push_back(SettingInfo::SectionHeader(StrId::STR_DIR_LEFT));
   addSettingByKey(settings, allSettings, "sideButtonUpShort");
   addSettingByKey(settings, allSettings, "sideButtonUpLong");
+  addSettingByKey(settings, allSettings, "sideButtonUpDouble");
   settings.push_back(SettingInfo::SectionHeader(StrId::STR_DIR_RIGHT));
   addSettingByKey(settings, allSettings, "sideButtonDownShort");
   addSettingByKey(settings, allSettings, "sideButtonDownLong");
+  addSettingByKey(settings, allSettings, "sideButtonDownDouble");
   return settings;
 }
 
