@@ -588,6 +588,9 @@ class CrossPointSettings : public PersistableStore<CrossPointSettings> {
   uint8_t sideButtonUpLong = SIDE_PREVIOUS_CHAPTER;
   uint8_t sideButtonDownShort = PAGE_TURN;
   uint8_t sideButtonDownLong = SIDE_NEXT_CHAPTER;
+  // Double-click actions. IGNORE keeps single presses immediate.
+  uint8_t sideButtonUpDouble = IGNORE;
+  uint8_t sideButtonDownDouble = IGNORE;
   // Front button remap (logical -> hardware)
   // Used by MappedInputManager to translate logical buttons into physical front buttons.
   uint8_t frontButtonBack = FRONT_HW_BACK;
