@@ -1,6 +1,7 @@
 #include "OpdsBookBrowserActivity.h"
 
 #include <Arduino.h>
+#include <CloudFolder.h>
 #include <FilePublication.h>
 #include <FreeInkUIIcon.h>
 #include <FsHelpers.h>
@@ -70,6 +71,27 @@ void replaceFolderEmoji(std::string& title) {
   while (prefixLen < title.size() && title[prefixLen] == ' ') ++prefixLen;
   title.replace(0, prefixLen, "/");
 }
+
+bool isCompleteEpub(const std::string& path) {
+  ZipFile zip(path);
+  size_t size = 0;
+  return zip.getInflatedFileSize("META-INF/container.xml", &size) && size > 0;
+}
+
+// Cloud hosts report quota and permission problems as a web page with a 200
+// status. Never save that page under the name of the requested file.
+bool isNotWebPage(const std::string& path) {
+  FsFile file;
+  if (!Storage.openFileForRead("OPDS", path, file)) return false;
+  char head[15] = {};
+  const int count = file.read(reinterpret_cast<uint8_t*>(head), sizeof(head) - 1);
+  file.close();
+  return count > 0 && strncasecmp(head, "<!doctype html", 14) != 0 && strncasecmp(head, "<html", 5) != 0;
+}
+
+// A private folder redirects to the account sign-in page. Refusing the hop is
+// how the browser tells "not shared" from "empty".
+bool isDriveListingHop(const std::string_view url, void*) { return cloudfolder::isGoogleDriveUrl(url); }
 
 }  // namespace
 
@@ -662,6 +684,11 @@ void OpdsBookBrowserActivity::fetchFeed(const std::string& path) {
     return;
   }
 
+  if (cloudfolder::isGoogleDriveUrl(server.url)) {
+    fetchCloudFolder(path);
+    return;
+  }
+
   clearEntries();
   const std::string url = UrlUtils::buildUrl(server.url, path);
   // Keep the normalized server URL alive for the synchronous fetch so
@@ -776,6 +803,16 @@ void OpdsBookBrowserActivity::fetchFeed(const std::string& path) {
     LOG_DBG("OPDS", "Feed truncated to %zu entries", entryCount);
   }
 
+  addPageRows(prevUrl, nextUrl);
+
+  selectorIndex = 0;
+  topIndex = 0;
+  state = entryCount == 0 ? BrowserState::ERROR : BrowserState::BROWSING;
+  if (entryCount == 0) errorMessage = tr(STR_NO_ENTRIES);
+  requestUpdate();
+}
+
+void OpdsBookBrowserActivity::addPageRows(const std::string& prevUrl, const std::string& nextUrl) {
   if (!prevUrl.empty()) {
     hasPrevPageRow = true;
     for (size_t i = entryCount; i > 0; --i) {
@@ -792,11 +829,62 @@ void OpdsBookBrowserActivity::fetchFeed(const std::string& path) {
         std::string(mappedInput.resolveLabel(mappedInput.withNextPageArrow(tr(STR_NEXT_PAGE)))), "", nextUrl, ""});
     if (!hasNextPageRow) LOG_DBG("OPDS", "No room for next-page entry");
   }
+}
+
+void OpdsBookBrowserActivity::fetchCloudFolder(const std::string& path) {
+  clearEntries();
+  searchTemplate.clear();
+  searchBaseUrl.clear();
+  const auto fail = [this](const char* message) {
+    clearEntries();
+    state = BrowserState::ERROR;
+    errorMessage = message;
+    requestUpdate();
+  };
+
+  std::string url = path.empty() ? cloudfolder::driveListingUrl(server.url) : path;
+  const size_t offset = cloudfolder::takePageOffset(url);
+  if (url.empty()) {
+    fail(tr(STR_CLOUD_NOT_A_FOLDER));
+    return;
+  }
+
+  LOG_DBG("OPDS", "Fetching cloud folder, offset %zu", offset);
+  cloudfolder::DriveListingParser parser(entries.get(), MAX_OPDS_FEED_ENTRIES, offset);
+  HttpDownloader::DownloadOptions options;  // Default transport: see downloadBook().
+  options.allowUrl = &isDriveListingHop;
+  HttpRequestDiagnostics diagnostics;
+  const auto result = HttpDownloader::streamUrl(
+      url,
+      [&parser](const uint8_t* data, const size_t len) {
+        parser.write(data, len);
+        return true;
+      },
+      nullptr, "", "", std::move(options), &diagnostics);
+  if (result != HttpDownloader::OK) {
+    LOG_ERR("OPDS", "Cloud folder fetch failed: error=%d status=%d", static_cast<int>(result), diagnostics.status);
+    if (diagnostics.status <= 0) {
+      fail(tr(STR_FEED_UNREACHABLE));
+    } else if (diagnostics.status >= 500) {
+      fail(tr(STR_FEED_SERVER_ERROR));
+    } else {
+      fail(tr(STR_CLOUD_NOT_SHARED));
+    }
+    return;
+  }
+
+  entryCount = parser.entryCount();
+  if (entryCount == 0) {
+    fail(parser.onlyUnsupported() ? tr(STR_CLOUD_NO_SUPPORTED_FILES) : tr(STR_NO_ENTRIES));
+    return;
+  }
+  const size_t previous = offset > MAX_OPDS_FEED_ENTRIES ? offset - MAX_OPDS_FEED_ENTRIES : 0;
+  addPageRows(offset > 0 ? cloudfolder::withPageOffset(url, previous) : "",
+              parser.hasMore() ? cloudfolder::withPageOffset(url, offset + MAX_OPDS_FEED_ENTRIES) : "");
 
   selectorIndex = 0;
   topIndex = 0;
-  state = entryCount == 0 ? BrowserState::ERROR : BrowserState::BROWSING;
-  if (entryCount == 0) errorMessage = tr(STR_NO_ENTRIES);
+  state = BrowserState::BROWSING;
   requestUpdate();
 }
 
@@ -952,11 +1040,17 @@ void OpdsBookBrowserActivity::requestDownload(const OpdsEntry& selectedBook) {
     return;
   }
   if (path != "/") path += '/';
-  path += StringUtils::sanitizeFilename(buildBookFilenameBase(book, server.filenameFormat));
-  path += ".epub";
+  // Cloud rows are files already named by their owner, in any supported format.
+  const bool cloudFile = cloudfolder::isGoogleDriveUrl(server.url);
+  if (cloudFile) {
+    path += StringUtils::sanitizeFilename(book.title);
+  } else {
+    path += StringUtils::sanitizeFilename(buildBookFilenameBase(book, server.filenameFormat));
+    path += ".epub";
+  }
   const std::string feedUrl = UrlUtils::buildUrl(server.url, currentPath);
   DownloadRequest request{UrlUtils::resolveReference(feedUrl, book.href), book.title, std::move(path)};
-  if (server.useServerFilename) {
+  if (server.useServerFilename && !cloudFile) {
     downloadBook(std::move(request));
     return;
   }
@@ -1071,19 +1165,20 @@ void OpdsBookBrowserActivity::downloadBook(DownloadRequest request, const std::s
   downloadOptions.shouldCancel = pollCancel;
   downloadOptions.bufferSize = OPDS_DOWNLOAD_BUFFER_SIZE;
   downloadOptions.reserveFullRecord = true;
-  downloadOptions.transport = HttpDownloader::Transport::WOLFSSL;
+  // Google's download host answers with a 4.7 KB Access-Control-Allow-Headers
+  // line, over SecureHttpClient's 4 KB line cap, so that transport rejects every
+  // file. esp_http_client accumulates header values across reads, and verifies
+  // the certificate.
+  const bool cloudFile = cloudfolder::isGoogleDriveUrl(server.url);
+  downloadOptions.transport = cloudFile ? HttpDownloader::Transport::ESP_HTTP : HttpDownloader::Transport::WOLFSSL;
   downloadOptions.authorizationOrigin = authorizationOrigin;
   downloadOptions.stageAsPart = true;
   std::string resolvedPath;
-  downloadOptions.useServerFilename = server.useServerFilename;
+  downloadOptions.useServerFilename = server.useServerFilename && !cloudFile;
   downloadOptions.overwriteApprovedPath = approvedPath;
   downloadOptions.resolvedPath = &resolvedPath;
   downloadOptions.checkFreeSpace = true;
-  downloadOptions.validate = [](const std::string& path) {
-    ZipFile zip(path);
-    size_t size = 0;
-    return zip.getInflatedFileSize("META-INF/container.xml", &size) && size > 0;
-  };
+  downloadOptions.validate = FsHelpers::hasEpubExtension(request.filename) ? &isCompleteEpub : &isNotWebPage;
   int lastRenderedPercent = -1;
   unsigned long lastProgressUpdateMs = 0;
 
@@ -1102,7 +1197,8 @@ void OpdsBookBrowserActivity::downloadBook(DownloadRequest request, const std::s
           requestUpdate(true);
         }
       },
-      &cancelRequested, server.username, server.password, downloadOptions);
+      &cancelRequested, cloudFile ? std::string() : server.username, cloudFile ? std::string() : server.password,
+      downloadOptions);
 
   // The downloader has closed TLS and file handles before the catalog reload.
   finishDownload(std::move(request), result, resolvedPath);

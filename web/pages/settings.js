@@ -656,7 +656,7 @@ let allSettings = [];
       '</div>' +
       '<div class="setting-row">' +
         '<span class="setting-name">URL</span>' +
-        '<span class="setting-control"><input type="text" id="opds-url-' + id + '" value="' + escapeHtml(srv.url || '') + '"></span>' +
+        '<span class="setting-control"><input type="text" id="opds-url-' + id + '" placeholder="OPDS URL or shared Google Drive folder link" value="' + escapeHtml(srv.url || '') + '"></span>' +
       '</div>' +
       '<div class="setting-row">' +
         '<span class="setting-name">Username</span>' +

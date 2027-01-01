@@ -19,8 +19,8 @@
 #include "util/ButtonNavigator.h"
 
 /**
- * Activity for browsing and downloading books from an OPDS server.
- * Supports navigation through catalog hierarchy and downloading EPUBs.
+ * Activity for browsing and downloading books from an OPDS server, or files
+ * from a publicly shared cloud folder saved as a server URL.
  */
 class OpdsBookBrowserActivity final : public Activity {
  public:
@@ -128,6 +128,9 @@ class OpdsBookBrowserActivity final : public Activity {
   void onWifiSelectionComplete(bool connected);
   void showLoadingBeforeFetch();
   void fetchFeed(const std::string& path);
+  // Publicly shared cloud folder; the caller holds the RenderLock.
+  void fetchCloudFolder(const std::string& path);
+  void addPageRows(const std::string& prevUrl, const std::string& nextUrl);
   bool ensureEntryBuffer();
   void clearEntries();
   bool appendEntry(OpdsEntry&& entry);
