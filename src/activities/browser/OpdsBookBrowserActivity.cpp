@@ -93,6 +93,23 @@ bool isNotWebPage(const std::string& path) {
 // how the browser tells "not shared" from "empty".
 bool isDriveListingHop(const std::string_view url, void*) { return cloudfolder::isGoogleDriveUrl(url); }
 
+const char* icloudErrorText(const ICloudFolderClient::Result result) {
+  switch (result) {
+    case ICloudFolderClient::Result::Unreachable:
+      return tr(STR_FEED_UNREACHABLE);
+    case ICloudFolderClient::Result::NotShared:
+      return tr(STR_CLOUD_NOT_SHARED);
+    case ICloudFolderClient::Result::NotAFolder:
+      return tr(STR_CLOUD_NOT_A_FOLDER);
+    case ICloudFolderClient::Result::OutOfMemory:
+      return tr(STR_MEMORY_ERROR);
+    case ICloudFolderClient::Result::Ok:
+    case ICloudFolderClient::Result::ServerError:
+      break;
+  }
+  return tr(STR_FEED_SERVER_ERROR);
+}
+
 }  // namespace
 
 OpdsBookBrowserActivity::OpdsBookBrowserActivity(GfxRenderer& renderer, MappedInputManager& mappedInput,
@@ -684,7 +701,7 @@ void OpdsBookBrowserActivity::fetchFeed(const std::string& path) {
     return;
   }
 
-  if (cloudfolder::isGoogleDriveUrl(server.url)) {
+  if (cloudfolder::isCloudFolderUrl(server.url)) {
     fetchCloudFolder(path);
     return;
   }
@@ -841,6 +858,37 @@ void OpdsBookBrowserActivity::fetchCloudFolder(const std::string& path) {
     errorMessage = message;
     requestUpdate();
   };
+
+  if (cloudfolder::isICloudDriveUrl(server.url)) {
+    cloudfolder::ICloudLocation location;
+    if (!cloudfolder::parseICloudLocation(path.empty() ? server.url : path, location)) {
+      fail(tr(STR_CLOUD_NOT_A_FOLDER));
+      return;
+    }
+    bool onlyUnsupported = false;
+    std::string nextUrl;
+    const auto result =
+        icloudClient.list(location, entries.get(), MAX_OPDS_FEED_ENTRIES, entryCount, onlyUnsupported, nextUrl);
+    if (result != ICloudFolderClient::Result::Ok) {
+      fail(icloudErrorText(result));
+      return;
+    }
+    if (entryCount == 0) {
+      fail(onlyUnsupported ? tr(STR_CLOUD_NO_SUPPORTED_FILES) : tr(STR_NO_ENTRIES));
+      return;
+    }
+    // Pages are keyed by their preceding row, so there is no link backwards.
+    // Left out of hasNextPageRow, the row opens like a folder and Back returns.
+    if (!nextUrl.empty())
+      appendEntry(OpdsEntry{OpdsEntryType::NAVIGATION,
+                            std::string(mappedInput.resolveLabel(mappedInput.withNextPageArrow(tr(STR_NEXT_PAGE)))), "",
+                            nextUrl, ""});
+    selectorIndex = 0;
+    topIndex = 0;
+    state = BrowserState::BROWSING;
+    requestUpdate();
+    return;
+  }
 
   std::string url = path.empty() ? cloudfolder::driveListingUrl(server.url) : path;
   const size_t offset = cloudfolder::takePageOffset(url);
@@ -1041,7 +1089,7 @@ void OpdsBookBrowserActivity::requestDownload(const OpdsEntry& selectedBook) {
   }
   if (path != "/") path += '/';
   // Cloud rows are files already named by their owner, in any supported format.
-  const bool cloudFile = cloudfolder::isGoogleDriveUrl(server.url);
+  const bool cloudFile = cloudfolder::isCloudFolderUrl(server.url);
   if (cloudFile) {
     path += StringUtils::sanitizeFilename(book.title);
   } else {
@@ -1120,6 +1168,22 @@ void OpdsBookBrowserActivity::downloadBook(DownloadRequest request, const std::s
   return;
 #endif
 
+  const bool cloudFile = cloudfolder::isCloudFolderUrl(server.url);
+  std::string downloadUrl = request.url;
+  if (cloudfolder::isICloudDriveUrl(server.url)) {
+    cloudfolder::ICloudLocation location;
+    const auto result = cloudfolder::parseICloudLocation(request.url, location)
+                            ? icloudClient.signDownload(location, downloadUrl)
+                            : ICloudFolderClient::Result::NotShared;
+    if (result != ICloudFolderClient::Result::Ok) {
+      RenderLock lock;
+      state = BrowserState::ERROR;
+      errorMessage = icloudErrorText(result);
+      requestUpdate();
+      return;
+    }
+  }
+
   // This temporary is intentionally retained until downloadToFile returns;
   // DownloadOptions borrows it to avoid copying the server URL per transfer.
   const std::string authorizationOrigin = UrlUtils::ensureProtocol(server.url);
@@ -1135,7 +1199,7 @@ void OpdsBookBrowserActivity::downloadBook(DownloadRequest request, const std::s
     return;
   }
 
-  LOG_DBG("OPDS", "Downloading: %s -> %s", UrlUtils::forLog(request.url).c_str(), request.filename.c_str());
+  LOG_DBG("OPDS", "Downloading: %s -> %s", UrlUtils::forLog(downloadUrl).c_str(), request.filename.c_str());
 
   bool cancelRequested = false;
   auto pollCancel = [this, &cancelRequested] {
@@ -1169,8 +1233,8 @@ void OpdsBookBrowserActivity::downloadBook(DownloadRequest request, const std::s
   // line, over SecureHttpClient's 4 KB line cap, so that transport rejects every
   // file. esp_http_client accumulates header values across reads, and verifies
   // the certificate.
-  const bool cloudFile = cloudfolder::isGoogleDriveUrl(server.url);
-  downloadOptions.transport = cloudFile ? HttpDownloader::Transport::ESP_HTTP : HttpDownloader::Transport::WOLFSSL;
+  downloadOptions.transport = cloudfolder::isGoogleDriveUrl(server.url) ? HttpDownloader::Transport::ESP_HTTP
+                                                                        : HttpDownloader::Transport::WOLFSSL;
   downloadOptions.authorizationOrigin = authorizationOrigin;
   downloadOptions.stageAsPart = true;
   std::string resolvedPath;
@@ -1183,7 +1247,7 @@ void OpdsBookBrowserActivity::downloadBook(DownloadRequest request, const std::s
   unsigned long lastProgressUpdateMs = 0;
 
   const auto result = HttpDownloader::downloadToFile(
-      request.url, request.filename,
+      downloadUrl, request.filename,
       [this, &lastRenderedPercent, &lastProgressUpdateMs](const size_t downloaded, const size_t total) {
         downloadProgress = downloaded;
         downloadTotal = total;

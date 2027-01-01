@@ -15,6 +15,7 @@
 #include "activities/Activity.h"
 #include "activities/ScreenTransitionRefresh.h"
 #include "network/HttpDownloader.h"
+#include "network/ICloudFolderClient.h"
 #include "network/OpdsCatalogClient.h"
 #include "util/ButtonNavigator.h"
 
@@ -83,6 +84,7 @@ class OpdsBookBrowserActivity final : public Activity {
   size_t downloadTotal = 0;
 
   OpdsCatalogClient catalogClient;
+  ICloudFolderClient icloudClient;
   OpdsServer server;  // Copied at construction — safe even if the store changes during browsing
 
   freeink::ui::GfxRendererTarget uiTarget;  // must precede `app`: the app holds a reference to it

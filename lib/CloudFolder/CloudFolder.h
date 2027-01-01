@@ -18,6 +18,8 @@ namespace cloudfolder {
 constexpr char PAGE_FRAGMENT[] = "#from=";
 
 bool isGoogleDriveUrl(std::string_view url);
+// Any supported provider. See ICloudFolder.h for iCloud Drive.
+bool isCloudFolderUrl(std::string_view url);
 
 // Folder link as copied from Drive's Share dialog -> listing document URL.
 // Empty when the link does not name a folder (for example, a single file).

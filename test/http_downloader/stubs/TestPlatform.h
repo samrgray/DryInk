@@ -291,7 +291,10 @@ class SecureHttpClient {
     return true;
   }
   void addHeader(const std::string& k, const std::string& v) { requests[index][k] = v; }
-  int GET(const std::function<bool(const uint8_t*, size_t)>& write, const std::function<bool()>& abort) {
+  int sendRequest(const char* method, const uint8_t* payload, size_t payloadSize,
+                  const std::function<bool(const uint8_t*, size_t)>& write, const std::function<bool()>& abort) {
+    requests[index][":method"] = method;
+    requests[index][":body"] = payload ? std::string(reinterpret_cast<const char*>(payload), payloadSize) : "";
     if (abort && abort()) {
       wasAborted = true;
       return reply.status;

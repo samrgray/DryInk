@@ -2,7 +2,7 @@
 
 ### Added
 
-- Browse a shared Google Drive folder and download its files. Share the folder as `Anyone with the link`, then paste the link as the server URL in `Settings > System > OPDS Servers`. Subfolders work, and files keep their Drive names. EPUB, XTC, TXT, Markdown, BMP, and PNG files are listed.
+- Browse a shared Google Drive or iCloud Drive folder and download its files. Share the folder as `Anyone with the link`, then paste the link as the server URL in `Settings > System > OPDS Servers`. Subfolders work, and files keep their names. EPUB, XTC, TXT, Markdown, BMP, and PNG files are listed.
 - Give each side button a `Double-click` action in `Settings > Controls > Side Buttons`, such as `Run Sequence 1`. A button with a double-click action waits about 0.3 seconds after a single press before running its short-press action.
 - Install DryInk from your browser with the [DryInk flasher](https://samrgray.github.io/DryInk/), which always offers the latest build from `main` for every supported reader. It writes only the spare update slot, or only the app partition on BOOX Picco, so the bootloader and recovery stay intact.
 - Chain up to four steps, such as Dark Mode On and a 1% brightness level, into an action sequence and run it from one button press. Set up two sequences in `Settings > Controls > Action Sequences`, then assign `Run Sequence 1` or `Run Sequence 2` to a button.

@@ -7,6 +7,8 @@
 #include <cstring>
 #include <utility>
 
+#include "ICloudFolder.h"
+
 namespace cloudfolder {
 namespace {
 constexpr size_t MAX_TAG_BYTES = 512;
@@ -178,6 +180,8 @@ std::string attribute(const std::string_view tag, const std::string_view name) {
 }  // namespace
 
 bool isGoogleDriveUrl(const std::string_view url) { return equalsIgnoreCase(hostOf(url), "drive.google.com"); }
+
+bool isCloudFolderUrl(const std::string_view url) { return isGoogleDriveUrl(url) || isICloudDriveUrl(url); }
 
 std::string driveListingUrl(const std::string_view folderLink) {
   if (!isGoogleDriveUrl(folderLink)) return {};

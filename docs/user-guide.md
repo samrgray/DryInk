@@ -430,17 +430,21 @@ The OPDS Browser supports browsing, searching, and downloading from compatible
 online catalogs. Some catalogs require an account. Buying books and signing in
 through services that need a separate approval flow are not supported here.
 
-##### Google Drive folders
+##### Google Drive and iCloud Drive folders
 
-A server entry can also be a shared Google Drive folder. No Google sign-in is needed on the reader.
+A server entry can also be a shared Google Drive or iCloud Drive folder. No Google or Apple sign-in is needed on the reader.
 
-1. In Google Drive, share the folder and set **General access** to **Anyone with the link**. Anyone who has the link can open everything in the folder, so use one that holds only what you want on the reader.
+1. Share the folder so that anyone with the link can view it. Anyone who has the link can open everything in the folder, so use one that holds only what you want on the reader.
+   - **Google Drive**: set **General access** to **Anyone with the link**.
+   - **iCloud Drive**: in the share options, set who can access to **Anyone with the link**, with **View only** permission.
 2. Copy the folder link. Add it as the **OPDS Server URL** on the reader, or paste it into the **OPDS Servers** card in the web settings.
 3. Open the entry from **OPDS Browser**, browse its folders, and select a file to download it.
 
-Only files the reader can open are listed: EPUB, XTC, TXT, Markdown, BMP, and PNG. Google Docs and other files are left out. Downloads keep their Drive names and use the entry's **Download Folder**. **Username**, **Password**, and the filename options do not apply.
+Only files the reader can open are listed: EPUB, XTC, TXT, Markdown, BMP, and PNG. Google Docs and other files are left out. Downloads keep their names and use the entry's **Download Folder**. **Username**, **Password**, and the filename options do not apply.
 
-If the reader says the folder isn't shared, check **General access** again. Files whose owner has turned off downloading for viewers cannot be downloaded.
+iCloud lists everything inside the shared folder at once, subfolders included, so a folder with many items opens more slowly. Only the first 5,000 items are read.
+
+If the reader says the folder isn't shared, check its link access again. Files whose Google Drive owner has turned off downloading for viewers cannot be downloaded.
 
 #### 3.6.6 Web Settings (Wi-Fi + OPDS)
 
