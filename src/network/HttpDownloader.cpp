@@ -408,7 +408,9 @@ HttpDownloader::DownloadError runGetWolfSsl(const std::string& url, const std::s
           currentParsed && HttpRedirectPolicy::sameOrigin(currentOrigin, credentialOrigin);
       sink.diagnostics->authorizationWithheld = hasCredentials && !sendAuthorization;
     }
-    const int status = http.GET(
+    const auto& postBody = sink.options->postBody;
+    const int status = http.sendRequest(
+        postBody.empty() ? "GET" : "POST", reinterpret_cast<const uint8_t*>(postBody.data()), postBody.size(),
         [&http, &sink, &progressNotifier, &prepared, &challengeBytes, &challengeRejected](const uint8_t* data,
                                                                                           const size_t len) {
           const int responseStatus = http.getStatus();
@@ -537,6 +539,10 @@ HttpDownloader::DownloadError runGetDefault(const std::string& url, const std::s
                                             const std::string& password,
                                             const HttpRedirectPolicy::Url& credentialOrigin, const bool hasCredentials,
                                             Sink& sink, const size_t bufferSize) {
+  if (!sink.options->postBody.empty()) {
+    LOG_ERR("HTTP", "POST requires the wolfSSL transport");
+    return HttpDownloader::HTTP_ERROR;
+  }
   std::string currentUrl = url;
 
   for (uint16_t hop = 0; hop <= sink.options->maxRedirects; ++hop) {

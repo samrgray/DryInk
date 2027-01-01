@@ -42,6 +42,7 @@ prefix = r'''
 struct RenderLock {};
 struct I18n { static I18n& getInstance() { static I18n value; return value; } const char* getCode() const { return "en"; } };
 void replaceFolderEmoji(std::string&) {}
+namespace cloudfolder { bool isCloudFolderUrl(const std::string&) { return false; } }
 constexpr const char *STR_MEMORY_ERROR = "memory", *STR_NO_SERVER_URL = "no server",
   *STR_OPDS_FEED_BUFFER_MEMORY_ERROR = "buffer memory", *STR_PARSE_FEED_FAILED = "parse",
   *STR_FEED_UNAUTHORIZED = "unauthorized", *STR_FEED_REDIRECTED = "redirected",
@@ -117,6 +118,8 @@ struct OpdsBookBrowserActivity {
   void clearEntries();
   bool appendEntry(OpdsEntry&&);
   void fetchFeed(const std::string&);
+  void fetchCloudFolder(const std::string&) {}
+  void addPageRows(const std::string&, const std::string&);
   bool loadPublication(OpdsEntry&, const std::string&);
 };
 '''
@@ -277,6 +280,7 @@ with tempfile.TemporaryDirectory(prefix="crossink-opds-recovery-") as temp:
     harness = temp / "recovery.cpp"
     harness.write_text(prefix + "\n".join(function(signature) for signature in (
         "void OpdsBookBrowserActivity::fetchFeed(",
+        "void OpdsBookBrowserActivity::addPageRows(",
         "void OpdsBookBrowserActivity::performSearch(",
         "bool OpdsBookBrowserActivity::loadPublication(",
         "bool OpdsBookBrowserActivity::ensureEntryBuffer(",

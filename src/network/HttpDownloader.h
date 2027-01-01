@@ -79,6 +79,9 @@ class HttpDownloader {
     uint8_t maxAttempts = 20;         // File reconnect budget, clamped to [1, 20].
     // Borrowed for the synchronous call; never forwarded to a different origin.
     const std::vector<Header>* headers = nullptr;
+    // WOLFSSL streamUrl() only: non-empty sends this body as a POST. Borrowed for
+    // the synchronous call. Pair with maxRedirects = 0 so it goes to one origin.
+    std::string_view postBody;
     // Opt-in, bounded 401 body sink. Never feeds an error body to a file/parser.
     // A captured challenge is still UNAUTHORIZED; callers decide whether to retry.
     DataCallback authChallenge;

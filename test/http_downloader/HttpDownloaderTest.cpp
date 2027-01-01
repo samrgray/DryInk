@@ -65,6 +65,26 @@ class HttpDownloaderTest : public testing::TestWithParam<HttpDownloader::Transpo
                                           options);
   }
 };
+TEST_P(HttpDownloaderTest, PostBodyIsSentOnlyByWolfSsl) {
+  replies = {{200, "abc", 3, "", true}, {200, "abc", 3, "", true}};
+  HttpDownloader::DownloadOptions options;
+  options.transport = GetParam();
+  options.postBody = "{\"a\":1}";
+  const auto accept = [](const uint8_t*, size_t) { return true; };
+  const auto result = HttpDownloader::streamUrl("https://example.com/api", accept, nullptr, "", "", options);
+  if (GetParam() != HttpDownloader::Transport::WOLFSSL) {
+    EXPECT_EQ(result, HttpDownloader::HTTP_ERROR);
+    EXPECT_TRUE(requests.empty());
+    return;
+  }
+  ASSERT_EQ(result, HttpDownloader::OK);
+  EXPECT_EQ(requests[0][":method"], "POST");
+  EXPECT_EQ(requests[0][":body"], "{\"a\":1}");
+  options.postBody = {};
+  ASSERT_EQ(HttpDownloader::streamUrl("https://example.com/api", accept, nullptr, "", "", options), HttpDownloader::OK);
+  EXPECT_EQ(requests[1][":method"], "GET");
+  EXPECT_EQ(requests[1][":body"], "");
+}
 TEST_P(HttpDownloaderTest, EspReceiveBufferIsOptInAndIndependentOfBodyChunks) {
   if (GetParam() != HttpDownloader::Transport::ESP_HTTP) GTEST_SKIP();
   Reply redirect{302, "", 0, "", true};
