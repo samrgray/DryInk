@@ -56,6 +56,8 @@ ICloudFolderClient::Result ICloudFolderClient::ensureShare(const cloudfolder::IC
   return Result::Ok;
 }
 
+// Each reply parser adds rows to `page`; cppcheck cannot see through makeUniqueNoThrow.
+// cppcheck-suppress constParameterReference
 ICloudFolderClient::Result ICloudFolderClient::listOnce(cloudfolder::ICloudFolderPage& page,
                                                         HttpDownloader::Session& session) {
   std::string syncToken;
